@@ -55,6 +55,9 @@ O segmento da pesca en galicia ten moito volume, 47000 persoas teñen o carnet d
 
 En canto a competencia, a hora de apps web podemos encontrar Fishbrain, con comunidade de 20 millons de usuarios. Pero a súa actividade esta enfocada en Estados Unidos, Australia e Canada. En España a penas ten presencia podese atopar e analizar moi pouca información sobre esta. Fisherman non nace nun mercado novo, se non que aposta por un mercado local.
 
+<img width="787" height="525" alt="image" src="https://github.com/user-attachments/assets/3c2f0078-06d5-4266-b33f-61dca07b4dd8" />
+
+
 ---
 
 ### 2.3- Segmento de clientes
@@ -211,6 +214,7 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 ---
 
 ## 4- Planificación
+<img width="1088" height="454" alt="image" src="https://github.com/user-attachments/assets/43ea5d31-fd43-456a-85e4-a101b59e3389" />
 
 
 
