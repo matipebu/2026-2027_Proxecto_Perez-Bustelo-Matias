@@ -184,6 +184,8 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 
 ## 3- Requirimentos técnicos
 
+> Indica las características del hosting seleccionado.
+
 - **Infraestructura:**
   - Dominio web propio.
   - Servidor na nube.
@@ -199,7 +201,7 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 - **Frontend:**
   - React, conectado ao backend Laravel mediante Inertia.js, o que evita ter que xestionar unha API REST independente para a parte web.
   - Mapas: librería tipo Leaflet ou Mapbox para a visualización dos puntos de pesca.
-
+> ¿ Y la parte de diseño? ¿emplearás un frameworks como: Tailwind CSS, UnoCSS, Bootstrap?. ¿O emplearás componentes React listos (bibliotecas de UI) como: React Bootstrap, MUI, Ant Design?. ¿O emplearás CSS tradicional con Sass?
 ---
 
 ## 4- Planificación
@@ -207,4 +209,4 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 
 
 
-[**<-Anterior**](../../README.md)
+[**<-Anterior**](../README.md)
