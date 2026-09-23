@@ -15,11 +15,15 @@
     - [2.8- Viabilidade](#28--viabilidade)
       - [2.8.1- Viabilidade técnica](#281--viabilidade-técnica)
       - [2.8.2 - Viabilidade económica](#282---viabilidade-económica)
+  - [Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 €.](#fronte-a-estes-custos-os-ingresos-previstos-para-o-primeiro-ano-3700-5500--permiten-cubrir-os-gastos-fixos-e-xerar-un-beneficio-modesto-duns-1200-3000-)
       - [2.8.3- Conclusión](#283--conclusión)
   - [3- Requirimentos técnicos](#3--requirimentos-técnicos)
   - [4- Planificación](#4--planificación)
 
 ## 1- Descrición do proxecto
+
+> Saca lo de app móbil, no es la finalidad del proyecto
+> Es para pesca recreativa así que deberías indica
 
 A miña idea do proxecto vai ser "Fisherman", unha app web e móbil que consiste nunha app para pescadores, na cal se poden gardar puntos de pesca, consultar tempo e mareas, gardar e compartir as pescas logradas polos pescadores.
 
@@ -54,6 +58,8 @@ A principal necesidade que se vai satisfacer é a optimización da planificació
 O segmento da pesca en Galicia ten moito volume: 47.000 persoas teñen o carné de pesca fluvial vixente. Ademais, a Xunta obriga dende xaneiro de 2026 a rexistrar as capturas electronicamente, algo que confirma a dixitalización do sector.
 
 En canto á competencia, á hora de apps web podemos encontrar Fishbrain, con comunidade de 20 millóns de usuarios. Pero a súa actividade está enfocada en Estados Unidos, Australia e Canadá. En España apenas ten presenza; pódese atopar e analizar moi pouca información sobre esta. Fisherman non nace nun mercado novo, senón que aposta por un mercado local.
+
+> tienes que subir la imagen al repositorio, crea una carpeta con todas las imágenes
 
 <img width="787" height="525" alt="image" src="https://github.com/user-attachments/assets/3c2f0078-06d5-4266-b33f-61dca07b4dd8" />
 
