@@ -184,7 +184,8 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 
 ## 3- Requirimentos técnicos
 
-> Indica las características del hosting seleccionado.
+- **Hosting seleccionado**: Hostinger VPS – plan KVM 1
+Selecciónase un plan VPS en lugar de hosting compartido, xa que o proxecto require PostgreSQL coa extensión PostGIS, soporte que Hostinger só ofrece nos seus plans VP
 
 - **Infraestructura:**
   - Dominio web propio.
@@ -194,14 +195,14 @@ Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reduci
 - **Backend:**
   - Framework: Laravel (PHP), coa base de datos PostgreSQL e a extensión PostGIS para xestionar datos xeográficos.
   - Eloquent como ORM, con migracións para o control de versións da base de datos.
-  - Autenticación mediante Laravel Sanctum.
   - Integracións con APIs externas: AEMET OpenData (previsión meteorolóxica) e datos abertos de Puertos del Estado (mareas, oleaje, nivel do mar).
   - Stripe para xestionar as subscricións Premium.
 
 - **Frontend:**
   - React, conectado ao backend Laravel mediante Inertia.js, o que evita ter que xestionar unha API REST independente para a parte web.
+  - Tailwind CSS para os estilos e maquetación de todos os compoñentes.
   - Mapas: librería tipo Leaflet ou Mapbox para a visualización dos puntos de pesca.
-> ¿ Y la parte de diseño? ¿emplearás un frameworks como: Tailwind CSS, UnoCSS, Bootstrap?. ¿O emplearás componentes React listos (bibliotecas de UI) como: React Bootstrap, MUI, Ant Design?. ¿O emplearás CSS tradicional con Sass?
+
 ---
 
 ## 4- Planificación
