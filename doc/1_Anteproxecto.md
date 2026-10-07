@@ -170,6 +170,7 @@ Non existe ningún impedimento técnico relevante, xa que aplicacións como Fish
 Os custos fixos anuais estímanse en preto de 2.000-2.500 €: cota de autónomo con tarifa plana (~960-1.060 €/ano), hosting (~360 €/ano), asesoría fiscal (720 €/ano), dominio (15 €/ano) e a taxa única de Google Play (25 $).
 
 Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 €.
+
 ---
 
 #### 2.8.3- Conclusión
