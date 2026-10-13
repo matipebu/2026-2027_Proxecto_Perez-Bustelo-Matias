@@ -5,6 +5,7 @@
   - [2- Empresa](#2--empresa)
     - [2.1- Idea de negocio](#21--idea-de-negocio)
     - [2.2- Xustificación da idea](#22--xustificación-da-idea)
+  - [](#)
     - [2.3- Segmento de clientes](#23--segmento-de-clientes)
     - [2.4- Competencia](#24--competencia)
     - [2.5- Proposta de valor](#25--proposta-de-valor)
@@ -15,17 +16,13 @@
     - [2.8- Viabilidade](#28--viabilidade)
       - [2.8.1- Viabilidade técnica](#281--viabilidade-técnica)
       - [2.8.2 - Viabilidade económica](#282---viabilidade-económica)
-  - [Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 €.](#fronte-a-estes-custos-os-ingresos-previstos-para-o-primeiro-ano-3700-5500--permiten-cubrir-os-gastos-fixos-e-xerar-un-beneficio-modesto-duns-1200-3000-)
       - [2.8.3- Conclusión](#283--conclusión)
   - [3- Requirimentos técnicos](#3--requirimentos-técnicos)
   - [4- Planificación](#4--planificación)
 
 ## 1- Descrición do proxecto
 
-> Saca lo de app móbil, no es la finalidad del proyecto
-> Es para pesca recreativa así que deberías indica
-
-A miña idea do proxecto vai ser "Fisherman", unha app web e móbil que consiste nunha app para pescadores, na cal se poden gardar puntos de pesca, consultar tempo e mareas, gardar e compartir as pescas logradas polos pescadores.
+A miña idea do proxecto vai ser "Fisherman", unha app web que consiste nunha app para pesca recreativa, na cal se poden gardar puntos de pesca, consultar tempo e mareas, gardar e compartir as pescas logradas polos pescadores.
 
 A finalidade da app é crear unha app na que se poida consultar antes de pescar, e gardar información para os usuarios de pesca. Tamén unha plataforma para as tendas relacionadas se promocionaren.
 
@@ -41,11 +38,13 @@ Fisherman elimina a necesidade de alternar diferentes apps para consultar todo o
 
 A utilidade da app é que serve como ferramenta de previsión á hora de analizar as condicións meteorolóxicas e mareas. Tamén previsión de se falta algo de material, saber onde compralo e diferentes opcións (cebo, anzois...). Fisherman pode usarse tanto persoalmente como profesionalmente para prever e analizar imprevistos e gardar información útil.
 
-A parte da plataforma gratuíta, Fisherman ofrece estes servicios adiccionais:
+- **Subscrición Gratuíta**: Dirixida a un segmento de pescadores afeccionados ocasionais. Ofrece acceso xeral á app, consulta de tempo non de mareas e un número limitado de puntos de pesca no mapa, con presenza de publicidade.
 
-- Servicio Premium (Modelo Freemium): Unha subscrición de pago (mensual ou anual) que mellora a ferramenta ofrecendo quitar anuncios en ambas as plataformas, e algunhas opcións máis avanzadas da app que melloran os servizos.
-- Publicidade Xeolocalizada para empresas: Integracións de marcadores patrocinados de pago e banners publicitarios.
-- Asistencia e soporte.
+- **Servizo Premium (Modelo Freemium)**: Dirixida a un segmento de pescadores habituais e profesionais que buscan unha ferramenta avanzada. Unha subscrición de pago (mensual ou anual) que mellora a ferramenta ofrecendo quitar anuncios, consulta de tempo tamén de mareas e un número ilimitado de puntos de pesca no mapa.
+
+- **Publicidade Xeolocalizada para empresas**: Dirixida a un segmento comercial (tendas de pesca, negocios náuticos). Integracións de marcadores patrocinados de pago e banners publicitarios para promocionar os seus servizos.
+
+- **Asistencia e soporte.**
 
 ---
 
@@ -59,11 +58,11 @@ O segmento da pesca en Galicia ten moito volume: 47.000 persoas teñen o carné 
 
 En canto á competencia, á hora de apps web podemos encontrar Fishbrain, con comunidade de 20 millóns de usuarios. Pero a súa actividade está enfocada en Estados Unidos, Australia e Canadá. En España apenas ten presenza; pódese atopar e analizar moi pouca información sobre esta. Fisherman non nace nun mercado novo, senón que aposta por un mercado local.
 
-> tienes que subir la imagen al repositorio, crea una carpeta con todas las imágenes
+<p align="center">
 
-<img width="787" height="525" alt="image" src="https://github.com/user-attachments/assets/3c2f0078-06d5-4266-b33f-61dca07b4dd8" />
+  <img src="./imagenes/DAFO.png" alt="descripción">
 
-
+</p>
 ---
 
 ### 2.3- Segmento de clientes
@@ -120,7 +119,7 @@ Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados
 
 **Custos Fixos**:
 
-- **Cota de autónomo**: tarifa plana de 80 €/mes durante os primeiros 12 meses (dereito recoñecido en 2026), pasando despois á cota mínima aproximada de 448 €/mes.
+- **Salario do promotor**: Salario do promotor: Asignación mensual retributiva polo propio traballo de xestión e desenvolvemento do proxecto estímase nuns 1.200 €/mes.
 - **Hosting/servidor**: 10-50 €/mes.
 - **Dominio web**: 15 €/ano.
 - **Asesoría Fiscal**: 60€/mes
@@ -132,9 +131,9 @@ Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados
 
 **Impostos e custos sociais**:
 
-- Impostos de Sociuedades: 25% sobre o beneficio con posibles tipos reducidos por ser unha empresa nova.
-- IVE repercutido nos servizos de pago (21%).
-- Cotización á Seguridade Social do socio administrador
+- **Custos Sociais:** Cotización á Seguridade Social do traballador autónomo (tarifa plana de 80 €/mes durante os primeiros 12 meses, pasando despois á cota mínima aproximada de 448 €/mes).
+
+- **Impostos:** IRPF (Imposto sobre a Renda das Persoas Físicas) polos rendementos da actividade económica, e IVE repercutido nos servizos de pago (21%).
 
 ---
 
@@ -147,7 +146,7 @@ Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados
 
 **Previsión de ventas**:
 
-- Descargas estimadas: entre 3.000 e 5.000 descargas o primeiro ano, cunha conversión a Premium do 3-4% (≈50-70 subscritores), o que suporía uns 2.500-3.500 € de ingresos por subscricións.
+- **Descargas estimadas:** entre 3.000 e 5.000 descargas o primeiro ano, cunha conversión a Premium do 3-4% (≈50-70 subscritores), o que suporía uns 2.500-3.500 € de ingresos por subscricións.
 - Captación inicial de 3-5 negocios locais en condicións de lanzamento, cun ingreso adicional estimado de 1.200-2.000 €/ano.
 
 ---
@@ -167,18 +166,17 @@ Non existe ningún impedimento técnico relevante, xa que aplicacións como Fish
 
 #### 2.8.2 - Viabilidade económica
 
-Os custos fixos anuais estímanse en preto de 2.000-2.500 €: cota de autónomo con tarifa plana (~960-1.060 €/ano), hosting (~360 €/ano), asesoría fiscal (720 €/ano), dominio (15 €/ano) e a taxa única de Google Play (25 $).
+Os custos fixos anuais estímanse en preto de 2.000-2.500 €: cota de autónomo con tarifa plana (~960-1.060 €/ano), hosting (~360 €/ano), asesoría fiscal (720 €/ano), dominio (15 €/ano) e a taxa única de Google Play (25 $).Tamén hay que sumar o custo de man de obra (Salario estimado de 1200€/mes, que supoñen 1400€/anuais).**Os custos do primeiro ano serian: 16.900€**
 
-Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 €.
+Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 € antes de aplicar o salario do promotor. Aínda que nun inicio os ingresos non cobren a totalidade do salario mensual asignado de 1.200 €, a tendencia de crecemento nas subscricións e nos patrocinadores xeolocalizados permite asimilar este custo salarial de forma gradual ao longo do segundo exercicio.
+
 ---
 
 #### 2.8.3- Conclusión
 
-Fisherman é un proxecto viable. Tecnicamente non presenta impedimentos relevantes, xa que se apoia en tecnoloxías consolidadas e pode desenvolverse cos recursos propios. Economicamente, os beneficios do proxecto (1.200-3.000 € no primeiro ano) superan os custos, aínda que de forma modesta.
+Fisherman é un proxecto viable. Tecnicamente non presenta impedimentos relevantes, xa que se apoia en tecnoloxías consolidadas e pode desenvolverse cos recursos propios.Economicamente, o proxecto cobre sen problemas os seus gastos operativos dende o primeiro ano.
 
-O risco económico do proxecto redúcese grazas á subvención autonómica "Cuota Cero" para novos autónomos en Galicia, que reembolsa o 100% da cota de autónomo durante o período bonificado.
-
-Trátase, por tanto, dun proxecto de baixo risco económico grazas ao seu reducido investimento inicial, cunha marxe de beneficio que se espera medre progresivamente a medida que aumente a base de usuarios e o número de negocios anunciantes na plataforma.
+Aínda que os beneficios iniciais (1.200-3.000 €) non chegan para cubrir a totalidade do salario ideal do promotor dende o mes un, o proxecto supón un baixo risco financeiro real. Isto débese á nula necesidade de infraestrutura física, á subvención autonómica "Cota Cero" (que reembolsa o 100% da cota de autónomo inicial en Galicia), e a que a forza de traballo principal é propia, permitindo que o modelo de negocio escale progresivamente para acabar cubrindo todos os custos e xerando un beneficio neto a medio prazo.
 
 ---
 
@@ -206,8 +204,11 @@ Selecciónase un plan VPS en lugar de hosting compartido, xa que o proxecto requ
 ---
 
 ## 4- Planificación
-<img width="1088" height="454" alt="image" src="https://github.com/user-attachments/assets/43ea5d31-fd43-456a-85e4-a101b59e3389" />
 
+<p align="center">
 
+  <img src="./imagenes/planificacion.png" alt="descripción">
+
+</p>
 
 [**<-Anterior**](../README.md)

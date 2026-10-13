@@ -6,26 +6,41 @@
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
   - [4- Deseño de interface de usuarios](#4--deseño-de-interface-de-usuarios)
 
-> *EXPLICACIÓN:* Este documento inclúe os diferentes diagramas, esquemas e deseños que axuden a describir mellor o [nome do proxecto] detallando os seus compoñentes, funcionalidades, bases de datos e interface.
+> *EXPLICACIÓN:* Este documento inclúe os diferentes diagramas, esquemas e deseños que axuden a describir mellor o Fisherman detallando os seus compoñentes, funcionalidades, bases de datos e interface.
 
 ## 1- Diagrama da arquitectura
 
-> *EXPLICACIÓN:* Incluír os diagramas de arquitectura que representen de forma gráfica a aplicación, os seus compoñentes e a súa interrelación: front-end, back-end, bases de datos, nube, microservizos, etc.
+<p align="center">
+
+  <img src="./imagenes/Diagrama de Infraestructura.drawio.png" alt="Diagrama de arquitectura">
+
+</p>
 
 ## 2- Casos de uso
 
-> *EXPLICACIÓN:* Facer os diagramas de casos de uso que representen como as persoas usuarias interaccionan co sistema.
->
->Deben incluírse o(s) tipo(s) de usuario implicados en cada caso de uso.
+<p align="center">
+
+  <img src="./imagenes/Diagrama de casos de Uso.drawio.png" alt="Diagrama de Casos de uso">
+
+</p>
 
 ## 3- Diagrama de Base de Datos
 
-> *EXPLICACIÓN:* Neste apartado incluiranse os diagramas relacionados coa Base de Datos:
->
-> - Modelo Entidade/relación
-> - Modelo relacional
->
-> Pódese entregar a captura do phpMyAdmin se se emprega MariaDB como Modelo relacional.
+- **Modelo Entidade/Relación**:
+  <p align="center">
+
+    <img src="./imagenes/Modelo Entidad Relacion.png" alt="Modelo Entidad/Relacion">
+
+  </p>
+
+- **Modelo Relacional**
+  <p align="center">
+
+    <img src="./imagenes/FishermanER.png" alt="Modelo Relacional">
+
+  </p>
+
+
 
 ## 4- Deseño de interface de usuarios
 
