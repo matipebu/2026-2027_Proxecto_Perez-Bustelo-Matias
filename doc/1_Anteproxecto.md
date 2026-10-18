@@ -22,7 +22,7 @@
 
 ## 1- Descrición do proxecto
 
-A miña idea do proxecto vai ser "Fisherman", unha app web que consiste nunha app para pesca recreativa, na cal se poden gardar puntos de pesca, consultar tempo e mareas, gardar e compartir as pescas logradas polos pescadores.
+A miña idea do proxecto vai ser "Fisherman", unha app web que consiste nunha app para pesca recreativa, na cal se poden gardar puntos de pesca, consultar tempo, mareas e gardar as pescas logradas polos pescadores.
 
 A finalidade da app é crear unha app na que se poida consultar antes de pescar, e gardar información para os usuarios de pesca. Tamén unha plataforma para as tendas relacionadas se promocionaren.
 
@@ -32,7 +32,7 @@ A finalidade da app é crear unha app na que se poida consultar antes de pescar,
 
 ### 2.1- Idea de negocio
 
-Fisherman é unha app deseñada para a comunidade pesqueira. Permite compartir experiencias, gardar puntos estratéxicos nun mapa, e consultar información sobre mareas e sobre condicións meteorolóxicas. Neste caso a app web prescindirá do compoñente de rede social que si tiñamos na app móbil.
+Fisherman é unha app deseñada para a comunidade pesqueira. Permite compartir experiencias, gardar puntos estratéxicos nun mapa, e consultar información sobre mareas e sobre condicións meteorolóxicas.
 
 Fisherman elimina a necesidade de alternar diferentes apps para consultar todo o necesario para ir a pescar e tamén para gardar os resultados desas pescas. O valor engadido é a centralización, xa que integra un mapa persoal xunto coas variables climáticas e marítimas exactas dese punto. Tamén ten un valor comercial no que as tendas de pesca e negocios marítimos, por exemplo de embarcacións, poderán promocionarse de forma que poden destacar os seus servizos.
 
@@ -67,7 +67,7 @@ En canto á competencia, á hora de apps web podemos encontrar Fishbrain, con co
 
 ### 2.3- Segmento de clientes
 
-Fisherman diríxese aos pescadores afeccionados de Galicia, practicantes de pesca marítima recreativa, colectivo que a Xunta xa está a dixitalizar cun novo rexistro electrónico de capturas obrigatorio desde 2026. Incluso a mariñeiros de profesión pódelle ser moi útil a aplicación.
+Fisherman diríxese aos pescadores afeccionados de Galicia, practicantes de pesca recreativa, colectivo que a Xunta xa está a dixitalizar cun novo rexistro electrónico de capturas obrigatorio desde 2026.
 
 - Usuario: calquera pescador que usa a app de forma gratuíta, xerando interaccións e tráfico que pode atraer máis usuarios.
 - Cliente: por unha banda, os usuarios que contratan a subscrición Premium; por outra, os negocios do sector (tendas de pesca, náutica, aluguer de embarcacións) que pagan por publicidade xeolocalizada dentro da app.
@@ -106,7 +106,6 @@ Escollo como forma xurídica autónomo, xa que non esixe un capital social míni
 
 Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados de forma orientativa:
 
-- **Contas de desenvolvedor**: Google Play Console, 25 $ pago único.
 - **Dominio web**: uns 15 €/ano.
 - **Servidor/hosting e base de datos**: entre 10 € e 50 €/mes segundo o tráfico.
 - **APIs de terceiros (mareas e meteoroloxía)**: custo variable, con opcións gratuítas (datos abertos de AEMET/Puertos del Estado) ou de pago segundo volume de consultas.
@@ -131,9 +130,9 @@ Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados
 
 **Impostos e custos sociais**:
 
-- **Custos Sociais:** Cotización á Seguridade Social do traballador autónomo (tarifa plana de 80 €/mes durante os primeiros 12 meses, pasando despois á cota mínima aproximada de 448 €/mes).
+- **IRPF (Imposto sobre a Renda das Persoas Físicas):** Pagos fraccionados trimestrais (Modelo 130) equivalentes ao 20% sobre o beneficio neto da actividade.
 
-- **Impostos:** IRPF (Imposto sobre a Renda das Persoas Físicas) polos rendementos da actividade económica, e IVE repercutido nos servizos de pago (21%).
+- **IVE (Imposto sobre o Valor Engadido):** Liquidación trimestral (Modelo 303) aplicando o 21% repercutido nas subscricións Premium e nos paquetes de publicidade contratados polos negocios locais.
 
 ---
 
@@ -146,7 +145,7 @@ Para pór en marcha Fisherman necesítanse os seguintes elementos, cuantificados
 
 **Previsión de ventas**:
 
-- **Descargas estimadas:** entre 3.000 e 5.000 descargas o primeiro ano, cunha conversión a Premium do 3-4% (≈50-70 subscritores), o que suporía uns 2.500-3.500 € de ingresos por subscricións.
+- **Descargas estimadas:** entre 3.000 e 5.000 visitas únicas anuales, cunha conversión a Premium do 1,5% al 2% (≈50-70 subscritores), o que suporía uns 2.500-3.500 € de ingresos por subscricións.
 - Captación inicial de 3-5 negocios locais en condicións de lanzamento, cun ingreso adicional estimado de 1.200-2.000 €/ano.
 
 ---
@@ -166,7 +165,7 @@ Non existe ningún impedimento técnico relevante, xa que aplicacións como Fish
 
 #### 2.8.2 - Viabilidade económica
 
-Os custos fixos anuais estímanse en preto de 2.000-2.500 €: cota de autónomo con tarifa plana (~960-1.060 €/ano), hosting (~360 €/ano), asesoría fiscal (720 €/ano), dominio (15 €/ano) e a taxa única de Google Play (25 $).Tamén hay que sumar o custo de man de obra (Salario estimado de 1200€/mes, que supoñen 1400€/anuais).**Os custos do primeiro ano serian: 16.900€**
+Os custos fixos anuais estímanse en preto de 2.000-2.500 €: cota de autónomo con tarifa plana (~960-1.060 €/ano), hosting (~360 €/ano), asesoría fiscal (720 €/ano), dominio (15 €/ano).Tamén hay que sumar o custo de man de obra (Salario estimado de 1200€/mes, que supoñen 1400€/anuais).**Os custos do primeiro ano serian: 16.900€**
 
 Fronte a estes custos, os ingresos previstos para o primeiro ano (3.700-5.500 €) permiten cubrir os gastos fixos e xerar un beneficio modesto, duns 1.200-3.000 € antes de aplicar o salario do promotor. Aínda que nun inicio os ingresos non cobren a totalidade do salario mensual asignado de 1.200 €, a tendencia de crecemento nas subscricións e nos patrocinadores xeolocalizados permite asimilar este custo salarial de forma gradual ao longo do segundo exercicio.
 
