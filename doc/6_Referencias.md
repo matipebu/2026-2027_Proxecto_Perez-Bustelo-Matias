@@ -10,9 +10,21 @@
 
 ## 1- Sitios web de documentación técnica
 
+*(Puedes añadir aquí la documentación oficial de las herramientas)*
+
 ## 2- Fontes de interes
 
+- [¿Qué es Inertia.js? - Código Facilito](https://codigofacilito.com/articulos/que-es-inertiajs)
+- [Laravel Eloquent ORM en Laravel - Luis Llamas](https://www.luisllamas.es/laravel-eloquent-orm-en-laravel/)
+- [Laravel Herd Pro: entorno de desarrollo local sin configuración - Cursos Desarrollo Web](https://www.cursosdesarrolloweb.es/blog/laravel-herd-pro-entorno-de-desarrollo-local-sin-configuracion-merece-la-pena)
+- [PostgreSQL y PostGIS: qué son y cómo se relacionan - Geoinnova](https://geoinnova.org/blog-territorio/postgresql-ypostgis-que-son-y-como-se-relacionan/)
+
 ## 3- Sitios oficiais do software utilizado
+
+- [Laravel Herd para Windows](https://herd.laravel.com/windows)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Docker](https://www.docker.com/)
+- [Figma](https://www.figma.com/)
 
 ## 4- Normas ou documentos legais
 
