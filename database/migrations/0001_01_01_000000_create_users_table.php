@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+
+
+            //Creamos campos de Rol y el id que se guarda en Stripe
+            $table->string('rol')->default('basico');
+            $table->string('stripe_customer_id')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
         });
