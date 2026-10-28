@@ -14,6 +14,9 @@ use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
+
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 /**
  * @property int $id
  * @property string $name
@@ -46,5 +49,33 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    public function puntos(): HasMany
+    {
+        return $this->hasMany(PuntoDePesca::class);
+    }
+
+    public function capturas(): HasMany
+    {
+        return $this->hasMany(Captura::class);
+    }
+
+    public function suscripciones(): HasMany
+    {
+        return $this->hasMany(Suscripcion::class);
+    }
+
+    public function anuncios(): HasMany
+    {
+        return $this->hasMany(Anuncio::class);
+    }
+
+    public function esPremium(): bool
+    {
+        return $this->suscripciones()
+            ->where('estado_pago', 'activa')
+            ->whereDate('fecha_fin', '>=', now())
+            ->exists();
     }
 }

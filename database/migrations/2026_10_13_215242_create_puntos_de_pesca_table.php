@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('nombre');
-            $table->json('coordenadas');          // {"lat": 42.21, "lng": -8.81}
+            $table->json('coordenadas');                 // {"lat": 42.21, "lng": -8.81}
             $table->text('notas')->nullable();
-            $table->json('fotos')->nullable();
+            $table->json('fotos')->nullable();           // sustituye a foto_url
             $table->timestamps();
         });
     }

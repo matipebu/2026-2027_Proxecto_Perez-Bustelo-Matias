@@ -12,15 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('suscripciones', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        $table->string('tipo')->default('mensual');        // mensual | anual
-        $table->string('estado_pago');                     // activa | cancelada | impagada
-        $table->string('stripe_id')->nullable();
-        $table->date('fecha_inicio')->nullable();
-        $table->date('fecha_fin')->nullable();
-        $table->timestamps();
-    });
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('tipo')->default('mensual');   // mensual | anual
+            $table->string('estado_pago');                // activa | cancelada | impagada
+            $table->string('stripe_id')->nullable();
+            $table->date('fecha_inicio')->nullable();
+            $table->date('fecha_fin')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**
