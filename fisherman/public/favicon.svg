@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14586B" stroke-width="2">
+  <path d="M4 11h1" />
+  {/* Se añadió fill="none" para eliminar el fondo gris */}
+  <path d="M8 15a2 2 0 0 1-4 0V3a1 1 0 0 1 1-1h.5C14 2 20 9 20 18v4" fill="none" />
+  <circle cx="18" cy="18" r="2" stroke="#C2410C" fill="none" />
+</svg>
