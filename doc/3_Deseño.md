@@ -56,7 +56,7 @@
 - **Modelo Entidade/Relación**:
   <p align="center">
 
-    <img src="./imagenes/Modelo Entidad Relacion.png" alt="Modelo Entidad/Relacion">
+    <img src="./imagenes/Diagrama Entidad Relacion.png" alt="Modelo Entidad/Relacion">
 
   </p>
 
@@ -71,107 +71,8 @@
 
 ---
 
-## 4.1. Inicio de Sesión
+### Figma
 
-### Versión Escritorio
+[Enlace a diseño de Fisherman](https://www.figma.com/design/yYbL7SPcIb3BtITRhXBbfS/FishermanWEB?m=auto&t=ueUbcOwy2WCxJYGf-6)
 
-![Inicio de Sesión - Escritorio](./imagenes/Mockups/1.InicioSesión/Desktop%20-%203.png)
 
-### Versión Móbil
-
-![Inicio de Sesión - Móbil](./imagenes/Mockups/1.InicioSesión/movil.png)
-
----
-
-## 4.2. Puntos no Mapa
-
-### Versión Escritorio
-
-![Puntos no Mapa - Escritorio](./imagenes/Mockups/2.PuntosMapa/escritorio.png)
-
-### Versión Móbil
-
-![Puntos no Mapa - Móbil](./imagenes/Mockups/2.PuntosMapa/movil.png)
-
----
-
-## 4.3. Punto Seleccionado
-
-### Versión Escritorio
-
-![Punto Seleccionado - Escritorio](./imagenes/Mockups/3.PuntoSelec/escritorio.png)
-
-### Versión Móbil
-
-![Punto Seleccionado - Móbil](./imagenes/Mockups/3.PuntoSelec/movil.png)
-
----
-
-## 4.4. Negocio Seleccionado
-
-### Versión Escritorio
-![Negocio Seleccionado - Escritorio](./imagenes/Mockups/4.NegocioSelec/escritorio.png)
-
-### Versión Móbil
-![Negocio Seleccionado - Móbil](./imagenes/Mockups/4.NegocioSelec/movil.png)
-
----
-
-## 4.5. Listado de Puntos
-
-### Versión Escritorio
-
-![Listado de Puntos - Escritorio](./imagenes/Mockups/5.listadoPuntos/escritorio.png)
-
-### Versión Móbil
-
-![Listado de Puntos - Móbil](./imagenes/Mockups/5.listadoPuntos/movil.png)
-
----
-
-## 4.6. Novo Punto
-
-### Versión Escritorio
-
-![Novo Punto - Escritorio](./imagenes/Mockups/6.NuevoPunto/escritorio.png)
-
-### Versión Móbil
-
-![Novo Punto - Móbil](./imagenes/Mockups/6.NuevoPunto/movil.png)
-
----
-
-## 4.7. Capturas de Punto
-
-### Versión Escritorio
-
-![Capturas de Punto - Escritorio](./imagenes/Mockups/7.CapturasPunto/escritorio.png)
-
-### Versión Móbil
-![Capturas de Punto - Móbil](./imagenes/Mockups/7.CapturasPunto/movil.png)
-
----
-
-## 4.8. Engadir Captura
-
-### Versión Escritorio
-
-![Engadir Captura - Escritorio](./imagenes/Mockups/8.AddCaptura/escritorio.png)
-
-### Versión Móbil
-
-![Engadir Captura - Móbil](./imagenes/Mockups/8.AddCaptura/movil.png)
-
----
-
-## 4.9. Modificar Negocio
-
-### Versión Escritorio
-
-![Modificar Negocio - Escritorio](./imagenes/Mockups/9.ModificarNegocio/escritorio.png)
-
-### Versión Móbil
-
-![Modificar Negocio - Móbil](./imagenes/Mockups/9.ModificarNegocio/movil.png)
-
-[**<-Anterior**](../README.md)
