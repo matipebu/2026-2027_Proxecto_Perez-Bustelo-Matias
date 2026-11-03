@@ -10,29 +10,28 @@
 
 ## 1- Codificación
 
-> Crea unha carpeta no teu repositorio e sube o código frecuentemente.
->
-> Mentres se vai codificando a aplicación, iranse atopando problemas e haberá que ir modificando aspectos do deseño. Estes cambios tamén se deben recoller na documentación.
+[**Ir a proyecto**](../proyecto)
 
 ## 2- Prototipos
 
-> A medida que se vai codificando crearanse varios prototipos, preferentemente realizados con Figma. Para cada un indicar unha descrición das funcionalidades implementadas.
->
-> Debes ir incluindo unha mostra representativan dos prototipos da aplicación.
->
-> Os proptotipos axudan no deseño da aplicación. Podes empregar:
->
-> - [Sketch](https://www.sketch.com/)
-> - [Figma](https://www.figma.com/). Recomendada
-> - [Proto.io](https://proto.io/)
->
-> A mellor opción é empregar Figma xa que esta é unha ferramenta en línea colavorativa. 
-> **Comparte o prototipo cos profesores por medio de Figma ou descarga o arquivo local o cal subirás o teu repositorio de GitHub**.
-> **Este prototipos deberían estar listo e enviados o titor para revisalo na primeira semana desta fase.**
+> - [Figma](https://www.figma.com/).
 
 ## 3- Innovación
 
-No caso de utilizar tecnoloxías diferentes ás estudadas no ciclo formativo, fai unha descrición dos retos asumidos e como se resolveron.
+- Inertia.js: permite crear una aplicación web con React usando las rutas y controladores de Laravel, sin necesidad de una API REST independiente.
+
+- Eloquent ORM: representa cada tabla como una clase PHP y las relaciones como métodos, evitando escribir SQL a mano.
+
+- Laravel Herd: entorno de desarrollo local que instala PHP, Nginx y Composer sin configuración manual.
+
+- PostGIS: extensión de PostgreSQL para datos geográficos, que prepara la detección automática de la zona de cada punto de pesca.
+
+- Vite: compila React y Tailwind y recarga el navegador al guardar cada cambio.
+
+- Tailwind CSS: framework de CSS de utilidades que permite dar estilo directamente desde las clases de cada elemento.
+
+- Leaflet: biblioteca de código abierto para mostrar los puntos, las zonas y los anuncios en un mapa interactivo.
+
 
 ## 4- Probas
 
