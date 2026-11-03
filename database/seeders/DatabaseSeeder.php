@@ -18,7 +18,8 @@ class DatabaseSeeder extends Seeder
     $this->call([
         UsuarioSeeder::class,
         PescaSeeder::class,
-        AnuncioSeeder::class
+        AnuncioSeeder::class,
+        ZonaSeeder::class
     ]);
     }
 }

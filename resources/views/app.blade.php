@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
         
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
@@ -40,10 +41,10 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name', 'Fisherman') }}</title>
         </x-inertia::head>
     </head>
-    <body class="font-sans antialiased">
+    <body>
         <x-inertia::app />
     </body>
 </html>

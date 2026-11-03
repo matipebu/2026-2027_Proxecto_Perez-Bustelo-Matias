@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('zonas', function (Blueprint $table) {
-        $table->id();
-        $table->string('nombre')->unique();
-        $table->json('geometria')->nullable(); // polígono GeoJSON de la ría
-        $table->timestamps();
-    });
+            $table->id();
+            $table->string('nombre')->unique();
+            $table->json('geometria')->nullable(); // polígono GeoJSON de la ría
+            $table->timestamps();
+        });
     }
 
     /**
