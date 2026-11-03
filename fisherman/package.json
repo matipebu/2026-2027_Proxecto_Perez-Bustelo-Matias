@@ -53,7 +53,7 @@
         "babel-plugin-react-compiler": "^1.0.0",
         "postcss": "^8.5.32",
         "tailwindcss": "^4.3.4",
-        "vite-plus": "0.3.0"
+        "vite-plus": "^1.4.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
