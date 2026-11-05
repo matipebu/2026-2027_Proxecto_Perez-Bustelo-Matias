@@ -10,7 +10,7 @@
 
 ## 1- Codificación
 
-[**Ir a proyecto**](../proyecto)
+- [**Ir a proyecto**](../fisherman/)
 
 ## 2- Prototipos
 
