@@ -1,25 +1,19 @@
-import { createInertiaApp } from '@inertiajs/react';
-import { Toaster } from '@/components/ui/sonner';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { initializeTheme } from '@/hooks/use-appearance';
-import AppLayout from '@/layouts/app-layout';
-import AuthLayout from '@/layouts/auth-layout';
+import { createInertiaApp } from "@inertiajs/react";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import MainLayout from '@/layouts/mainLayout';
 import SettingsLayout from '@/layouts/settings/layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Fisherman';
+const appName = import.meta.env.VITE_APP_NAME || "Fisherman";
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     layout: (name) => {
         switch (true) {
-            case name === 'welcome':
-                return null;
-            case name.startsWith('auth/'):
-                return AuthLayout;
-            case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
+            case name.startsWith("settings/"):
+                return [MainLayout, SettingsLayout];
             default:
-                return AppLayout;
+                return MainLayout;
         }
     },
     strictMode: true,
@@ -32,9 +26,6 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#4B5563',
+        color: "#4B5563",
     },
 });
-
-// This will set light / dark mode on load...
-initializeTheme();

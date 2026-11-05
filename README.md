@@ -66,8 +66,6 @@ Desarrollado por Matías Pérez-Bustelo, el desarrollo del proyecto es full-stac
 
 ## Índice
 
-> *EXPLICACIÓN*: Simplemente indexa ordenadamente todo o tey proxecto.
-
 1. [Anteproyecto](doc/1_Anteproxecto.md)
 2. [Análise](doc/2_Analise.md)
 3. [Deseño](doc/3_Deseño.md)

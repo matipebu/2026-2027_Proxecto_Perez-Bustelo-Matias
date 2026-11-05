@@ -1,10 +1,9 @@
 import React from "react";
-import MainLayout from "../layouts/mainLayout";
-import Button from "../components/comunes/Button";
+import Button from "@/components/comunes/Button";
 
 export default function Welcome(props) {
     return (
-        <MainLayout>
+        <>
             <section className="flex flex-col items-center text-center gap-6">
                 <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-cabecera">
                     Tu mapa personal de pesca
@@ -147,6 +146,6 @@ export default function Welcome(props) {
                     texto="Registrar mi negocio"
                 />
             </section>
-        </MainLayout>
+        </>
     );
 }
