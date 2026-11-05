@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 @import "tw-animate-css";
 
 @source '../views';
@@ -146,8 +145,12 @@
 }
 
 @layer base {
-    * {
-        @apply border-border;
+    *,
+    *::after,
+    *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
     }
 
 
@@ -157,24 +160,21 @@
         width: 100%;
         display: grid;
         grid-template-rows: auto 1fr auto;
-        background-color: #e2dcda;
         color: var(--color-borde-oscuro);
+        background-color: var(--color-fondo);
+        overflow-x: hidden; 
         margin: 0;
     }
 
     #app {
-        display: contents;
+        display: contents; 
     }
 
     main {
         max-width: 100%;
         width: 100%;
-        overflow-y: hidden;
         display: flex;
         flex-direction: column;
-        justify-content: center;
         gap: 1rem;
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
     }
 }

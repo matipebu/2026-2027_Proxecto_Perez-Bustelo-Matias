@@ -1,28 +1,33 @@
-import React from 'react';
+import { Link } from '@inertiajs/react';
 
-export default function Button({ href, texto, variante = 'primary', className = ''})
-{
-    const clasesBase = "font-medium px-6 py-2.5 rounded-lg transition-colors inline-flex items-center justify-center text-center shadow-sm";
+export default function Button({ href = null, variante = 'primary', texto, className = '', children, ...props }) {
     
-    const variantes = {
-        primary: "bg-cabecera text-blanco hover:opacity-90",
-        secondary: "border border-cabecera text-cabecera hover:bg-cabecera/10",
-        accent: "bg-punto-seleccionado text-blanco hover:opacity-90"
-    };
-
-    const clases = `${clasesBase} ${variantes[variante] || variantes.primary} ${className}`;
+    let clasesBase = "px-4 py-2 rounded shadow-sm transition-colors flex justify-center items-center cursor-pointer ";
+    
+    if (variante === 'primary') {
+        clasesBase += "bg-cabecera text-blanco hover:opacity-90 ";
+    } else if (variante === 'secondary') {
+        clasesBase += "bg-white text-cabecera border border-cabecera hover:opacity-80 ";
+    }
 
     if (href) {
         return (
-            <a href={href} className={clases}>
-                {texto}
-            </a>
+            <Link 
+                href={href} 
+                className={`${clasesBase} ${className}`} 
+                {...props}
+            >
+                {texto || children}
+            </Link>
         );
     }
 
     return (
-        <button className={clases}>
-            {texto}
+        <button 
+            className={`${clasesBase} ${className}`} 
+            {...props}
+        >
+            {texto || children}
         </button>
     );
 }
