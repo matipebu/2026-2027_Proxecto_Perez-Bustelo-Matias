@@ -1,6 +1,6 @@
-# Proxecto fin de ciclo
+# Fisherman
 
-- [Proxecto fin de ciclo](#proxecto-fin-de-ciclo)
+- [Fisherman](#proxecto-fin-de-ciclo)
   - [Taboleiro do proyecto](#taboleiro-do-proyecto)
   - [Descrición](#descrición)
   - [Instalación / Posta en marcha](#instalación--posta-en-marcha)
@@ -11,22 +11,45 @@
   - [Guía de contribución](#guía-de-contribución)
   - [Links](#links)
 
-> *EXPLICACIÓN*: Este documento será a "*páxina de aterrizaxe*" do teu proxecto. Será ou primeiro que vexan vos que se interesen por el. Cúida a sua redacción con todo ou mimo. Elimina posteriormente todas as lineas "EXPLICACIÓN*" cando creas finalizada a súa redacción.
-> Podes acompañar á redacción deste ficheiro con imaxes ou gifs, pero non abuses deles.
+
 
 ## Taboleiro do proyecto
 
-> *EXPLICACIÓN:* neste punto indica se o proyecto está en fase de desenrolo ou finalizado.
+> *EN DESARROLLO*
 
 ## Descrición
 
-> *EXPLICACIÓN*: Realiza unha breve descrición do proxecto. Non menos de 100 palabras e non máis de 300. Resalta o fundamental *coas túas propias palabras**. Utiliza unha linguaxe correcta, *pero natural**, que o entenda todo o mundo, mesmo e en especial, as persoas que non teñan un coñecemento técnico avanzado. Pode ser un estracto ou resumo de apartados que xa contemples noutros ficheiros.
-> Descrición básica das ferramentas/tecnoloxías/linguaxes de programación,... empregados.
+Fisherman es una aplicación web diseñada para la comunidad de pescadores aficionados de Galicia. Permite a los usuarios registrar y gestionar sus propios puntos de pesca en un mapa personal, consultar información en tiempo real sobre mareas, condiciones meteorológicas y vedas vigentes en cada zona, y registrar las capturas obtenidas en cada salida.
+
+El proyecto está desarrollado con backend en Laravel (PHP) con PostgreSQL y PostGIS para la gestión geográfica, pasarelas de pago con Stripe para cuentas Premium e integraciones con las APIs de AEMET OpenData y Puertos del Estado, todo ello complementado en el frontend con React conectado mediante Inertia.js, estilos en Tailwind CSS y mapas interactivos con Leaflet.
 
 ## Instalación / Posta en marcha
 
-> *EXPLICACIÓN*: Neste apartado describe con toda precisión e a poder ser coa maior simplicidade/facilidade posible, como poñer en marcha a túa aplicación para probala (nun ambiente local). Valorarase moi positivamente que este proceso sexa o máis fácil posible, cunha simple instrución (p. e. un script de instalación, descarga e posta en marcha dun contedor,...).
->
+Para poner en marcha el entorno de desarrollo local, asegúrate de tener instalado **PHP** una herramienta como **Laravel Herd** y **Docker**. Sigue estos sencillos pasos desde la carpeta `fisherman`:
+
+1. Instala las dependencias de PHP:
+   ```bash
+   composer install --ignore-platform-req=php
+   ```
+2. Instala las dependencias de Node.js:
+   ```bash
+   npm install
+   ```
+3. Configura el archivo de entorno y genera la clave de seguridad:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Configura tu base de datos (SQLite o contenedor Docker) y ejecuta las migraciones:
+   ```bash
+   php artisan migrate
+   ```
+5. Arranca el servidor de desarrollo de frontend (Vite+):
+   ```bash
+   npm run dev
+   ```
+6. Vincula el proyecto en Laravel Herd o accede a través de tu servidor local configurado en `http://fisherman.test`.
+
 
 ## Uso
 
@@ -35,7 +58,7 @@
 
 ## Sobre o autor
 
-> *EXPLICACIÓN*: Realiza unha breve descrición de quen es (perfil profesional), os teus puntos fortes, ou tecnoloxías que máis dominas... a motivación do proxecto, tendo sobre todo en conta un nicho de mercado sen explotar.. *Non máis de 200 palabras**. Indica a forma fiable de contactar contigo durante o proceso de creación do proxecto.
+Desarrollado por Matías Pérez-Bustelo, el desarrollo del proyecto es full-stack con PHP/Laravel y tecnologías de frontend como React y Tailwind CSS. Este proyecto tiene la finalidad de crear una única aplicación donde se pueda consultar todo antes de pescar y guardar información para los usuarios de pesca. También una plataforma para que las tiendas relacionadas se promocionen.
 
 ## Licenza
 
@@ -52,6 +75,7 @@
 5. [Implantación](doc/5_Implantación.md)
 6. [Referencias](doc/6_Referencias.md)
 7. [Incidencias](doc/7_Incidencias.md)
+8. [Proyecto](fisherman/)
 
 ## Guía de contribución
 
