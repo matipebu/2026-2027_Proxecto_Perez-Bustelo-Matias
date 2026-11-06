@@ -19,8 +19,7 @@ return new class extends Migration
             $table->string('password');
 
 
-            //Creamos campos de Rol y el id que se guarda en Stripe
-            $table->string('rol')->default('basico');
+            $table->string('rol')->default('pescador');
             $table->string('stripe_customer_id')->nullable();
 
             $table->rememberToken();

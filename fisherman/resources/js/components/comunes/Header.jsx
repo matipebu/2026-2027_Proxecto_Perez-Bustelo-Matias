@@ -8,6 +8,7 @@ export default function Header() {
     const { auth } = usePage().props;
     const nombreUsuario = auth.user ? auth.user.name : 'Invitado';
 
+
     //Variables de ddl para saber si esta abierto
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);

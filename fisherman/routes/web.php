@@ -22,7 +22,7 @@ Route::get('/cookies', function () {
 });
 
 Route::get('/negocios/registro', function () {
-    return Inertia::render('pagos/registro-negocio'); // O la ruta donde guardes el archivo
+    return Inertia::render('pagos/registro-negocio'); 
 });
 
 
