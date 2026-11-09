@@ -39,23 +39,20 @@ export default function Profile({ mustVerifyEmail, status }) {
                     >
                         {({ processing, errors }) => (
                             <>
-                                <div className="grid gap-2">
-                                    <Label htmlFor="name" className="text-cabecera font-semibold flex items-center gap-2">
-                                        <User className="w-4 h-4" /> Nombre
-                                    </Label>
-                                    <Input
-                                        id="name"
-                                        className="mt-1 block w-full border-cabecera/20 focus:border-cabecera focus:ring-cabecera/20"
-                                        defaultValue={auth.user.name}
-                                        name="name"
-                                        required
-                                        autoComplete="name"
-                                        placeholder="Tu nombre completo"
-                                    />
-                                    <InputError className="mt-2" message={errors.name} />
-                                </div>
+                                <Label htmlFor="name" className="text-cabecera font-semibold flex items-center gap-2">
+                                    <User className="w-4 h-4" /> Nombre
+                                </Label>
+                                <Input
+                                    id="name"
+                                    className="mt-1 block w-full border-cabecera/20 focus:border-cabecera focus:ring-cabecera/20"
+                                    defaultValue={auth.user.name}
+                                    name="name"
+                                    required
+                                    autoComplete="name"
+                                    placeholder="Tu nombre completo"
+                                />
+                                <InputError className="mt-2" message={errors.name} />
 
-                                <div className="grid gap-2">
                                     <Label htmlFor="email" className="text-cabecera font-semibold flex items-center gap-2">
                                         <Mail className="w-4 h-4" /> Correo electrónico
                                     </Label>
@@ -67,13 +64,12 @@ export default function Profile({ mustVerifyEmail, status }) {
                                         name="email"
                                         required
                                         autoComplete="username"
-                                        placeholder="tucorreo@ejemplo.com"
+                                        placeholder="correo@fisherman.com"
                                     />
                                     <InputError className="mt-2" message={errors.email} />
-                                </div>
 
                                 {mustVerifyEmail && auth.user.email_verified_at === null && (
-                                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-2">
+                                    <>
                                         <p className="text-sm text-amber-800">
                                             Tu dirección de correo electrónico no está verificada.{' '}
                                             <Link
@@ -86,27 +82,24 @@ export default function Profile({ mustVerifyEmail, status }) {
                                         </p>
 
                                         {status === 'verification-link-sent' && (
-                                            <div className="mt-3 text-sm font-bold text-green-600 bg-green-50 p-2 rounded border border-green-200">
+                                            <p className="mt-3 text-sm font-bold text-green-600 bg-green-50 p-2 rounded border border-green-200">
                                                 Se ha enviado un nuevo enlace de verificación a tu correo.
-                                            </div>
+                                            </p>
                                         )}
-                                    </div>
+                                    </>
                                 )}
 
-                                <div className="flex items-center justify-end pt-4">
                                     <Button
                                         type="submit"
                                         disabled={processing}
                                         variante="primary"
-                                        className="w-full sm:w-auto px-8"
+                                        className="w-full self-center sm:w-auto px-8"
                                         texto={processing ? 'Guardando...' : 'Guardar cambios'}
                                     />
-                                </div>
                             </>
                         )}
                     </Form>
 
-                {/* Sección de Eliminar Cuenta */}
                 <section className="w-full mt-8 border border-red-200 rounded-xl p-6 sm:p-10 bg-white/60 shadow-sm">
                     <DeleteUser />
                 </section>
