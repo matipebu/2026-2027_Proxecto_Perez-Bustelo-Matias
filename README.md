@@ -25,7 +25,7 @@ El proyecto está desarrollado con backend en Laravel (PHP) con PostgreSQL y Pos
 
 ## Instalación / Posta en marcha
 
-## 0. Requisitos Previos
+### 0. Requisitos Previos
 
 Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en tu sistema:
 *   **Git** (para el control de versiones).
@@ -36,7 +36,7 @@ Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en
 ---
 
 
-## 1. Instalar dependencias del Backend 
+### 1. Instalar dependencias del Backend 
 
 Utiliza Composer (incluido en Laravel Herd) para instalar todas las dependencias de Laravel:
 
@@ -44,7 +44,7 @@ Utiliza Composer (incluido en Laravel Herd) para instalar todas las dependencias
 composer install
 ```
 
-## 2. Instalar dependencias del Frontend 
+### 2. Instalar dependencias del Frontend 
 
 Instala los paquetes de JavaScript, incluyendo React, Inertia, Tailwind CSS, Leaflet y Lucide-React:
 
@@ -52,7 +52,7 @@ Instala los paquetes de JavaScript, incluyendo React, Inertia, Tailwind CSS, Lea
 npm install
 ```
 
-## 3. Configurar las Variables de Entorno
+### 3. Configurar las Variables de Entorno
 
 Duplica el archivo de ejemplo para crear tu configuración local:
 
@@ -66,7 +66,7 @@ Genera la clave de seguridad de la aplicación Laravel:
 php artisan key:generate
 ```
 
-## 4. Configurar la Base de Datos y Correo
+### 4. Configurar la Base de Datos y Correo
 
 Abre el archivo `.env` recién creado en tu editor de código y configura la conexión a tu base de datos PostgreSQL con soporte PostGIS:
 
@@ -91,7 +91,7 @@ MAIL_USERNAME=tu_usuario_mailtrap
 MAIL_PASSWORD=tu_contraseña_mailtrap
 ```
 
-## 4. Ejecutar las Migraciones
+### 5. Ejecutar las Migraciones
 
 Una vez conectada la base de datos, crea las tablas necesarias (usuarios, puntos, capturas, negocios, etc.):
 
@@ -99,7 +99,7 @@ Una vez conectada la base de datos, crea las tablas necesarias (usuarios, puntos
 php artisan migrate
 ```
 
-## 5. Compilar y Levantar
+### 6. Compilar y Levantar
 
 Para compilar Tailwind CSS, React y habilitar el Hot-Module Replacement, inicia Vite:
 
@@ -107,7 +107,7 @@ Para compilar Tailwind CSS, React y habilitar el Hot-Module Replacement, inicia 
 npm run dev
 ```
 
-## 6. Acceder a la Aplicación
+### 7. Acceder a la Aplicación
 
 Si estás utilizando **Laravel Herd**, tu proyecto ya estará siendo servido automáticamente con un dominio local seguro. Abre tu navegador y visita:
 
@@ -115,7 +115,6 @@ Si estás utilizando **Laravel Herd**, tu proyecto ya estará siendo servido aut
 http://fisherman.test
 ```
 *(Si no usas Herd, puedes levantar el servidor de PHP de Laravel en otra pestaña de la terminal con el comando `php artisan serve` y acceder a `http://localhost:8000`).*
-
 
 ## Uso
 
