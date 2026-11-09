@@ -15,6 +15,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('mapa', 'mapa')->name('mapa');
 });
 
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('puntos', 'puntos')->name('puntos');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('capturas', 'capturas')->name('capturas');
+});
+
 Route::get('/aviso-legal', function () {
     return Inertia::render('legal/avisoLegal');
 });
@@ -30,5 +38,12 @@ Route::get('/cookies', function () {
 Route::get('/negocios/registro', function () {
     return Inertia::render('pagos/registro-negocio'); 
 });
+
+//TEMPORALES
+// routes/web.php
+Route::get('/ui-capturas', function () {
+    return Inertia::render('capturas'); // O la ruta donde tengas tu archivo
+});
+
 
 require __DIR__.'/settings.php';

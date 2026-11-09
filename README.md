@@ -38,6 +38,8 @@ Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en
 
 ### 1. Instalar dependencias del Backend 
 
+Antes de nada descarga el proyecto y accede a la carpeta de fisherman con `cd fisherman`.
+
 Utiliza Composer (incluido en Laravel Herd) para instalar todas las dependencias de Laravel:
 
 ```bash
