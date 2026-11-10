@@ -6,7 +6,7 @@ export default function Welcome(props) {
     return (
         <>
             <section 
-                className="relative w-[100vw] left-1/2 -translate-x-1/2 flex flex-col items-center text-center gap-6 pt-16 pb-12 mb-8 bg-cover bg-center bg-no-repeat shadow-md "
+                className="relative w-screen left-1/2 -translate-x-1/2 flex flex-col items-center text-center gap-6 pt-16 pb-12 mb-8 bg-cover bg-center bg-no-repeat shadow-md "
                 style={{ 
                     backgroundImage: "linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url('/images/fondo-ola.png')" 
                 }}>
@@ -42,9 +42,7 @@ export default function Welcome(props) {
 
                 <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <li className="border border-cabecera/20 rounded-xl p-6 bg-white/60 flex flex-col justify-start shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md">
-                        <div className="bg-cabecera/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-cabecera">
-                            <Map className="w-6 h-6" strokeWidth={2} />
-                        </div>
+                        <Map className="w-10 h-10 bg-cabecera/10 p-2 rounded-full flex items-center justify-center mb-4 text-cabecera" strokeWidth={2} />
                         <h3 className="text-xl font-bold mb-2 text-cabecera">
                             Mapa de puntos
                         </h3>
@@ -55,9 +53,7 @@ export default function Welcome(props) {
                     </li>
 
                     <li className="border border-cabecera/20 rounded-xl p-6 bg-white/60 flex flex-col justify-start shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md">
-                        <div className="bg-cabecera/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-cabecera">
-                            <Waves className="w-6 h-6" strokeWidth={2} />
-                        </div>
+                        <Waves className="w-10 h-10 bg-cabecera/10 p-2 rounded-full flex items-center justify-center mb-4 text-cabecera" strokeWidth={2} />
                         <h3 className="text-xl font-bold mb-2 text-cabecera">
                             Mareas y tiempo
                         </h3>
@@ -68,9 +64,7 @@ export default function Welcome(props) {
                     </li>
 
                     <li className="border border-cabecera/20 rounded-xl p-6 bg-white/60 flex flex-col justify-start shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md">
-                        <div className="bg-cabecera/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-cabecera">
-                            <Camera className="w-6 h-6" strokeWidth={2} />
-                        </div>
+                        <Camera className="w-10 h-10 bg-cabecera/10 p-2 rounded-full flex items-center justify-center mb-4 text-cabecera" strokeWidth={2} />
                         <h3 className="text-xl font-bold mb-2 text-cabecera">
                             Registro de capturas
                         </h3>
@@ -87,10 +81,8 @@ export default function Welcome(props) {
 
                 <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <li className="border border-cabecera/20 rounded-xl p-6 bg-white/60 flex flex-col justify-between shadow-sm">
-                        <div>
-                            <h3 className="text-xl font-bold mb-2 text-cabecera">Gratuito</h3>
-                            <p className="text-3xl font-bold mb-4 text-cabecera">0 €</p>
-                        </div>
+                        <h3 className="text-xl font-bold mb-2 text-cabecera">Gratuito</h3>
+                        <p className="text-3xl font-bold mb-4 text-cabecera">0 €</p>
                         <ul className="text-sm text-borde-oscuro/80 flex flex-col gap-3 mt-2">
                             <li className="flex items-center gap-2">
                                 <Check className="w-4 h-4 text-cabecera/60 shrink-0" strokeWidth={2.5} />
@@ -112,12 +104,10 @@ export default function Welcome(props) {
                     </li>
 
                     <li className="border border-cabecera/20 rounded-xl p-6 bg-white/60 flex flex-col justify-between shadow-sm">
-                        <div>
-                            <h3 className="text-xl font-bold mb-2 text-cabecera">Premium mensual</h3>
-                            <p className="text-3xl font-bold mb-4 text-cabecera">
-                                4,99 € <span className="text-sm font-normal text-borde-oscuro/70">/ mes</span>
-                            </p>
-                        </div>
+                        <h3 className="text-xl font-bold mb-2 text-cabecera">Premium mensual</h3>
+                        <p className="text-3xl font-bold mb-4 text-cabecera">
+                            4,99 € <span className="text-sm font-normal text-borde-oscuro/70">/ mes</span>
+                        </p>
                         <ul className="text-sm text-borde-oscuro/80 flex flex-col gap-3 mt-2">
                             <li className="flex items-center gap-2">
                                 <Check className="w-4 h-4 text-punto-seleccionado shrink-0" strokeWidth={3} />
@@ -164,10 +154,7 @@ export default function Welcome(props) {
             </section>
 
             <section className="border border-cabecera/20 rounded-xl p-8 bg-white/60 flex flex-col md:flex-row justify-between items-center gap-6 mb-8 shadow-sm">
-                <div className="flex items-center gap-6">
-                    <div className="hidden md:flex bg-cabecera/10 w-16 h-16 rounded-full items-center justify-center text-cabecera shrink-0">
-                        <Store className="w-8 h-8" strokeWidth={2} />
-                    </div>
+                    <Store className="flex p-3 bg-cabecera/10 w-16 h-16 rounded-full items-center justify-center text-cabecera shrink-0" strokeWidth={2} />
                     <div className="flex flex-col gap-2 max-w-xl">
                         <h3 className="text-2xl font-bold text-cabecera">
                             ¿Tienes una tienda de pesca o un negocio náutico?
@@ -178,7 +165,6 @@ export default function Welcome(props) {
                             al mes.
                         </p>
                     </div>
-                </div>
                 <Button
                     href="/negocios/registro"
                     variante="secondary"

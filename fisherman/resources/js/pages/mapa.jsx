@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Head } from '@inertiajs/react';
-import { Plus, Minus, Store, Fish, Maximize, Minimize } from 'lucide-react';
+import { Plus, Minus, Store, Maximize, Minimize } from 'lucide-react';
 import MapaLayout from '@/layouts/mapaLayout';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
@@ -32,17 +32,20 @@ export default function MapaPuntos() {
 
     const toggleFullScreen = () => {
         setIsFullScreen(!isFullScreen);
+        // Damos tiempo a la animación para recalcular el tamaño del mapa
         setTimeout(() => mapRef.current?.invalidateSize(), 300);
     };
 
     return (
-        <section className="flex flex-col md:flex-row w-full h-full min-h-0 bg-fondo">
+        // Fragmento de React: inyecta sus hijos directos en el <main> del layout
+        <>
             <Head title="Mapa" />
             
-            <article 
+            {/* --- SECTION 1: EL MAPA --- */}
+            <section 
                 className={`relative transition-all duration-300 bg-fondo shrink-0 ${
                     isFullScreen 
-                        ? 'fixed inset-0 z-100 w-screen h-screen' 
+                        ? 'fixed inset-0 z-[100] w-screen h-screen' 
                         : 'w-full h-[40vh] md:h-full md:flex-1'
                 }`}
             >
@@ -69,10 +72,11 @@ export default function MapaPuntos() {
                     </Marker>
                 </MapContainer>
 
-                <button className="absolute top-4 left-4 z-10 bg-principal hover:bg-cabecera text-blanco font-medium px-3 py-1.5 text-sm rounded shadow-md flex items-center gap-1.5 transition-colors cursor-pointer">
+                <button className="absolute top-4 left-4 z-10 bg-principal hover:bg-cabecera text-blanco font-medium px-3 py-1.5 text-sm rounded shadow-md flex items-center gap-1.5 transition-colors cursor-pointer border-none">
                     + Novo punto
                 </button>
 
+                {/* Controles flotantes de zoom y pantalla completa */}
                 <nav className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                     <button 
                         onClick={toggleFullScreen}
@@ -83,59 +87,61 @@ export default function MapaPuntos() {
                     </button>
 
                     <menu className="flex flex-col shadow-md rounded bg-blanco overflow-hidden p-0 m-0 border border-borde-oscuro/10">
-                        <button onClick={handleZoomIn} className="p-1.5 hover:bg-fondo border-b border-borde-oscuro/10 text-cabecera transition-colors cursor-pointer">
+                        <button onClick={handleZoomIn} className="p-1.5 hover:bg-fondo border-b border-borde-oscuro/10 text-cabecera transition-colors cursor-pointer bg-transparent">
                             <Plus className="w-4 h-4" />
                         </button>
-                        <button onClick={handleZoomOut} className="p-1.5 hover:bg-fondo text-cabecera transition-colors cursor-pointer">
+                        <button onClick={handleZoomOut} className="p-1.5 hover:bg-fondo text-cabecera transition-colors cursor-pointer bg-transparent border-none">
                             <Minus className="w-4 h-4" />
                         </button>
                     </menu>
                 </nav>
-            </article>
+            </section>
 
+            {/* --- SECTION 2: EL LISTADO LATERAL --- */}
             {!isFullScreen && (
-                <aside className="w-full md:w-87.5 h-full bg-fondo p-3 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-borde-oscuro/20 shadow-inner overflow-hidden shrink-0 relative z-20">
+                <section className="w-full md:w-87.5 h-full bg-fondo p-3 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-borde-oscuro/20 shadow-inner overflow-hidden shrink-0 relative z-20">
                     
                     <article className="border-2 border-punto-seleccionado rounded-md p-2.5 bg-blanco shadow-sm flex flex-col gap-2 shrink-0">
-                        <h2 className="text-base font-bold text-cabecera leading-tight">O Rincón do Pescador</h2>
+                        <h2 className="text-base font-bold text-cabecera leading-tight m-0">O Rincón do Pescador</h2>
                         
-                        <section className="hidden md:flex gap-2.5 items-start">
+                        <span className="hidden md:flex gap-2.5 items-start">
                             <figure className="w-16 h-16 m-0 bg-fondo rounded border border-borde-oscuro/20 shrink-0 flex items-center justify-center">
                                 <Store className="text-borde-oscuro/50 w-5 h-5" />
                             </figure>
                             <span className="flex flex-col gap-1 w-full">
-                                <p className="text-[11px] text-borde-oscuro leading-tight">Cebo fresco y natural a diario: coreanos, langostino y más.</p>
-                                <button className="mt-1 border border-punto-seleccionado text-punto-seleccionado hover:bg-punto-seleccionado hover:text-blanco px-2 py-0.5 text-[11px] font-medium rounded transition-colors w-full cursor-pointer">
+                                <p className="text-[11px] text-borde-oscuro leading-tight m-0">Cebo fresco y natural a diario: coreanos, langostino y más.</p>
+                                <button className="mt-1 bg-transparent border border-punto-seleccionado text-punto-seleccionado hover:bg-punto-seleccionado hover:text-blanco px-2 py-0.5 text-[11px] font-medium rounded transition-colors w-full cursor-pointer">
                                     Más info
                                 </button>
                             </span>
-                        </section>
+                        </span>
 
-                        <section className="md:hidden flex flex-col gap-1.5">
+                        <span className="md:hidden flex flex-col gap-1.5">
                             <span className="inline-block px-2 py-0.5 bg-principal/10 border border-principal rounded-full text-[9px] font-semibold w-max text-principal">
                                 Cañas y Carretes
                             </span>
-                            <p className="text-[11px] text-borde-oscuro flex flex-col leading-tight">
+                            <p className="text-[11px] text-borde-oscuro flex flex-col leading-tight m-0">
                                 <span className="text-borde-oscuro/60">Dirección</span>
                                 <span className="font-medium">Calle mayor bajo A - Vilanova</span>
                             </p>
-                            <button className="mt-1 bg-cabecera hover:bg-principal text-blanco font-medium py-1.5 rounded shadow transition-colors w-full text-xs cursor-pointer">
+                            <button className="mt-1 bg-cabecera hover:bg-principal text-blanco font-medium py-1.5 rounded shadow transition-colors w-full text-xs cursor-pointer border-none">
                                 Como llegar
                             </button>
-                        </section>
+                        </span>
                     </article>
 
-                    <section className="flex flex-col gap-0.5 shrink-0 px-1">
-                        <h3 className="text-lg font-bold text-cabecera">Selecciona un punto</h3>
-                        <p className="text-[11px] text-borde-oscuro leading-snug">
+                    <header className="flex flex-col gap-0.5 shrink-0 px-1 m-0">
+                        <h3 className="text-lg font-bold text-cabecera m-0">Selecciona un punto</h3>
+                        <p className="text-[11px] text-borde-oscuro leading-snug m-0">
                             Toca un punto en el mapa para ver las mareas, el tiempo y mas información.
                         </p>
-                    </section>
+                    </header>
 
-                    <section className="flex flex-col gap-1.5 flex-1 min-h-0 pb-1 px-1 overflow-hidden">
-                        <h4 className="font-bold text-cabecera text-sm shrink-0">Os meus puntos</h4>
+                    {/* Contenedor del listado (nav) */}
+                    <nav className="flex flex-col gap-1.5 flex-1 min-h-0 pb-1 px-1 overflow-hidden m-0">
+                        <h4 className="font-bold text-cabecera text-sm shrink-0 m-0">Os meus puntos</h4>
                         
-                        <ul className="flex flex-col gap-1.5 m-0 p-0 pr-1 list-none overflow-y-auto flex-1">
+                        <ul className="flex flex-col gap-1.5 m-0 p-0 pr-1 list-none overflow-y-auto flex-1 scrollbar-thin">
                             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                                 <li key={num} className="flex items-center gap-2.5 bg-blanco border border-principal rounded p-1.5 shadow-sm cursor-pointer hover:bg-principal/5 transition-colors shrink-0">
                                     <span className="bg-cabecera text-blanco w-6 h-6 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0">
@@ -148,11 +154,12 @@ export default function MapaPuntos() {
                                 </li>
                             ))}
                         </ul>
-                    </section>
-                </aside>
+                    </nav>
+                </section>
             )}
-        </section>
+        </>
     );
 }
 
+// Asignamos el layout global
 MapaPuntos.layout = (page) => <MapaLayout>{page}</MapaLayout>;
