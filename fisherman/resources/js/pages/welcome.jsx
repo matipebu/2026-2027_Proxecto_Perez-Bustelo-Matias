@@ -153,7 +153,7 @@ export default function Welcome(props) {
                 </ul>
             </section>
 
-            <section className="border border-cabecera/20 rounded-xl p-8 bg-white/60 flex flex-col md:flex-row justify-between items-center gap-6 mb-8 shadow-sm">
+            <section className="border border-cabecera/20 rounded-xl p-8 bg-white/60 flex flex-col md:flex-row justify-between items-center gap-6 my-8 shadow-sm">
                     <Store className="flex p-3 bg-cabecera/10 w-16 h-16 rounded-full items-center justify-center text-cabecera shrink-0" strokeWidth={2} />
                     <div className="flex flex-col gap-2 max-w-xl">
                         <h3 className="text-2xl font-bold text-cabecera">

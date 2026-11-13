@@ -39,11 +39,13 @@ Route::get('/negocios/registro', function () {
     return Inertia::render('pagos/registro-negocio'); 
 });
 
+
+Route::get('/suscripcion', function () {
+    return Inertia::render('pagos/suscripcion'); 
+});
 //TEMPORALES
 // routes/web.php
-Route::get('/ui-capturas', function () {
-    return Inertia::render('capturas'); // O la ruta donde tengas tu archivo
-});
+
 
 
 require __DIR__.'/settings.php';

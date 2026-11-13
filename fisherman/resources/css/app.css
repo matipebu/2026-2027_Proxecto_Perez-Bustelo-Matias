@@ -145,6 +145,10 @@
 }
 
 @layer base {
+    #app {
+        display: contents;
+    }
+
     *,
     *::after,
     *::before {
@@ -153,32 +157,29 @@
         box-sizing: border-box;
     }
 
-
-    body {
-        min-height: 100vh;
-        max-width: 100vw;
-        width: 100%;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        color: var(--color-borde-oscuro);
-        background-color: var(--color-fondo);
-        overflow-x: hidden; 
-        margin: 0;
+    html {
+        font-size: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
     }
 
-    #app {
-        display: contents; 
+    body {
+        min-height: 100dvh;
+        width: 100%; 
+        display: flex;
+        flex-direction: column;
+        color: var(--color-borde-oscuro);
+        background-color: var(--color-fondo);
+        margin: 0;
+        overflow-x: hidden; 
     }
 
     main {
         max-width: 100%;
         width: 100%;
         display: flex;
+        flex: 1;
         flex-direction: column;
-        gap: 1rem;
+        min-height: 0;
     }
-
-    html { font-size: 100%; }
-
-
 }

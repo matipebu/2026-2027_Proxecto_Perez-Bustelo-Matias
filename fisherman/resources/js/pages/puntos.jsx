@@ -9,7 +9,6 @@ export default function PuntosIndex({ puntos = [] }) {
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-7xl mx-auto gap-6 bg-fondo">
             <Head title="Puntos de pesca" />
             
-            {/* Título de la sección */}
             <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
                 Os meus puntos
             </h2>

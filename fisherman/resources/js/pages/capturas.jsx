@@ -10,11 +10,11 @@ export default function CapturasIndex({ punto, capturas = [] }) {
             
             <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 m-0 p-0">
                 <h1 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
-                    Capturas - {punto?.nombre || 'Praia de Samil'}
+                    Capturas
                 </h1>
 
                 <Link 
-                    href={`/puntos/${punto?.id}/capturas/create`} 
+                    href={`/puntos/${punto?.id}/capturas/crear`} 
                     className="bg-cabecera hover:bg-principal text-blanco text-center text-sm font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors w-full sm:w-auto"
                 >
                     + Nueva Captura

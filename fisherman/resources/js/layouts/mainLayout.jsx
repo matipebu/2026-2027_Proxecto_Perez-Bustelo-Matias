@@ -6,7 +6,7 @@ export default function MainLayout({ children }) {
     return (
         <>
             <Header />
-            <main className="max-w-7xl mx-auto px-4 justify-center ">
+            <main className="max-w-7xl mx-auto justify-center flex-1 w-full px-4">
                 {children}
             </main>
             <Footer />

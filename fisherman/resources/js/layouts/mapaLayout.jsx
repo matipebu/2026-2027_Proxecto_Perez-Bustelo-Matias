@@ -4,7 +4,7 @@ import Footer from '../components/comunes/Footer';
 
 export default function MapaLayout({ children }) {
     return (
-        <section className="flex flex-col h-dvh w-full bg-fondo m-0 p-0 overflow-hidden">
+        <div className="flex flex-col h-dvh w-full bg-fondo m-0 p-0 overflow-hidden">
             
             <Header />
             
@@ -13,6 +13,6 @@ export default function MapaLayout({ children }) {
             </main>
             
             <Footer />
-        </section>
+        </div>
     );
 }

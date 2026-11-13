@@ -23,18 +23,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery code',
+                title: 'Codigo de recuperación',
                 description:
-                    'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'login using an authentication code',
+                    'Confirma el acceso poniendo uno de los codigos de seguridad',
+                toggleText: 'login usando un codigo de autenticacion',
             };
         }
 
         return {
-            title: 'Authentication code',
+            title: 'Codigo de autenticacion',
             description:
-                'Enter the authentication code provided by your authenticator application.',
-            toggleText: 'login using a recovery code',
+                'Introduce el codigo que te proporciona tu app de Autenticación.',
+            toggleText: 'Logueate usando codigo de recuperación.',
         };
     }, [showRecoveryInput]);
 
@@ -51,7 +51,7 @@ export default function TwoFactorChallenge() {
 
     return (
         <>
-            <Head title="Two-factor authentication" />
+            <Head title="Autenticacion Doble factor" />
 
             <div className="space-y-6">
                 <Form
@@ -67,7 +67,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Enter recovery code"
+                                        placeholder="Escribe el código de recuperación."
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
