@@ -8,7 +8,7 @@ export default function PuntosIndex({ puntos = [] }) {
     return (
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-7xl mx-auto gap-6 bg-fondo">
             <Head title="Puntos de pesca" />
-            
+
             <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
                 Os meus puntos
             </h2>
@@ -20,10 +20,10 @@ export default function PuntosIndex({ puntos = [] }) {
                     </label>
                     <span className="relative flex items-center w-full">
                         <Search className="absolute left-3 w-4 h-4 text-borde-oscuro/50" />
-                        <input 
+                        <input
                             id="buscar"
-                            type="text" 
-                            placeholder="Playa de Terron" 
+                            type="text"
+                            placeholder="Playa de Terron"
                             className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
                         />
                     </span>
@@ -33,7 +33,7 @@ export default function PuntosIndex({ puntos = [] }) {
                     <label htmlFor="zona" className="text-xs font-bold text-cabecera uppercase tracking-wider">
                         Zona
                     </label>
-                    <select 
+                    <select
                         id="zona"
                         className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm cursor-pointer"
                     >
@@ -44,74 +44,73 @@ export default function PuntosIndex({ puntos = [] }) {
                 </span>
             </div>
 
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0 p-0 w-full max-h-[52vh] overflow-y-auto">
-                <CardPunto 
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0 p-0 pr-3 w-full max-h-[62vh] overflow-y-auto scrollbar-thin">                <CardPunto
+                titulo="Praia de Samil"
+                subtitulo="Ría de vigo - 4 capturas"
+                urlCapturas="#"
+                urlEditar="#"
+            />
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                 <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                 <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                 <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"
                     urlEditar="#"
                 />
-                <CardPunto 
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto 
+                <CardPunto
                     titulo="Praia de Samil"
                     subtitulo="Ría de vigo - 4 capturas"
                     urlCapturas="#"

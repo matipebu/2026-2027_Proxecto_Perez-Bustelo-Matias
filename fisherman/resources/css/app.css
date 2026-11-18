@@ -144,6 +144,30 @@
     --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* Personalización del scroll en listados y paneles */
+.scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cabecera) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--color-cabecera) 40%, transparent);
+    border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-cabecera);
+}
+
 @layer base {
     #app {
         display: contents;

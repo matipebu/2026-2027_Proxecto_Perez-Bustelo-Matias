@@ -338,13 +338,13 @@ export default function MapaPuntos() {
 
                             <div className="flex flex-col gap-3 mt-auto m-0 p-0 pt-4">
                                 <Link
-                                    href={`/capturas/create?punto=${puntoSeleccionado.id}`}
+                                    href={`/capturas/crear?punto=${puntoSeleccionado.id}`}
                                     className="w-full bg-cabecera hover:bg-principal text-blanco font-medium py-3 rounded text-sm transition-colors text-center shadow-sm"
                                 >
                                     Añadir Captura
                                 </Link>
                                 <Link
-                                    href={`/puntos/${puntoSeleccionado.id}/capturas`}
+                                    href={`/capturas?punto=${puntoSeleccionado.id}`}
                                     className="w-full bg-transparent border-2 border-cabecera text-cabecera hover:bg-cabecera/5 font-medium py-2.5 rounded text-sm transition-colors text-center"
                                 >
                                     Ver capturas
@@ -379,7 +379,7 @@ export default function MapaPuntos() {
                                 <p className="text-[11px] text-borde-oscuro leading-snug m-0">
                                     Toca un punto en el mapa para ver las mareas, el tiempo y mas información.
                                 </p>
-                            
+
 
                                 <h4 className="font-bold text-cabecera text-sm shrink-0 m-0">Mis puntos</h4>
 
