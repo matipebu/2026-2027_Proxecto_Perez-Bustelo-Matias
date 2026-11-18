@@ -8,8 +8,6 @@
   - [5- Normativa](#5--normativa)
   - [6- Melloras futuras](#6--melloras-futuras)
 
-> *EXPLICACION*: Este documento describe os requirimentos para "Fisherman" especificando que funcionalidade ofrecerá e de que xeito.
-
 ## 1- Descrición Xeral
 
 Fisherman é unha aplicación web deseñada para a comunidade de pescadores afeccionados de Galicia. Permite aos usuarios rexistrar e xestionar os seus propios puntos de pesca nun mapa persoal, consultar información en tempo real sobre mareas, condicións meteorolóxicas e vedas vixentes en cada zona, e rexistrar as capturas obtidas en cada saída.

@@ -30,7 +30,6 @@ it can be used for any textual work, regardless of subject matter or
 whether it is published as a printed book.  We recommend this License
 principally for works whose purpose is instruction or reference.
 
-
 # 1. APPLICABILITY AND DEFINITIONS
 
 This License applies to any manual or other work, in any medium, that
@@ -134,7 +133,6 @@ number of copies you must also follow the conditions in section 3.
 You may also lend copies, under the same conditions stated above, and
 you may publicly display copies.
 
-
 # 3. COPYING IN QUANTITY
 
 If you publish printed copies (or copies in media that commonly have
@@ -172,7 +170,6 @@ It is requested, but not required, that you contact the authors of the
 Document well before redistributing any large number of copies, to
 give them a chance to provide you with an updated version of the
 Document.
-
 
 # 4. MODIFICATIONS
 
@@ -258,7 +255,6 @@ The author(s) and publisher(s) of the Document do not by this License
 give permission to use their names for publicity for or to assert or
 imply endorsement of any Modified Version.
 
-
 # 5. COMBINING DOCUMENTS
 
 You may combine the Document with other documents released under this
@@ -283,7 +279,6 @@ in the various original documents, forming one section Entitled
 and any sections Entitled "Dedications".  You must delete all sections
 Entitled "Endorsements".
 
-
 # 6. COLLECTIONS OF DOCUMENTS
 
 You may make a collection consisting of the Document and other
@@ -298,7 +293,6 @@ distribute it individually under this License, provided you insert a
 copy of this License into the extracted document, and follow this
 License in all other respects regarding verbatim copying of that
 document.
-
 
 # 7. AGGREGATION WITH INDEPENDENT WORKS
 
@@ -319,7 +313,6 @@ electronic equivalent of covers if the Document is in electronic form.
 Otherwise they must appear on printed covers that bracket the whole
 aggregate.
 
-
 # 8. TRANSLATION
 
 Translation is considered a kind of modification, so you may
@@ -339,7 +332,6 @@ If a section in the Document is Entitled "Acknowledgements",
 "Dedications", or "History", the requirement (section 4) to Preserve
 its Title (section 1) will typically require changing the actual
 title.
-
 
 # 9. TERMINATION
 
@@ -368,14 +360,13 @@ this License.  If your rights have been terminated and not permanently
 reinstated, receipt of a copy of some or all of the same material does
 not give you any rights to use it.
 
-
 # 10. FUTURE REVISIONS OF THIS LICENSE
 
 The Free Software Foundation may publish new, revised versions of the
 GNU Free Documentation License from time to time.  Such new versions
 will be similar in spirit to the present version, but may differ in
 detail to address new problems or concerns.  See
-https://www.gnu.org/licenses/.
+[gnu-licenses](https://www.gnu.org/licenses/.)
 
 Each version of the License is given a distinguishing version number.
 If the Document specifies that a particular numbered version of this
@@ -417,7 +408,6 @@ in part into the MMC, (1) had no cover texts or invariant sections, and
 The operator of an MMC Site may republish an MMC contained in the site
 under CC-BY-SA on the same site at any time before August 1, 2009,
 provided the MMC is eligible for relicensing.
-
 
 ADDENDUM: How to use this License for your documents
 

@@ -11,8 +11,6 @@
   - [Guía de contribución](#guía-de-contribución)
   - [Links](#links)
 
-
-
 ## Taboleiro do proyecto
 
 > *EN DESARROLLO*
@@ -28,15 +26,15 @@ El proyecto está desarrollado con backend en Laravel (PHP) con PostgreSQL y Pos
 ### 0. Requisitos Previos
 
 Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en tu sistema:
-*   **Git** (para el control de versiones).
+
+* **Git** (para el control de versiones).
 *   **Laravel Herd** (entorno recomendado que ya incluye PHP, Nginx y Composer).
 *   **Node.js y npm** (para compilar los assets de React y Tailwind).
 *   **PostgreSQL con la extensión PostGIS** (necesaria para el manejo de los datos geográficos de los puntos de pesca).
 
 ---
 
-
-### 1. Instalar dependencias del Backend 
+### 1. Instalar dependencias del Backend
 
 Antes de nada descarga el proyecto y accede a la carpeta de fisherman con `cd fisherman`.
 
@@ -46,7 +44,7 @@ Utiliza Composer (incluido en Laravel Herd) para instalar todas las dependencias
 composer install
 ```
 
-### 2. Instalar dependencias del Frontend 
+### 2. Instalar dependencias del Frontend
 
 Instala los paquetes de JavaScript, incluyendo React, Inertia, Tailwind CSS, Leaflet y Lucide-React:
 
@@ -116,6 +114,7 @@ Si estás utilizando **Laravel Herd**, tu proyecto ya estará siendo servido aut
 ```text
 http://fisherman.test
 ```
+
 *(Si no usas Herd, puedes levantar el servidor de PHP de Laravel en otra pestaña de la terminal con el comando `php artisan serve` y acceder a `http://localhost:8000`).*
 
 ## Uso
@@ -155,7 +154,7 @@ As librarías e ferramentas de terceiros (Laravel, React, Inertia.js, Tailwind C
 
 ## Guía de contribución
 
-* Novas funcionalidades: 
+* Novas funcionalidades:
    * Avisos de veda por zona, notificacións.
    * Estatísticas de capturas.
    * Integración app móbil.
@@ -164,6 +163,7 @@ As librarías e ferramentas de terceiros (Laravel, React, Inertia.js, Tailwind C
 * Novos idiomas na interface.
 
 ## Links
+
  [Referencias](doc/6_Referencias.md)
 
 >

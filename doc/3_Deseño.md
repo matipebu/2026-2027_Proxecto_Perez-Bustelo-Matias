@@ -33,8 +33,6 @@
     - [Versión Escritorio](#versión-escritorio-8)
     - [Versión Móbil](#versión-móbil-8)
 
-> *EXPLICACIÓN:* Este documento inclúe os diferentes diagramas, esquemas e deseños que axuden a describir mellor o Fisherman detallando os seus compoñentes, funcionalidades, bases de datos e interface.
-
 ## 1- Diagrama da arquitectura
 
 <p align="center">
