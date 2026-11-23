@@ -5,6 +5,7 @@ import MapaLayout from '@/layouts/mapaLayout';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { ajax } from '@/lib/ajax';
 
 // Marcadores creados en public/images/marcadores
 const iconFish = L.icon({
@@ -43,11 +44,11 @@ const iconNewPoint = L.icon({
 });
 
 // Función que escucha el click
-function ManejadorClickMapa({ creandoPunto, alHacerClick }) {
+function MapClickHandler({ isCreating, onMapClick }) {
     useMapEvents({
         click(e) {
-            if (creandoPunto) {
-                alHacerClick(e.latlng);
+            if (isCreating) {
+                onMapClick(e.latlng);
             }
         },
     });
@@ -106,14 +107,30 @@ export default function MapaPuntos({ puntos = [], zonas = [] }) {
         reset();
     };
 
-    // Capturar coordenadas al pulsar sobre el mapa
-    const handleMapClick = (latlng) => {
+    // Capturar coordenadas al pulsar sobre el mapa y detectar la zona por defecto con PostGIS
+    const getCoordenadas = async (latlng) => {
         setCoordenadasNuevoPunto(latlng);
         setData(prev => ({
             ...prev,
             lat: latlng.lat,
             lng: latlng.lng,
         }));
+
+        const res = await ajax({
+            url: `/zonas/detectar?lat=${latlng.lat}&lng=${latlng.lng}`,
+        });
+
+        if (res.ok && res.data?.zona) {
+            setData(prev => ({
+                ...prev,
+                zona_id: res.data.zona.id,
+            }));
+        } else {
+            setData(prev => ({
+                ...prev,
+                zona_id: '',
+            }));
+        }
     };
 
     // Enviar nuevo punto al backend
@@ -132,7 +149,7 @@ export default function MapaPuntos({ puntos = [], zonas = [] }) {
         id: punto.id,
         tipo: 'punto',
         nombre: punto.nombre,
-        zona: punto.zona?.nombre || 'Sen zona',
+        zona: punto.zona?.nombre || 'Sin zona',
         coords: [punto.coordenadas?.lat ?? punto.coordenadas?.[0], punto.coordenadas?.lng ?? punto.coordenadas?.[1]],
         notas: punto.notas,
         subtipo: punto.tipo,
@@ -179,7 +196,7 @@ export default function MapaPuntos({ puntos = [], zonas = [] }) {
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
 
-                    <ManejadorClickMapa creandoPunto={creandoPunto} alHacerClick={handleMapClick} />
+                    <MapClickHandler isCreating={creandoPunto} onMapClick={getCoordenadas} />
 
                     {creandoPunto && coordenadasNuevoPunto && (
                         <Marker position={coordenadasNuevoPunto} icon={iconNewPoint} />

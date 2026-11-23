@@ -12,8 +12,13 @@ Route::get('/', function () {
 
 // Rutas protegidas (usuarios autenticados)
 Route::middleware(['auth', 'verified'])->group(function () {
+
+    //MAPA
     Route::get('mapa', [PuntoDePescaController::class, 'index'])->name('mapa');
+    Route::get('zonas/detectar', [PuntoDePescaController::class, 'detectarZona'])->name('zonas.detectar');
     Route::post('puntos', [PuntoDePescaController::class, 'store'])->name('puntos.store');
+
+
     Route::inertia('puntos', 'puntos')->name('puntos');
     Route::inertia('capturas', 'capturas')->name('capturas');
     Route::inertia('capturas/crear', 'capturas/crear')->name('capturas.crear');

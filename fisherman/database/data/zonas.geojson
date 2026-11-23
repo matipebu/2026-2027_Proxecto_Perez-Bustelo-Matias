@@ -1,0 +1,301 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Enseada de Merexo" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.175, 43.108],
+            [-9.175, 43.125],
+            [-9.145, 43.125],
+            [-9.145, 43.108],
+            [-9.175, 43.108]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Enseada do Trece" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.195, 43.172],
+            [-9.195, 43.205],
+            [-9.155, 43.205],
+            [-9.155, 43.172],
+            [-9.195, 43.172]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Enseada do Coído" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.152, 43.175],
+            [-9.152, 43.208],
+            [-9.085, 43.208],
+            [-9.085, 43.175],
+            [-9.152, 43.175]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Camariñas / Ría do Porto" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.260, 43.080],
+            [-9.260, 43.170],
+            [-9.070, 43.170],
+            [-9.070, 43.080],
+            [-9.260, 43.080]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Corcubión e Fisterra" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.310, 42.850],
+            [-9.310, 43.040],
+            [-9.100, 43.040],
+            [-9.100, 42.850],
+            [-9.310, 42.850]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Corme e Laxe" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.080, 43.180],
+            [-9.080, 43.300],
+            [-8.900, 43.300],
+            [-8.900, 43.180],
+            [-9.080, 43.180]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Costa de Malpica e Sisargas" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.920, 43.280],
+            [-8.920, 43.380],
+            [-8.740, 43.380],
+            [-8.740, 43.280],
+            [-8.920, 43.280]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría da Coruña" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.490, 43.310],
+            [-8.490, 43.450],
+            [-8.310, 43.450],
+            [-8.310, 43.310],
+            [-8.490, 43.310]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Betanzos e Ares" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.320, 43.290],
+            [-8.320, 43.460],
+            [-8.170, 43.460],
+            [-8.170, 43.290],
+            [-8.320, 43.290]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Ferrol" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.370, 43.430],
+            [-8.370, 43.530],
+            [-8.130, 43.530],
+            [-8.130, 43.430],
+            [-8.370, 43.430]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Cedeira" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.120, 43.610],
+            [-8.120, 43.720],
+            [-7.960, 43.720],
+            [-7.960, 43.610],
+            [-8.120, 43.610]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Ortigueira e O Barqueiro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-7.960, 43.640],
+            [-7.960, 43.790],
+            [-7.650, 43.790],
+            [-7.650, 43.640],
+            [-7.960, 43.640]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Viveiro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-7.650, 43.630],
+            [-7.650, 43.760],
+            [-7.500, 43.760],
+            [-7.500, 43.630],
+            [-7.650, 43.630]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Foz e Ribadeo" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-7.400, 43.500],
+            [-7.400, 43.640],
+            [-7.000, 43.640],
+            [-7.000, 43.500],
+            [-7.400, 43.500]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Muros e Noia" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.180, 42.690],
+            [-9.180, 42.850],
+            [-8.800, 42.850],
+            [-8.800, 42.720],
+            [-8.980, 42.680],
+            [-9.180, 42.690]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Arousa" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-9.080, 42.430],
+            [-9.080, 42.660],
+            [-8.850, 42.700],
+            [-8.700, 42.690],
+            [-8.700, 42.460],
+            [-8.850, 42.440],
+            [-9.080, 42.430]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Pontevedra" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.960, 42.285],
+            [-8.960, 42.445],
+            [-8.820, 42.460],
+            [-8.600, 42.470],
+            [-8.600, 42.380],
+            [-8.750, 42.320],
+            [-8.960, 42.285]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "nombre": "Ría de Vigo" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-8.960, 42.100],
+            [-8.960, 42.275],
+            [-8.850, 42.300],
+            [-8.600, 42.350],
+            [-8.580, 42.260],
+            [-8.680, 42.180],
+            [-8.780, 42.100],
+            [-8.960, 42.100]
+          ]
+        ]
+      }
+    }
+  ]
+}

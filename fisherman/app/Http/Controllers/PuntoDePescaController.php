@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 
 class PuntoDePescaController extends Controller
 {
@@ -31,6 +32,26 @@ class PuntoDePescaController extends Controller
     }
 
     /**
+     * Detecta la zona correspondiente a una latitud y longitud mediante PostGIS.
+     */
+    public function detectarZona(Request $request): JsonResponse
+    {
+        $request->validate([
+            'lat' => ['required', 'numeric'],
+            'lng' => ['required', 'numeric'],
+        ]);
+
+        $zona = Zona::detectarZona((float) $request->lat, (float) $request->lng);
+
+        return response()->json([
+            'zona' => $zona ? [
+                'id'     => $zona->id,
+                'nombre' => $zona->nombre,
+            ] : null,
+        ]);
+    }
+
+    /**
      * Almacena un nuevo punto de pesca en la base de datos.
      */
     public function store(Request $request): RedirectResponse
@@ -44,13 +65,20 @@ class PuntoDePescaController extends Controller
             'notas'   => ['nullable', 'string', 'max:1000'],
         ]);
 
+        // Si no se seleccionó zona manualmente, PostGIS la detecta por defecto
+        $zonaId = $validated['zona_id'] ?? null;
+        if (! $zonaId) {
+            $zonaDetectada = Zona::detectarZona((float) $validated['lat'], (float) $validated['lng']);
+            $zonaId = $zonaDetectada?->id;
+        }
+
         $request->user()->puntos()->create([
             'nombre'      => $validated['nombre'],
             'coordenadas' => [
                 'lat' => (float) $validated['lat'],
                 'lng' => (float) $validated['lng'],
             ],
-            'zona_id'     => $validated['zona_id'] ?? null,
+            'zona_id'     => $zonaId,
             'tipo'        => $validated['tipo'] ?? null,
             'notas'       => $validated['notas'] ?? null,
         ]);
