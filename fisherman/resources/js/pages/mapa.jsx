@@ -1,91 +1,154 @@
 import React, { useState, useRef } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { Plus, Minus, Store, Maximize, Minimize, MapPin } from 'lucide-react';
 import MapaLayout from '@/layouts/mapaLayout';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-// Función para crear iconos adaptables
-const createCustomIcon = (svgString, bgColorClass = 'bg-cabecera') => {
-    return new L.DivIcon({
-        className: 'bg-transparent border-0',
-        html: `<button class="p-1.5 ${bgColorClass} text-blanco rounded-full shadow-lg hover:scale-110 transition-all cursor-pointer flex items-center justify-center border-none">
-                 ${svgString}
-               </button>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
-        popupAnchor: [0, -16]
-    });
-};
+// Marcadores creados en public/images/marcadores
+const iconFish = L.icon({
+    iconUrl: '/images/marcadores/marcador-pesca.svg',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18],
+});
 
-const svgFish = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.01"/><path d="M11.52 17c-2.08 2.5-4.48 4-6.52 4-2.54 0-4-1.92-4-4.5 0-2.58 1.46-4.5 4-4.5.68 0 1.34.1 2 .28"/><path d="M11.52 7c-2.08-2.5-4.48-4-6.52-4-2.54 0-4 1.92-4 4.5 0 2.58 1.46 4.5 4 4.5.68 0 1.34-.1 2-.28"/></svg>`;
-const svgStore = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"/></svg>`;
-const svgNewPoint = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const iconFishSelected = L.icon({
+    iconUrl: '/images/marcadores/marcador-pesca-activo.svg',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18],
+});
 
-const iconFish = createCustomIcon(svgFish, 'bg-cabecera');
-const iconFishSelected = createCustomIcon(svgFish, 'bg-[#db5c3c]');
-const iconStore = createCustomIcon(svgStore, 'bg-cabecera');
-const iconStoreSelected = createCustomIcon(svgStore, 'bg-[#db5c3c]');
-const iconNewPoint = createCustomIcon(svgNewPoint, 'bg-principal');
+const iconStore = L.icon({
+    iconUrl: '/images/marcadores/marcador-negocio.svg',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18],
+});
 
-function MapClickHandler({ isCreating, onMapClick }) {
+const iconStoreSelected = L.icon({
+    iconUrl: '/images/marcadores/marcador-negocio-activo.svg',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18],
+});
+
+const iconNewPoint = L.icon({
+    iconUrl: '/images/marcadores/marcador-nuevo.svg',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18],
+});
+
+// Función que escucha el click
+function ManejadorClickMapa({ creandoPunto, alHacerClick }) {
     useMapEvents({
         click(e) {
-            if (isCreating) {
-                onMapClick(e.latlng);
+            if (creandoPunto) {
+                alHacerClick(e.latlng);
             }
         },
     });
     return null;
 }
 
-export default function MapaPuntos() {
+export default function MapaPuntos({ puntos = [], zonas = [] }) {
 
-    //Estados para manejar la pantalla completa
-    const [isFullScreen, setIsFullScreen] = useState(false);
+    // Estados para manejar la pantalla completa
+    const [pantallaCompleta, setPantallaCompleta] = useState(false);
 
-    //Estados para manejar si se selecciono un punto
+    // Estados para manejar si se seleccionó un punto
     const [puntoSeleccionado, setPuntoSeleccionado] = useState(null);
 
     // Estados para la creación de un nuevo punto
-    const [isCreating, setIsCreating] = useState(false);
+    const [creandoPunto, setCreandoPunto] = useState(false);
 
-    //Estados para obtener las cordenadas al hacer click
-    const [newPointCoords, setNewPointCoords] = useState(null);
+    // Estados para obtener las coordenadas al hacer click
+    const [coordenadasNuevoPunto, setCoordenadasNuevoPunto] = useState(null);
 
-    //Referencia al mapa
+    // Formulario de Inertia para guardar el nuevo punto en la base de datos
+    const { data, setData, post, processing, errors, reset } = useForm({
+        nombre: '',
+        zona_id: '',
+        tipo: '',
+        notas: '',
+        lat: '',
+        lng: '',
+    });
+
+    // Referencia al mapa
     const mapRef = useRef(null);
 
-    //Botones de zoom
-    const handleZoomIn = () => mapRef.current?.zoomIn();
-    const handleZoomOut = () => mapRef.current?.zoomOut();
+    // Botones de zoom
+    const acercarZoom = () => mapRef.current?.zoomIn();
+    const alejarZoom = () => mapRef.current?.zoomOut();
 
-    //Boton de Pantalla completa
-    const toggleFullScreen = () => {
-        setIsFullScreen(!isFullScreen);
+    // Botón de Pantalla completa
+    const alternarPantallaCompleta = () => {
+        setPantallaCompleta(!pantallaCompleta);
         setTimeout(() => mapRef.current?.invalidateSize(), 300);
     };
 
-    //Incializar variables al pulsar boton de crear punto
+    // Inicializar variables al pulsar botón de crear punto
     const iniciarCreacion = () => {
-        setIsCreating(true);
+        setCreandoPunto(true);
         setPuntoSeleccionado(null);
-        setNewPointCoords(null);
+        setCoordenadasNuevoPunto(null);
+        reset();
     };
 
-    //Al pulsar cancelar cerrar menu de crear punto
+    // Al pulsar cancelar cerrar menú de crear punto
     const cancelarCreacion = () => {
-        setIsCreating(false);
-        setNewPointCoords(null);
+        setCreandoPunto(false);
+        setCoordenadasNuevoPunto(null);
+        reset();
     };
 
-    // Datos simulados
+    // Capturar coordenadas al pulsar sobre el mapa
+    const handleMapClick = (latlng) => {
+        setCoordenadasNuevoPunto(latlng);
+        setData(prev => ({
+            ...prev,
+            lat: latlng.lat,
+            lng: latlng.lng,
+        }));
+    };
+
+    // Enviar nuevo punto al backend
+    const guardarPunto = (e) => {
+        e.preventDefault();
+        post('/puntos', {
+            preserveScroll: true,
+            onSuccess: () => {
+                cancelarCreacion();
+            },
+        });
+    };
+
+    // Puntos reales del usuario mapeados desde la base de datos
+    const puntosUsuario = puntos.map(punto => ({
+        id: punto.id,
+        tipo: 'punto',
+        nombre: punto.nombre,
+        zona: punto.zona?.nombre || 'Sen zona',
+        coords: [punto.coordenadas?.lat ?? punto.coordenadas?.[0], punto.coordenadas?.lng ?? punto.coordenadas?.[1]],
+        notas: punto.notas,
+        subtipo: punto.tipo,
+        temp: 17,
+        viento: 'NO 12',
+        olas: 0.8,
+    }));
+
+    // Datos para mostrar en el mapa (puntos del usuario + tienda de ejemplo)
     const marcadoresData = [
-        { id: 1, tipo: 'punto', nombre: 'Praia do Terron', zona: 'Ría de Arousa', coords: [42.58, -8.88], temp: 17, viento: 'NO 12', olas: 0.8 },
-        { id: 2, tipo: 'punto', nombre: 'Punto de pesca 2', zona: 'Ría de Vigo', coords: [42.55, -8.82], temp: 15, viento: 'S 8', olas: 1.2 },
+        ...(puntosUsuario.length > 0 ? puntosUsuario : [
+            { id: 1, tipo: 'punto', nombre: 'Praia do Terron', zona: 'Ría de Arousa', coords: [42.58, -8.88], temp: 17, viento: 'NO 12', olas: 0.8 },
+            { id: 2, tipo: 'punto', nombre: 'Punto de pesca 2', zona: 'Ría de Vigo', coords: [42.55, -8.82], temp: 15, viento: 'S 8', olas: 1.2 },
+        ]),
         {
-            id: 3, tipo: 'negocio', nombre: 'O Rincón do Pescador', coords: [42.565, -8.81],
+            id: 'negocio-1', tipo: 'negocio', nombre: 'O Rincón do Pescador', coords: [42.565, -8.81],
             direccion: 'Calle Mayor bajo A - Vilanova de Arousa', telefono: '986 00 00 01',
             descripcion: 'Venda e aluguer de material para a pesca e mais cousas ...',
             etiquetas: ['Cañas y Carretes', 'Cebo', 'Embarcaciones'],
@@ -99,10 +162,10 @@ export default function MapaPuntos() {
 
             {/* --- SECTION 1: EL MAPA --- */}
             <section
-                className={`relative transition-all duration-300 bg-fondo shrink-0 ${isFullScreen
+                className={`relative transition-all duration-300 bg-fondo shrink-0 ${pantallaCompleta
                     ? 'fixed inset-0 z-100 w-screen h-screen'
                     : 'w-full h-[40vh] md:h-full md:flex-1'
-                    } ${isCreating && !newPointCoords ? 'cursor-crosshair' : ''}`}
+                    } ${creandoPunto && !coordenadasNuevoPunto ? 'cursor-crosshair' : ''}`}
             >
                 <MapContainer
                     center={[42.56, -8.82]}
@@ -116,24 +179,26 @@ export default function MapaPuntos() {
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
 
-                    <MapClickHandler isCreating={isCreating} onMapClick={setNewPointCoords} />
+                    <ManejadorClickMapa creandoPunto={creandoPunto} alHacerClick={handleMapClick} />
 
-                    {isCreating && newPointCoords && (
-                        <Marker position={newPointCoords} icon={iconNewPoint} />
+                    {creandoPunto && coordenadasNuevoPunto && (
+                        <Marker position={coordenadasNuevoPunto} icon={iconNewPoint} />
                     )}
 
                     {marcadoresData.map(marcador => (
                         <Marker
                             key={marcador.id}
                             position={marcador.coords}
+                            // Escucha si el punto seleccionado es igual al de algun marcador este se marca de diferente color.
                             icon={
                                 marcador.id === puntoSeleccionado?.id
                                     ? (marcador.tipo === 'negocio' ? iconStoreSelected : iconFishSelected)
                                     : (marcador.tipo === 'negocio' ? iconStore : iconFish)
                             }
+                            // Escucha si se hace click, si no se esta creando punto,se selecciona el marcador correctamente
                             eventHandlers={{
                                 click: () => {
-                                    if (!isCreating) setPuntoSeleccionado(marcador);
+                                    if (!creandoPunto) setPuntoSeleccionado(marcador);
                                 }
                             }}
                         />
@@ -141,7 +206,7 @@ export default function MapaPuntos() {
                 </MapContainer>
 
                 {/* Se muestra boton solo si no esta pulsado */}
-                {!isCreating && (
+                {!creandoPunto && (
                     <button
                         onClick={iniciarCreacion}
                         className="absolute top-4 left-4 z-10 bg-principal hover:bg-cabecera text-blanco font-medium px-3 py-1.5 text-sm rounded shadow-md flex items-center gap-1.5 transition-colors cursor-pointer border-none"
@@ -153,18 +218,18 @@ export default function MapaPuntos() {
                 {/* Controles para manejar mapa */}
                 <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                     <button
-                        onClick={toggleFullScreen}
+                        onClick={alternarPantallaCompleta}
                         className="p-1.5 bg-blanco hover:bg-fondo text-cabecera shadow-md rounded border border-borde-oscuro/10 transition-colors cursor-pointer"
-                        title={isFullScreen ? "Salir de pantalla completa" : "Ver en pantalla completa"}
+                        title={pantallaCompleta ? "Salir de pantalla completa" : "Ver en pantalla completa"}
                     >
-                        {isFullScreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+                        {pantallaCompleta ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
                     </button>
 
                     <div className="flex flex-col shadow-md rounded bg-blanco overflow-hidden p-0 m-0 border border-borde-oscuro/10">
-                        <button onClick={handleZoomIn} className="p-1.5 hover:bg-fondo border-b border-borde-oscuro/10 text-cabecera transition-colors cursor-pointer bg-transparent">
+                        <button onClick={acercarZoom} className="p-1.5 hover:bg-fondo border-b border-borde-oscuro/10 text-cabecera transition-colors cursor-pointer bg-transparent">
                             <Plus className="w-4 h-4" />
                         </button>
-                        <button onClick={handleZoomOut} className="p-1.5 hover:bg-fondo text-cabecera transition-colors cursor-pointer bg-transparent border-none">
+                        <button onClick={alejarZoom} className="p-1.5 hover:bg-fondo text-cabecera transition-colors cursor-pointer bg-transparent border-none">
                             <Minus className="w-4 h-4" />
                         </button>
                     </div>
@@ -172,44 +237,76 @@ export default function MapaPuntos() {
             </section>
 
             {/* --- SECTION 2: EL LISTADO LATERAL --- */}
-            {!isFullScreen && (
+            {!pantallaCompleta && (
                 <section className="w-full md:w-100 h-full bg-fondo p-3 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-borde-oscuro/20 shadow-inner overflow-hidden shrink-0 relative z-20">
 
-                    {isCreating ? (
+                    {creandoPunto ? (
                         /* VISTA: CREAR NUEVO PUNTO */
                         <article className="flex flex-col p-3 h-full bg-blanco rounded-md overflow-y-auto scrollbar-thin relative border border-borde-oscuro/10 shadow-sm">
                             <h2 className="text-2xl font-bold text-cabecera m-0">Nuevo Punto</h2>
-                            <p className={`text-xs m-0 ${newPointCoords ? 'text-borde-oscuro' : 'text-alerta-borde font-bold'}`}>
+                            <p className={`text-xs m-0 ${coordenadasNuevoPunto ? 'text-borde-oscuro' : 'text-alerta-borde font-bold'}`}>
                                 {/* Si tenemos cordenadas seleccionadas las muestra, si no las pide arriba se cambia el color segun si estan seleccionadas o no */}
-                                {newPointCoords
-                                    ? `Posición escogida - ${newPointCoords.lat.toFixed(4)}º N, ${newPointCoords.lng.toFixed(4)}º W`
+                                {coordenadasNuevoPunto
+                                    ? `Posición escogida - ${coordenadasNuevoPunto.lat.toFixed(4)}º N, ${coordenadasNuevoPunto.lng.toFixed(4)}º W`
                                     : 'Haz clic en el mapa para posicionar el punto'}
                             </p>
 
-                            <form className="flex flex-col gap-4 mt-4 flex-1 m-0  pt-0">
+                            <form onSubmit={guardarPunto} className="flex flex-col gap-4 mt-4 flex-1 m-0 pt-0">
                                 <fieldset className="flex flex-col gap-4 m-0 p-0 border-none min-w-0">
                                     <div className="flex flex-col gap-1.5">
                                         <label className="text-xs font-bold text-cabecera">Nombre del punto</label>
-                                        <input type="text" placeholder="Ej: Illa de Arousa" className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal" />
+                                        <input
+                                            type="text"
+                                            value={data.nombre}
+                                            onChange={e => setData('nombre', e.target.value)}
+                                            placeholder="Illa de Arousa"
+                                            className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
+                                            required
+                                        />
+                                        {errors.nombre && <span className="text-xs text-red-500">{errors.nombre}</span>}
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <label className="text-xs font-bold text-cabecera">Zona</label>
-                                        <select className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal">
+                                        <select
+                                            value={data.zona_id}
+                                            onChange={e => setData('zona_id', e.target.value)}
+                                            className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal cursor-pointer"
+                                        >
                                             <option value="">Selecciona zona...</option>
-                                            <option value="arousa">Ría de Arousa</option>
-                                            <option value="vigo">Ría de Vigo</option>
+                                            {zonas.map(zona => (
+                                                <option key={zona.id} value={zona.id}>{zona.nombre}</option>
+                                            ))}
                                         </select>
+                                        {errors.zona_id && <span className="text-xs text-red-500">{errors.zona_id}</span>}
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <label className="text-xs font-bold text-cabecera">Notas</label>
-                                        <textarea placeholder="Tipo de fondo, cebos, especies..." rows="3" className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal resize-none"></textarea>
+                                        <textarea
+                                            value={data.notas}
+                                            onChange={e => setData('notas', e.target.value)}
+                                            placeholder="Tipo de fondo, cebos, especies..."
+                                            rows="3"
+                                            className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal resize-none"
+                                        ></textarea>
+                                        {errors.notas && <span className="text-xs text-red-500">{errors.notas}</span>}
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <label className="text-xs font-bold text-cabecera">Tipo</label>
-                                        <input type="text" placeholder="Ej: Playa, espigón, roca..." className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal" />
+                                        <select
+                                            value={data.tipo}
+                                            onChange={e => setData('tipo', e.target.value)}
+                                            className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal cursor-pointer"
+                                        >
+                                            <option value="">Selecciona tipo...</option>
+                                            <option value="playa">Playa</option>
+                                            <option value="roca">Roca</option>
+                                            <option value="puerto">Puerto</option>
+                                            <option value="embarcacion">Embarcación</option>
+                                        </select>
+                                        {errors.tipo && <span className="text-xs text-red-500">{errors.tipo}</span>}
                                     </div>
                                 </fieldset>
 
@@ -223,10 +320,10 @@ export default function MapaPuntos() {
                                     </button>
                                     <button
                                         type="submit"
-                                        disabled={!newPointCoords}
+                                        disabled={!coordenadasNuevoPunto || processing}
                                         className="flex-1 bg-cabecera hover:bg-principal text-blanco disabled:opacity-50 disabled:cursor-not-allowed font-medium py-2.5 rounded text-sm transition-colors border-none shadow-sm cursor-pointer"
                                     >
-                                        Gardar punto
+                                        {processing ? 'Gardando...' : 'Gardar punto'}
                                     </button>
                                 </div>
                             </form>

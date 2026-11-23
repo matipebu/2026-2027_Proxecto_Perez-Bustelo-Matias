@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PuntoDePescaController;
 use Illuminate\Support\Facades\Route;
 
 //Por defecto
@@ -11,7 +12,8 @@ Route::get('/', function () {
 
 // Rutas protegidas (usuarios autenticados)
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('mapa', 'mapa')->name('mapa');
+    Route::get('mapa', [PuntoDePescaController::class, 'index'])->name('mapa');
+    Route::post('puntos', [PuntoDePescaController::class, 'store'])->name('puntos.store');
     Route::inertia('puntos', 'puntos')->name('puntos');
     Route::inertia('capturas', 'capturas')->name('capturas');
     Route::inertia('capturas/crear', 'capturas/crear')->name('capturas.crear');

@@ -10,7 +10,7 @@ class PuntoDePesca extends Model
 {
     protected $table = 'puntos_de_pesca';
 
-    protected $fillable = ['user_id', 'nombre', 'coordenadas', 'notas', 'fotos'];
+    protected $fillable = ['user_id', 'nombre', 'coordenadas', 'notas', 'fotos', 'zona_id', 'tipo'];
 
     protected function casts(): array
     {
@@ -23,6 +23,11 @@ class PuntoDePesca extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function zona(): BelongsTo
+    {
+        return $this->belongsTo(Zona::class);
     }
 
     public function capturas(): HasMany
