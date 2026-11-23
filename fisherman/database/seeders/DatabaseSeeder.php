@@ -15,11 +15,11 @@ class DatabaseSeeder extends Seeder
     {
     Model::unguard();
 
-    $this->call([
-        UsuarioSeeder::class,
-        PescaSeeder::class,
-        AnuncioSeeder::class,
-        ZonaSeeder::class
-    ]);
+        $this->call([
+            ZonaSeeder::class,
+            UsuarioSeeder::class,
+            PescaSeeder::class,
+            AnuncioSeeder::class,
+        ]);
     }
 }

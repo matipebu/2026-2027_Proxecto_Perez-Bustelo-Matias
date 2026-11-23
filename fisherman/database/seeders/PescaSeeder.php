@@ -20,31 +20,44 @@ class PescaSeeder extends Seeder
         $premium  = User::where('email', 'premium@fisherman.test')->first();
 
         $lugares = [
-            'Praia de Samil'   => [42.2060, -8.7840, 'Ría de Vigo',       'playa'],
-            'Cabo Home'        => [42.2494, -8.8592, 'Ría de Vigo',       'roca'],
-            'Illa de Toralla'  => [42.2094, -8.8077, 'Ría de Vigo',       'roca'],
-            'Illa de Tambo'    => [42.3992, -8.7742, 'Ría de Pontevedra', 'embarcacion'],
-            'Praia da Lanzada' => [42.4403, -8.8753, 'Ría de Arousa',     'playa'],
-            'Illa de Arousa'   => [42.5619, -8.8692, 'Ría de Arousa',     'puerto'],
+            'Praia de Samil'    => [42.2060, -8.7840, 'Ría de Vigo',                     'playa'],
+            'Cabo Home'         => [42.2494, -8.8592, 'Ría de Vigo',                     'roca'],
+            'Illa de Toralla'   => [42.2094, -8.8077, 'Ría de Vigo',                     'roca'],
+            'Illa de Tambo'     => [42.3992, -8.7742, 'Ría de Pontevedra',               'embarcacion'],
+            'Praia da Lanzada'  => [42.4403, -8.8753, 'Ría de Arousa',                   'playa'],
+            'Illa de Arousa'    => [42.5619, -8.8692, 'Ría de Arousa',                   'puerto'],
+            'Enseada de Merexo' => [43.1180, -9.1600, 'Enseada de Merexo',               'playa'],
+            'Enseada do Trece'  => [43.1880, -9.1750, 'Enseada do Trece',                'roca'],
+            'Dique de Abrigo'   => [43.3720, -8.3890, 'Ría da Coruña',                   'puerto'],
         ];
 
+        $puntos = [];
         foreach ($lugares as $nombre => [$lat, $lng, $zona, $tipo]) {
+            $zonaId = Zona::where('nombre', $zona)->value('id') ?? Zona::detectarZona($lat, $lng)?->id;
+
             $puntos[$nombre] = PuntoDePesca::updateOrCreate(
                 ['user_id' => $pescador->id, 'nombre' => $nombre],
                 [
                     'coordenadas' => ['lat' => $lat, 'lng' => $lng],
-                    'zona_id' => Zona::where('nombre', $zona)->value('id'),
-                    'tipo' => $tipo,
-                    'notas' => 'Punto de prueba.',
+                    'zona_id'     => $zonaId,
+                    'tipo'        => $tipo,
+                    'notas'       => 'Punto habitual de pesca con boas capturas.',
                 ]
             );
         }
 
-        foreach (['Illa de Toralla', 'Cabo Home'] as $nombre) {
-            [$lat, $lng] = $lugares[$nombre];
+        foreach (['Illa de Toralla', 'Cabo Home', 'Enseada do Trece'] as $nombre) {
+            [$lat, $lng, $zona, $tipo] = $lugares[$nombre];
+            $zonaId = Zona::where('nombre', $zona)->value('id') ?? Zona::detectarZona($lat, $lng)?->id;
+
             PuntoDePesca::updateOrCreate(
                 ['user_id' => $premium->id, 'nombre' => $nombre],
-                ['coordenadas' => ['lat' => $lat, 'lng' => $lng]]
+                [
+                    'coordenadas' => ['lat' => $lat, 'lng' => $lng],
+                    'zona_id'     => $zonaId,
+                    'tipo'        => $tipo,
+                    'notas'       => 'Punto favorito do pescador premium.',
+                ]
             );
         }
 
