@@ -55,7 +55,7 @@ export function CardCaptura({ especie, fecha, peso, tamano, imagenUrl, urlEditar
                 <section className="flex gap-4 items-start m-0 p-0">
                     <figure className="w-28 h-28 shrink-0 m-0 p-0 bg-fondo rounded-lg overflow-hidden border border-borde-oscuro/10 shadow-sm">
                         <img 
-                            src={imagenUrl} 
+                            src={imagenUrl || '/images/captura-defecto.svg'} 
                             alt={`Captura de ${especie}`} 
                             className="w-full h-full object-cover" 
                         />

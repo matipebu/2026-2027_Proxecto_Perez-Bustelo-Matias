@@ -78,7 +78,7 @@ class PuntoDePescaController extends Controller
             $zonaId = $zonaDetectada?->id;
         }
 
-        $request->user()->puntos()->create([
+        $punto = $request->user()->puntos()->create([
             'nombre'      => $validated['nombre'],
             'coordenadas' => [
                 'lat' => (float) $validated['lat'],
@@ -89,7 +89,7 @@ class PuntoDePescaController extends Controller
             'notas'       => $validated['notas'] ?? null,
         ]);
 
-        return redirect()->route('mapa')->with('success', 'Punto guardado correctamente.');
+        return redirect()->route('mapa.punto', $punto)->with('success', 'Punto guardado correctamente.');
     }
 
     /**
@@ -127,7 +127,7 @@ class PuntoDePescaController extends Controller
             'notas'       => $validated['notas'] ?? null,
         ]);
 
-        return redirect()->route('mapa')->with('success', 'Punto actualizado correctamente.');
+        return redirect()->route('mapa.punto', $punto)->with('success', 'Punto actualizado correctamente.');
     }
 
     /**

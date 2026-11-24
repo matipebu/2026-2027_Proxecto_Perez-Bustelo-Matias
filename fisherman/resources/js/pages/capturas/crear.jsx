@@ -3,30 +3,33 @@ import { Head, useForm, Link } from '@inertiajs/react';
 import MainLayout from '@/layouts/mainLayout';
 import Button from '@/components/comunes/Button';
 
-export default function FormularioCaptura({ punto, captura = null }) {
+export default function FormularioCaptura({ puntos = [], puntoId = null, captura = null }) {
     const isEditing = Boolean(captura);
 
-    const { data, setData, post, processing } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
         _method: isEditing ? 'put' : 'post',
-        punto_id: captura?.punto_id || punto?.id || '',
+        punto_id: captura?.punto_id || puntoId || (puntos[0]?.id ?? ''),
         especie: captura?.especie || '',
         peso: captura?.peso || '',
         tamano: captura?.tamano || '',
-        fecha: captura?.fecha || '',
+        fecha: captura?.fecha || new Date().toISOString().split('T')[0],
         imagen: null,
     });
 
     const submit = (e) => {
         e.preventDefault();
         if (isEditing) {
-            post(`/capturas/${captura.id}`);
+            post(`/capturas/${captura.id}`, { forceFormData: true });
         } else {
-            post('/capturas');
+            post('/capturas', { forceFormData: true });
         }
     };
 
-    const tituloPunto = captura?.punto?.nombre || punto?.nombre || 'Illa de Arousa';
-    const coordenadasPunto = captura?.punto?.coordenadas || punto?.coordenadas || "42° 33' 31.7'' N, 8° 50' 03.9'' W";
+    const puntoSeleccionado = puntos.find(p => String(p.id) === String(data.punto_id)) || captura?.punto;
+    const tituloPunto = puntoSeleccionado?.nombre || 'Punto de pesca';
+    const coordenadasPunto = puntoSeleccionado?.coordenadas
+        ? `${Number(puntoSeleccionado.coordenadas.lat ?? puntoSeleccionado.coordenadas[0]).toFixed(4)}º N, ${Number(puntoSeleccionado.coordenadas.lng ?? puntoSeleccionado.coordenadas[1]).toFixed(4)}º W`
+        : 'Ubicación registrada';
 
     return (
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-6xl mx-auto gap-6 bg-fondo">
@@ -35,10 +38,10 @@ export default function FormularioCaptura({ punto, captura = null }) {
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 m-0 p-0">
                 <div className="flex flex-col gap-1 m-0 p-0">
                     <h1 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
-                        {isEditing ? `Editar Captura - ${tituloPunto}` : `Captura - ${tituloPunto}`}
+                        {isEditing ? `Editar Captura - ${captura.especie}` : `Nueva Captura - ${tituloPunto}`}
                     </h1>
                     <p className="text-xs text-borde-oscuro/80 m-0">
-                        Posición escogida - {coordenadasPunto}
+                        {tituloPunto} · {coordenadasPunto}
                     </p>
                 </div>
 
@@ -68,35 +71,52 @@ export default function FormularioCaptura({ punto, captura = null }) {
                     
                     <span className="flex flex-col gap-1.5">
                         <label htmlFor="punto_id" className="text-xs font-bold text-cabecera">
-                            Punto de captura
+                            Punto de pesca
                         </label>
                         <select 
                             id="punto_id"
                             value={data.punto_id}
                             onChange={e => setData('punto_id', e.target.value)}
-                            className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
+                            className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera cursor-pointer"
+                            required
                         >
                             <option value="">Selecciona un punto...</option>
-                            <option value="1">Illa de Arousa</option>
-                            <option value="2">Praia do Terrón</option>
+                            {puntos.map(punto => (
+                                <option key={punto.id} value={punto.id}>
+                                    {punto.nombre}
+                                </option>
+                            ))}
                         </select>
+                        {errors.punto_id && <span className="text-xs text-red-500">{errors.punto_id}</span>}
                     </span>
 
                     <span className="flex flex-col gap-1.5">
                         <label htmlFor="especie" className="text-xs font-bold text-cabecera">
                             Especie
                         </label>
-                        <select 
+                        <input
                             id="especie"
+                            type="text"
+                            list="lista-especies"
                             value={data.especie}
                             onChange={e => setData('especie', e.target.value)}
+                            placeholder="Ej: Dorada, Lubina, Sargo..."
                             className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
-                        >
-                            <option value="">Selecciona especie...</option>
-                            <option value="Dorada">Dorada</option>
-                            <option value="Lubina">Lubina</option>
-                            <option value="Sargo">Sargo</option>
-                        </select>
+                            required
+                        />
+                        <datalist id="lista-especies">
+                            <option value="Dorada" />
+                            <option value="Lubina" />
+                            <option value="Sargo" />
+                            <option value="Pulpo" />
+                            <option value="Calamar" />
+                            <option value="Sepia" />
+                            <option value="Pinto / Maragota" />
+                            <option value="Dentón" />
+                            <option value="Lenguado" />
+                            <option value="Xarda / Caballa" />
+                        </datalist>
+                        {errors.especie && <span className="text-xs text-red-500">{errors.especie}</span>}
                     </span>
 
                     <span className="grid grid-cols-2 gap-4">
@@ -106,12 +126,14 @@ export default function FormularioCaptura({ punto, captura = null }) {
                             </label>
                             <input 
                                 id="peso"
-                                type="text"
-                                placeholder="1,4"
+                                type="number"
+                                step="0.01"
+                                placeholder="1.40"
                                 value={data.peso}
                                 onChange={e => setData('peso', e.target.value)}
                                 className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
                             />
+                            {errors.peso && <span className="text-xs text-red-500">{errors.peso}</span>}
                         </span>
                         <span className="flex flex-col gap-1.5">
                             <label htmlFor="tamano" className="text-xs font-bold text-cabecera">
@@ -119,27 +141,30 @@ export default function FormularioCaptura({ punto, captura = null }) {
                             </label>
                             <input 
                                 id="tamano"
-                                type="text"
+                                type="number"
+                                step="0.1"
                                 placeholder="38"
                                 value={data.tamano}
                                 onChange={e => setData('tamano', e.target.value)}
                                 className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
                             />
+                            {errors.tamano && <span className="text-xs text-red-500">{errors.tamano}</span>}
                         </span>
                     </span>
 
                     <span className="flex flex-col gap-1.5">
                         <label htmlFor="fecha" className="text-xs font-bold text-cabecera">
-                            Fecha
+                            Fecha de captura
                         </label>
                         <input 
                             id="fecha"
-                            type="text"
-                            placeholder="02/08/2026"
+                            type="date"
                             value={data.fecha}
                             onChange={e => setData('fecha', e.target.value)}
                             className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
+                            required
                         />
+                        {errors.fecha && <span className="text-xs text-red-500">{errors.fecha}</span>}
                     </span>
 
                 </fieldset>
@@ -177,9 +202,10 @@ export default function FormularioCaptura({ punto, captura = null }) {
                         />
 
                         <small className="text-[10px] text-[#A5D8E8] text-center m-0 uppercase tracking-wide">
-                            JPG, PNG ou WebP · máximo 2 MB
+                            JPG, PNG o WebP · máximo 2 MB
                         </small>
                     </label>
+                    {errors.imagen && <span className="text-xs text-red-500">{errors.imagen}</span>}
                 </fieldset>
 
             </form>

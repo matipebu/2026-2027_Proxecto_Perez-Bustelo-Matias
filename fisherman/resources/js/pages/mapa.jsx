@@ -199,7 +199,20 @@ export default function MapaPuntos({ puntos = [], zonas = [], puntoInicial = nul
         put(`/puntos/${editandoPunto.id}`, {
             preserveScroll: true,
             onSuccess: () => {
-                cancelarEdicion();
+                const puntoActualizado = {
+                    ...editandoPunto,
+                    nombre: data.nombre,
+                    zona_id: data.zona_id,
+                    zona: zonas.find(z => String(z.id) === String(data.zona_id))?.nombre || editandoPunto.zona,
+                    subtipo: data.tipo,
+                    notas: data.notas,
+                    coords: [Number(data.lat), Number(data.lng)],
+                };
+                setEditandoPunto(null);
+                setCoordenadasNuevoPunto(null);
+                setPuntoSeleccionado(puntoActualizado);
+                setCentroMapa(puntoActualizado.coords);
+                reset();
             },
         });
     };
