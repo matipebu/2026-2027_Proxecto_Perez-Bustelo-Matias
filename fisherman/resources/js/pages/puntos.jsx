@@ -1,17 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
-import { Search } from 'lucide-react';
+import { Search, MapPin } from 'lucide-react';
 import { CardPunto } from '@/components/comunes/Cards';
 import MainLayout from '@/layouts/mainLayout';
 
-export default function PuntosIndex({ puntos = [] }) {
+export default function PuntosIndex({ puntos = [], zonas = [] }) {
+    const [busqueda, setBusqueda] = useState('');
+    const [zonaFiltro, setZonaFiltro] = useState('');
+
+    const puntosFiltrados = puntos.filter((punto) => {
+        const coincideTexto = punto.nombre.toLowerCase().includes(busqueda.toLowerCase());
+        const coincideZona = !zonaFiltro || String(punto.zona_id) === String(zonaFiltro);
+        return coincideTexto && coincideZona;
+    });
+
     return (
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-7xl mx-auto gap-6 bg-fondo">
             <Head title="Puntos de pesca" />
 
-            <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
-                Os meus puntos
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
+                    Mis puntos
+                </h2>
+                <Link
+                    href="/mapa"
+                    className="self-start sm:self-auto bg-principal hover:bg-cabecera text-blanco px-4 py-2 rounded text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
+                >
+                    <MapPin className="w-4 h-4" />
+                    Nuevo punto en el mapa
+                </Link>
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full m-0 p-0">
                 <span className="flex flex-col gap-1.5 flex-1">
@@ -23,6 +41,8 @@ export default function PuntosIndex({ puntos = [] }) {
                         <input
                             id="buscar"
                             type="text"
+                            value={busqueda}
+                            onChange={(e) => setBusqueda(e.target.value)}
                             placeholder="Playa de Terron"
                             className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
                         />
@@ -35,87 +55,38 @@ export default function PuntosIndex({ puntos = [] }) {
                     </label>
                     <select
                         id="zona"
+                        value={zonaFiltro}
+                        onChange={(e) => setZonaFiltro(e.target.value)}
                         className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm cursor-pointer"
                     >
                         <option value="">Todas las zonas</option>
-                        <option value="arousa">Ría de Arousa</option>
-                        <option value="vigo">Ría de Vigo</option>
+                        {zonas.map((zona) => (
+                            <option key={zona.id} value={zona.id}>
+                                {zona.nombre}
+                            </option>
+                        ))}
                     </select>
                 </span>
             </div>
 
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0 p-0 pr-3 w-full max-h-[62vh] overflow-y-auto scrollbar-thin">                <CardPunto
-                titulo="Praia de Samil"
-                subtitulo="Ría de vigo - 4 capturas"
-                urlCapturas="#"
-                urlEditar="#"
-            />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
-                <CardPunto
-                    titulo="Praia de Samil"
-                    subtitulo="Ría de vigo - 4 capturas"
-                    urlCapturas="#"
-                    urlEditar="#"
-                />
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none m-0 p-0 pr-3 w-full max-h-[62vh] overflow-y-auto scrollbar-thin">
+                {puntosFiltrados.length > 0 ? (
+                    puntosFiltrados.map((punto) => (
+                        <CardPunto
+                            key={punto.id}
+                            titulo={punto.nombre}
+                            subtitulo={`${punto.zona?.nombre || 'Sin zona'} · ${punto.capturas_count ?? 0} capturas`}
+                            urlCapturas={`/capturas?punto=${punto.id}`}
+                            urlEditar={`/mapa/${punto.id}/editar`}
+                        />
+                    ))
+                ) : (
+                    <li className="col-span-full py-12 text-center text-borde-oscuro/60">
+                        {puntos.length === 0
+                            ? 'Aún no tienes puntos de pesca guardados.'
+                            : 'No se encontraron puntos con los filtros aplicados.'}
+                    </li>
+                )}
             </ul>
         </section>
     );

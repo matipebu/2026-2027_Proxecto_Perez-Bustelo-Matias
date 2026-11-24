@@ -13,19 +13,25 @@ use Illuminate\Http\JsonResponse;
 class PuntoDePescaController extends Controller
 {
     /**
-     * Muestra la vista del mapa con los puntos de pesca del usuario y las zonas disponibles.
+     * Muestra el listado de puntos de pesca del usuario y las zonas disponibles para filtrar.
      */
     public function index(Request $request): Response
     {
         $puntos = $request->user()
             ->puntos()
             ->with('zona')
+            ->withCount('capturas')
             ->latest()
             ->get();
 
-        $zonas = Zona::select('id', 'nombre')->get();
+        // Obtener únicamente las zonas donde el usuario tiene puntos guardados
+        $zonas = $puntos->pluck('zona')
+            ->filter()
+            ->unique('id')
+            ->sortBy('nombre')
+            ->values();
 
-        return Inertia::render('mapa', [
+        return Inertia::render('puntos', [
             'puntos' => $puntos,
             'zonas'  => $zonas,
         ]);
@@ -83,6 +89,58 @@ class PuntoDePescaController extends Controller
             'notas'       => $validated['notas'] ?? null,
         ]);
 
-        return redirect()->route('mapa')->with('success', 'Punto gardado correctamente.');
+        return redirect()->route('mapa')->with('success', 'Punto guardado correctamente.');
+    }
+
+    /**
+     * Actualiza un punto de pesca existente del usuario.
+     */
+    public function update(Request $request, PuntoDePesca $punto): RedirectResponse
+    {
+        if ($punto->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'nombre'  => ['required', 'string', 'max:255'],
+            'lat'     => ['required', 'numeric'],
+            'lng'     => ['required', 'numeric'],
+            'zona_id' => ['nullable', 'exists:zonas,id'],
+            'tipo'    => ['nullable', 'string', 'max:50'],
+            'notas'   => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $zonaId = $validated['zona_id'] ?? null;
+        if (! $zonaId) {
+            $zonaDetectada = Zona::detectarZona((float) $validated['lat'], (float) $validated['lng']);
+            $zonaId = $zonaDetectada?->id;
+        }
+
+        $punto->update([
+            'nombre'      => $validated['nombre'],
+            'coordenadas' => [
+                'lat' => (float) $validated['lat'],
+                'lng' => (float) $validated['lng'],
+            ],
+            'zona_id'     => $zonaId,
+            'tipo'        => $validated['tipo'] ?? null,
+            'notas'       => $validated['notas'] ?? null,
+        ]);
+
+        return redirect()->route('mapa')->with('success', 'Punto actualizado correctamente.');
+    }
+
+    /**
+     * Elimina un punto de pesca del usuario.
+     */
+    public function destroy(Request $request, PuntoDePesca $punto): RedirectResponse
+    {
+        if ($punto->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $punto->delete();
+
+        return redirect()->back()->with('success', 'Punto eliminado correctamente.');
     }
 }

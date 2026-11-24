@@ -24,16 +24,16 @@ export default function AvisoLegal() {
                         <div className="bg-white/80 border border-cabecera/10 p-5 rounded-lg flex flex-col gap-3">
                             <h2 className="text-lg font-bold text-cabecera">5. Normativa aplicable al proyecto</h2>
                             <p>
-                                O proxecto Fisherman, ao tratarse dun sistema de información que xestiona datos persoais dos usuarios (nome, email, localización dos puntos de pesca, datos de pagamento), debe cumprir a seguinte normativa vixente:
+                                El proyecto Fisherman, al tratarse de un sistema de información que gestiona datos personales de los usuarios (nombre, email, localización de los puntos de pesca, datos de pago), debe cumplir la siguiente normativa vigente:
                             </p>
                             <ul className="list-disc list-inside flex flex-col gap-1 pl-2 text-borde-oscuro/90">
-                                <li>Ley Orgánica 3/2018, de 5 de decembro, de Protección de Datos Persoais e garantía dos dereitos dixitais (LOPDGDD).</li>
-                                <li>Regulamento Xeral de Protección de Datos (RXPD/GDPR), Regulamento (UE) 2016/679.</li>
-                                <li>Ley 34/2002, de 11 de xullo, de Servizos da Sociedade da Información e de Comercio Electrónico (LSSI-CE).</li>
-                                <li>Normativa PCI DSS: aínda que Fisherman non xestiona directamente os datos das tarxetas de pagamento (delegados na pasarela Stripe).</li>
+                                <li>Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</li>
+                                <li>Reglamento General de Protección de Datos (RGPD/GDPR), Reglamento (UE) 2016/679.</li>
+                                <li>Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).</li>
+                                <li>Normativa PCI DSS: aunque Fisherman no gestiona directamente los datos de las tarjetas de pago (delegados en la pasarela Stripe).</li>
                             </ul>
                             <p className="mt-2 text-xs text-borde-oscuro/80">
-                                <strong>Responsable do tratamento:</strong> Matías Pérez Bustelo, con domicilio en Galicia/España e correo: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera font-bold underline">contacto@fishermanapp.com</a> / <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera font-bold underline">contacto@fishermanapp.gal</a>.
+                                <strong>Responsable del tratamiento:</strong> Matías Pérez Bustelo, con domicilio en Galicia/España y correo: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera font-bold underline">contacto@fishermanapp.com</a> / <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera font-bold underline">contacto@fishermanapp.gal</a>.
                             </p>
                         </div>
 

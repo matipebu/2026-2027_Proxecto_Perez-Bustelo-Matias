@@ -32,17 +32,17 @@ export default function FormularioCaptura({ punto, captura = null }) {
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-6xl mx-auto gap-6 bg-fondo">
             <Head title={isEditing ? `Editar Captura - ${captura.especie}` : `Nueva Captura - ${tituloPunto}`} />
 
-            <header className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 m-0 p-0">
-                <section className="flex flex-col gap-1 m-0 p-0">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 m-0 p-0">
+                <div className="flex flex-col gap-1 m-0 p-0">
                     <h1 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
                         {isEditing ? `Editar Captura - ${tituloPunto}` : `Captura - ${tituloPunto}`}
                     </h1>
                     <p className="text-xs text-borde-oscuro/80 m-0">
                         Posición escogida - {coordenadasPunto}
                     </p>
-                </section>
+                </div>
 
-                <section className="hidden md:flex items-center gap-3 m-0 p-0">
+                <div className="hidden md:flex items-center gap-3 m-0 p-0">
                     <Link 
                         href="/capturas" 
                         className="bg-transparent border border-cabecera text-cabecera hover:bg-cabecera/5 px-5 py-2.5 rounded text-sm font-medium transition-colors"
@@ -57,8 +57,8 @@ export default function FormularioCaptura({ punto, captura = null }) {
                     >
                         {isEditing ? 'Actualizar Captura' : 'Guardar Captura'}
                     </Button>
-                </section>
-            </header>
+                </div>
+            </div>
 
             {/* Formulario de dos columnas */}
             <form id="form-captura" onSubmit={submit} className="flex flex-col lg:flex-row gap-6 w-full m-0 p-0">
@@ -150,7 +150,7 @@ export default function FormularioCaptura({ punto, captura = null }) {
                         Fotografía
                     </legend>
                     
-                    <label className="flex flex-col items-center justify-center border-[1.5px] border-dashed border-cabecera rounded-md p-6 gap-4 cursor-pointer hover:bg-fondo/50 transition-colors bg-blanco min-h-[200px]">
+                    <label className="flex flex-col items-center justify-center border-[1.5px] border-dashed border-cabecera rounded-md p-6 gap-4 cursor-pointer hover:bg-fondo/50 transition-colors bg-blanco min-h-50">
                         
                         {/* Si ya tiene imagen guardada al editar y no subió una nueva, la mostramos */}
                         {captura?.imagenUrl && !data.imagen ? (
@@ -158,7 +158,7 @@ export default function FormularioCaptura({ punto, captura = null }) {
                                 <img src={captura.imagenUrl} alt={captura.especie} className="w-full h-full object-cover" />
                             </figure>
                         ) : (
-                            <figure className="w-[72px] h-18 rounded-md bg-[#A5D8E8] text-blanco flex items-center justify-center m-0">
+                            <figure className="w-18 h-18 rounded-md bg-[#A5D8E8] text-blanco flex items-center justify-center m-0">
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>

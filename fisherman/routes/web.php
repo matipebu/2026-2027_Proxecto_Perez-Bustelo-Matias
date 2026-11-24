@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Controllers\MapaController;
 use App\Http\Controllers\PuntoDePescaController;
 use Illuminate\Support\Facades\Route;
 
-//Por defecto
+// Por defecto
 Route::get('/', function () {
     return request()->user()
         ? to_route('mapa')
@@ -13,13 +14,19 @@ Route::get('/', function () {
 // Rutas protegidas (usuarios autenticados)
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    //MAPA
-    Route::get('mapa', [PuntoDePescaController::class, 'index'])->name('mapa');
-    Route::get('zonas/detectar', [PuntoDePescaController::class, 'detectarZona'])->name('zonas.detectar');
+    // PUNTOS 
+    Route::get('puntos', [PuntoDePescaController::class, 'index'])->name('puntos');
     Route::post('puntos', [PuntoDePescaController::class, 'store'])->name('puntos.store');
+    Route::put('puntos/{punto}', [PuntoDePescaController::class, 'update'])->name('puntos.update');
+    Route::delete('puntos/{punto}', [PuntoDePescaController::class, 'destroy'])->name('puntos.destroy');
 
+    // MAPA
+    Route::get('mapa', [MapaController::class, 'index'])->name('mapa');
+    Route::get('mapa/{punto}/editar', [MapaController::class, 'editar'])->name('mapa.editar');
+    Route::get('mapa/{punto}', [MapaController::class, 'index'])->name('mapa.punto');
+    Route::get('zonas/detectar', [PuntoDePescaController::class, 'detectarZona'])->name('zonas.detectar');
 
-    Route::inertia('puntos', 'puntos')->name('puntos');
+    // CAPTURAS
     Route::inertia('capturas', 'capturas')->name('capturas');
     Route::inertia('capturas/crear', 'capturas/crear')->name('capturas.crear');
     Route::inertia('suscripcion', 'pagos/suscripcion')->name('suscripcion');
