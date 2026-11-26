@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { Search, Plus } from 'lucide-react';
 import { CardCaptura } from '@/components/comunes/Cards';
+import { ModalEliminarCaptura } from '@/components/comunes/Modales';
 import MainLayout from '@/layouts/mainLayout';
 
 export default function CapturasIndex({ capturas = [], puntos = [], puntoSeleccion = null }) {
     const [busqueda, setBusqueda] = useState('');
     const [puntoFiltro, setPuntoFiltro] = useState(puntoSeleccion ? String(puntoSeleccion) : '');
+    const [capturaAEliminar, setCapturaAEliminar] = useState(null);
 
     const capturasFiltradas = capturas.filter((captura) => {
         const coincideTexto = captura.especie.toLowerCase().includes(busqueda.toLowerCase());
@@ -87,11 +89,7 @@ export default function CapturasIndex({ capturas = [], puntos = [], puntoSelecci
                             tamano={captura.tamano}
                             imagenUrl={captura.imagenUrl}
                             urlEditar={`/capturas/${captura.id}/editar`}
-                            accionEliminar={() => {
-                                if (confirm(`¿Estás seguro de que deseas eliminar esta captura de ${captura.especie}?`)) {
-                                    router.delete(`/capturas/${captura.id}`);
-                                }
-                            }}
+                            accionEliminar={() => setCapturaAEliminar(captura)}
                         />
                     ))
                 ) : (
@@ -102,6 +100,11 @@ export default function CapturasIndex({ capturas = [], puntos = [], puntoSelecci
                     </li>
                 )}
             </ul>
+
+            <ModalEliminarCaptura
+                captura={capturaAEliminar}
+                onCerrar={() => setCapturaAEliminar(null)}
+            />
         </section>
     );
 }

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\PuntoDePesca;
 use App\Models\Zona;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\RedirectResponse;
@@ -89,7 +91,12 @@ class PuntoDePescaController extends Controller
             'notas'       => $validated['notas'] ?? null,
         ]);
 
-        return redirect()->route('mapa.punto', $punto)->with('success', 'Punto guardado correctamente.');
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => 'Punto guardado correctamente.',
+        ]);
+
+        return redirect()->route('mapa.punto', $punto);
     }
 
     /**
@@ -127,11 +134,16 @@ class PuntoDePescaController extends Controller
             'notas'       => $validated['notas'] ?? null,
         ]);
 
-        return redirect()->route('mapa.punto', $punto)->with('success', 'Punto actualizado correctamente.');
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => 'Punto actualizado correctamente.',
+        ]);
+
+        return redirect()->route('mapa.punto', $punto);
     }
 
     /**
-     * Elimina un punto de pesca del usuario.
+     * Elimina un punto de pesca del usuario junto con todas sus capturas y fotos asociadas.
      */
     public function destroy(Request $request, PuntoDePesca $punto): RedirectResponse
     {
@@ -139,8 +151,51 @@ class PuntoDePescaController extends Controller
             abort(403);
         }
 
-        $punto->delete();
+        $capturas = $punto->capturas()->get();
+        $totalCapturas = $capturas->count();
+        $nombrePunto = $punto->nombre;
 
-        return redirect()->back()->with('success', 'Punto eliminado correctamente.');
+        // Eliminar del disco las fotografías de las capturas asociadas
+        foreach ($capturas as $captura) {
+            if ($captura->foto_url && ! str_starts_with($captura->foto_url, 'http')) {
+                Storage::disk('public')->delete($captura->foto_url);
+            }
+        }
+
+        // Eliminar del disco fotografias del punto
+        if (is_array($punto->fotos)) {
+            foreach ($punto->fotos as $foto) {
+                if (is_string($foto) && ! str_starts_with($foto, 'http')) {
+                    Storage::disk('public')->delete($foto);
+                }
+            }
+        }
+
+        DB::transaction(function () use ($punto) {
+            $punto->capturas()->delete();
+            $punto->delete();
+        });
+
+        $mensaje = $totalCapturas > 0
+            ? sprintf(
+                'Punto "%s" y %d %s eliminados correctamente.',
+                $nombrePunto,
+                $totalCapturas,
+                $totalCapturas === 1 ? 'captura asociada' : 'capturas asociadas'
+            )
+            : sprintf('Punto "%s" eliminado correctamente.', $nombrePunto);
+
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => $mensaje,
+        ]);
+
+        // Si se eliminó desde /mapa/{punto}, redirigir al mapa general para evitar 404
+        $rutaPrevia = parse_url(url()->previous(), PHP_URL_PATH) ?? '';
+        if (str_starts_with($rutaPrevia, '/mapa')) {
+            return redirect()->route('mapa');
+        }
+
+        return redirect()->back();
     }
 }

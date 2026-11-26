@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { Search, MapPin } from 'lucide-react';
 import { CardPunto } from '@/components/comunes/Cards';
+import { ModalEliminarPunto } from '@/components/comunes/Modales';
 import MainLayout from '@/layouts/mainLayout';
 
 export default function PuntosIndex({ puntos = [], zonas = [] }) {
     const [busqueda, setBusqueda] = useState('');
     const [zonaFiltro, setZonaFiltro] = useState('');
+    const [puntoAEliminar, setPuntoAEliminar] = useState(null);
 
     const puntosFiltrados = puntos.filter((punto) => {
         const coincideTexto = punto.nombre.toLowerCase().includes(busqueda.toLowerCase());
@@ -78,6 +80,7 @@ export default function PuntosIndex({ puntos = [], zonas = [] }) {
                             subtitulo={`${punto.zona?.nombre || 'Sin zona'} · ${punto.capturas_count ?? 0} capturas`}
                             urlCapturas={`/capturas?punto=${punto.id}`}
                             urlEditar={`/mapa/${punto.id}/editar`}
+                            accionEliminar={() => setPuntoAEliminar(punto)}
                         />
                     ))
                 ) : (
@@ -88,6 +91,11 @@ export default function PuntosIndex({ puntos = [], zonas = [] }) {
                     </li>
                 )}
             </ul>
+
+            <ModalEliminarPunto
+                punto={puntoAEliminar}
+                onCerrar={() => setPuntoAEliminar(null)}
+            />
         </section>
     );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/comunes/Header';
 import Footer from '../components/comunes/Footer';
+import { Toaster } from '@/components/ui/sonner';
 
 export default function MainLayout({ children }) {
     return (
@@ -10,6 +11,7 @@ export default function MainLayout({ children }) {
                 {children}
             </main>
             <Footer />
+            <Toaster richColors position="bottom-right" />
         </>
     );
 }

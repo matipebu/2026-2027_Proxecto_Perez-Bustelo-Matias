@@ -24,6 +24,7 @@ class MapaController extends Controller
         $puntos = $request->user()
             ->puntos()
             ->with('zona')
+            ->withCount('capturas')
             ->latest()
             ->get();
 
@@ -32,7 +33,7 @@ class MapaController extends Controller
         return Inertia::render('mapa', [
             'puntos'       => $puntos,
             'zonas'        => $zonas,
-            'puntoInicial' => $punto ? $punto->load('zona') : null,
+            'puntoInicial' => $punto ? $punto->load('zona')->loadCount('capturas') : null,
             'modoEdicion'  => $editar,
         ]);
     }

@@ -29,11 +29,8 @@ class CapturaController extends Controller
                 'punto'      => $captura->punto,
                 'especie'    => $captura->especie,
                 'peso'       => $captura->peso ? "{$captura->peso} kg" : '—',
-                'peso_raw'   => $captura->peso,
                 'tamano'     => $captura->tamano ? "{$captura->tamano} cm" : '—',
-                'tamano_raw' => $captura->tamano,
                 'fecha'      => $captura->fecha_captura ? $captura->fecha_captura->format('d/m/Y') : '',
-                'fecha_raw'  => $captura->fecha_captura ? $captura->fecha_captura->format('Y-m-d') : '',
                 'imagenUrl'  => $captura->foto_url
                     ? (str_starts_with($captura->foto_url, 'http') ? $captura->foto_url : asset('storage/' . $captura->foto_url))
                     : asset('images/captura-defecto.svg'),
@@ -99,7 +96,12 @@ class CapturaController extends Controller
             'foto_url'      => $fotoUrl,
         ]);
 
-        return redirect()->route('capturas')->with('success', 'Captura registrada correctamente.');
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => 'Captura registrada correctamente.',
+        ]);
+
+        return redirect()->route('capturas');
     }
 
     /**
@@ -169,7 +171,12 @@ class CapturaController extends Controller
             'foto_url'      => $fotoUrl,
         ]);
 
-        return redirect()->route('capturas')->with('success', 'Captura actualizada correctamente.');
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => 'Captura actualizada correctamente.',
+        ]);
+
+        return redirect()->route('capturas');
     }
 
     /**
@@ -187,6 +194,11 @@ class CapturaController extends Controller
 
         $captura->delete();
 
-        return redirect()->route('capturas')->with('success', 'Captura eliminada correctamente.');
+        Inertia::flash('toast', [
+            'type'    => 'success',
+            'message' => 'Captura eliminada correctamente.',
+        ]);
+
+        return redirect()->route('capturas');
     }
 }

@@ -7,7 +7,7 @@ import Button from './Button';
 /**
  * TARJETA DE PUNTO (Item individual para listas)
  */
-export function CardPunto({ titulo, subtitulo, urlCapturas, urlEditar }) {
+export function CardPunto({ titulo, subtitulo, urlCapturas, urlEditar, accionEliminar }) {
     return (
         <li className="w-full list-none">
             <Card className="bg-blanco rounded-xl p-4 shadow-sm flex flex-col gap-4 border border-borde-oscuro/10">
@@ -26,19 +26,27 @@ export function CardPunto({ titulo, subtitulo, urlCapturas, urlEditar }) {
                     </section>
                 </section>
 
-                <section className="flex gap-3 w-full m-0 p-0">
+                <section className="flex flex-wrap gap-2 w-full m-0 p-0">
                     <Link 
                         href={urlCapturas} 
-                        className="flex-1 bg-cabecera hover:bg-principal text-blanco text-center text-sm font-medium py-2 rounded shadow-sm transition-colors flex items-center justify-center"
+                        className="flex-1 bg-cabecera hover:bg-principal text-blanco text-center text-sm font-medium py-2 px-2.5 rounded shadow-sm transition-colors flex items-center justify-center whitespace-nowrap"
                     >
                         Ver Capturas
                     </Link>
                     <Link 
                         href={urlEditar} 
-                        className="flex-1 bg-transparent border border-cabecera text-cabecera hover:bg-cabecera/5 text-center text-sm font-medium py-2 rounded transition-colors flex items-center justify-center"
+                        className="flex-1 bg-transparent border border-cabecera text-cabecera hover:bg-cabecera/5 text-center text-sm font-medium py-2 px-2.5 rounded transition-colors flex items-center justify-center"
                     >
                         Editar
                     </Link>
+                    {accionEliminar && (
+                        <Button
+                            onClick={accionEliminar}
+                            className="flex-1 bg-transparent border-2 border-alerta-borde text-alerta-borde! hover:bg-alerta-fondo text-center text-sm font-bold py-2 px-2.5 rounded transition-colors cursor-pointer shadow-none flex items-center justify-center"
+                        >
+                            Eliminar
+                        </Button>
+                    )}
                 </section>
             </Card>
         </li>

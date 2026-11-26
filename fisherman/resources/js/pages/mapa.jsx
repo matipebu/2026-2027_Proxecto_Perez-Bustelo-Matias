@@ -6,6 +6,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from 're
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ajax } from '@/lib/ajax';
+import { ModalEliminarPunto } from '@/components/comunes/Modales';
 
 // Marcadores creados en public/images/marcadores
 const iconFish = L.icon({
@@ -85,6 +86,9 @@ export default function MapaPuntos({ puntos = [], zonas = [], puntoInicial = nul
 
     // Estado para mover o centrar la cámara del mapa
     const [centroMapa, setCentroMapa] = useState(null);
+
+    // Estado para confirmar eliminación de punto
+    const [puntoAEliminar, setPuntoAEliminar] = useState(null);
 
     // Formulario de Inertia para guardar o actualizar el punto
     const { data, setData, post, put, processing, errors, reset } = useForm({
@@ -228,6 +232,7 @@ export default function MapaPuntos({ puntos = [], zonas = [], puntoInicial = nul
         coordenadas: punto.coordenadas,
         notas: punto.notas,
         subtipo: punto.tipo,
+        capturas_count: punto.capturas_count ?? 0,
         temp: 17,
         viento: 'NO 12',
         olas: 0.8,
@@ -645,6 +650,13 @@ export default function MapaPuntos({ puntos = [], zonas = [], puntoInicial = nul
                                 >
                                     Ver capturas
                                 </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => setPuntoAEliminar(puntoSeleccionado)}
+                                    className="w-full bg-transparent border-2 border-alerta-borde text-alerta-borde hover:bg-alerta-fondo font-bold py-2 rounded text-sm transition-colors text-center cursor-pointer"
+                                >
+                                    Eliminar punto
+                                </button>
                             </div>
                         </article>
 
@@ -705,6 +717,16 @@ export default function MapaPuntos({ puntos = [], zonas = [], puntoInicial = nul
                     )}
                 </section>
             )}
+
+            <ModalEliminarPunto
+                punto={puntoAEliminar}
+                onCerrar={() => setPuntoAEliminar(null)}
+                onEliminado={() => {
+                    setPuntoSeleccionado(null);
+                    setEditandoPunto(null);
+                    setCoordenadasNuevoPunto(null);
+                }}
+            />
         </>
     );
 }
