@@ -91,7 +91,6 @@ export default function Header() {
 
             {/* 3. MENÚ DE USUARIO*/}
             <div className="relative shrink-0" ref={dropdownRef}>
-                {auth.user ? (
                     <>
                         <button
                             onClick={() => setIsOpen(!isOpen)}
@@ -119,11 +118,7 @@ export default function Header() {
                             </div>
                         )}
                     </>
-                ) : (
-                    <Link href="/login" className="text-footer md:text-lg font-bold text-blanco hover:text-principal transition-colors">
-                        Iniciar Sesión
-                    </Link>
-                )}
+
             </div>
         </header>
     );
