@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Anuncio;
 use App\Models\PuntoDePesca;
 use App\Models\Zona;
 use Illuminate\Http\Request;
@@ -30,9 +31,37 @@ class MapaController extends Controller
 
         $zonas = Zona::select('id', 'nombre')->orderBy('nombre')->get();
 
+        // Anuncios activos de negocios con contrato vigente visibles en el mapa de todos los usuarios
+        $anuncios = Anuncio::query()
+            ->where('estado', 'activo')
+            ->where(function ($query) {
+                $query->whereNull('fecha_fin_contrato')
+                    ->orWhereDate('fecha_fin_contrato', '>=', now());
+            })
+            ->orderByRaw("CASE WHEN tipo_paquete = 'destacado' THEN 0 ELSE 1 END")
+            ->latest('id')
+            ->get()
+            ->map(fn (Anuncio $anuncio) => [
+                'id'           => $anuncio->id,
+                'nombre'       => $anuncio->nombre_negocio,
+                'tipo_paquete' => $anuncio->tipo_paquete,
+                'coordenadas'  => $anuncio->coordenadas,
+                'direccion'    => $anuncio->direccion,
+                'telefono'     => $anuncio->telefono,
+                'horario'      => $anuncio->horario,
+                'categorias'   => $anuncio->categorias ?? [],
+                'descripcion'  => $anuncio->descripcion,
+                'web'          => $anuncio->web,
+                'oferta'       => $anuncio->oferta,
+                'imagen'       => $anuncio->imagen_url
+                    ? (str_starts_with($anuncio->imagen_url, 'http') ? $anuncio->imagen_url : asset('storage/' . $anuncio->imagen_url))
+                    : null,
+            ]);
+
         return Inertia::render('mapa', [
             'puntos'       => $puntos,
             'zonas'        => $zonas,
+            'anuncios'     => $anuncios,
             'puntoInicial' => $punto ? $punto->load('zona')->loadCount('capturas') : null,
             'modoEdicion'  => $editar,
         ]);

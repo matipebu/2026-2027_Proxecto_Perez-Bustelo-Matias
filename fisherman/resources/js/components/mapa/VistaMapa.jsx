@@ -91,16 +91,22 @@ export default function VistaMapa({
                     />
                 )}
 
-                {/* Marcadores de los puntos del usuario (ocultamos el que se está editando para no duplicarlo) */}
+                {/* Marcadores de los puntos del usuario y anuncios activos (ocultamos el que se está editando) */}
                 {puntos
-                    .filter((m) => !editandoPunto || m.id !== editandoPunto.id)
+                    .filter(
+                        (m) =>
+                            !editandoPunto ||
+                            m.marcadorKey !== editandoPunto.marcadorKey,
+                    )
                     .map((marcador) => (
                         <Marker
-                            key={marcador.id}
+                            key={marcador.marcadorKey || marcador.id}
                             position={marcador.coords}
                             icon={obtenerIconoMarcador(
                                 marcador,
-                                marcador.id === puntoSeleccionado?.id,
+                                (marcador.marcadorKey || marcador.id) ===
+                                    (puntoSeleccionado?.marcadorKey ||
+                                        puntoSeleccionado?.id),
                             )}
                             eventHandlers={{
                                 click: () => {

@@ -78,4 +78,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             ->whereDate('fecha_fin', '>=', now())
             ->exists();
     }
+
+    public function esAdministrador(): bool
+    {
+        return in_array($this->rol, ['administrador', 'admin'], true);
+    }
+
+    public function esNegocio(): bool
+    {
+        return $this->rol === 'negocio';
+    }
 }

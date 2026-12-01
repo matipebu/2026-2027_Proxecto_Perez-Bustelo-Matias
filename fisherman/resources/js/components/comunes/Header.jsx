@@ -26,16 +26,17 @@ export default function Header() {
     };
 
     const isActive = (path) => url.startsWith(path);
+    const esAdmin = auth.user && ['administrador', 'admin'].includes(auth.user.rol);
 
     return (
-        <header className="w-full flex flex-col items-center justify-center bg-cabecera text-blanco px-4 sm:px-8 sm:flex-row py-3 shadow-md gap-4">
+        <header className="w-full flex flex-col items-center justify-between bg-cabecera text-blanco px-4 sm:px-8 sm:flex-row py-3 shadow-md gap-4">
             {/* 1. LOGO */}
-            <Link href="/" className="text-h1 font-bold tracking-wide hover:opacity-70 transition-opacity shrink-0">
+            <Link href={esAdmin ? '/admin' : '/'} className="text-h1 font-bold tracking-wide hover:opacity-70 transition-opacity shrink-0">
                 Fisherman
             </Link>
 
-            {/* 2. ENLACES*/}
-            {auth.user && (
+            {/* 2. ENLACES (Ocultos para administrador: carga directamente su panel) */}
+            {auth.user && !esAdmin && (
                 <nav className="flex-1  flex-col flex-wrap md:flex justify-center">
                     <ul className="flex flex-wrap justify-center gap-6 text-normal md:text-lg items-center m-0 p-0 list-none">
                         <li>
@@ -107,10 +108,12 @@ export default function Header() {
                                     <Settings className="w-5 h-5 text-cabecera/70" />
                                     Ajustes
                                 </Link>
-                                <Link href="/suscripcion" onClick={() => setIsOpen(false)} className="flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-cabecera hover:bg-cabecera/5 transition-colors border-t border-cabecera/10">
-                                    <CreditCard className="w-5 h-5 text-cabecera/70" />
-                                    Gestionar Suscripción
-                                </Link>
+                                {!esAdmin && (
+                                    <Link href="/suscripcion" onClick={() => setIsOpen(false)} className="flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-cabecera hover:bg-cabecera/5 transition-colors border-t border-cabecera/10">
+                                        <CreditCard className="w-5 h-5 text-cabecera/70" />
+                                        Gestionar Suscripción
+                                    </Link>
+                                )}
                                 <button onClick={handleLogout} className="w-full flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-amber-800 hover:bg-red-50 transition-colors border-t border-cabecera/10 cursor-pointer">
                                     <LogOut className="w-5 h-5 text-amber-800" />
                                     Cerrar Sesión

@@ -1,13 +1,21 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CapturaController;
 use App\Http\Controllers\MapaController;
+use App\Http\Controllers\NegocioController;
 use App\Http\Controllers\PuntoDePescaController;
 use Illuminate\Support\Facades\Route;
 
 // Por defecto
 Route::get('/', function () {
-    return request()->user()
+    $user = request()->user();
+
+    if ($user?->esAdministrador()) {
+        return to_route('admin.index');
+    }
+
+    return $user
         ? to_route('mapa')
         : inertia('welcome');
 })->name('home');
@@ -38,6 +46,32 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // PAGOS Y SUSCRIPCIONES
     Route::inertia('suscripcion', 'pagos/suscripcion')->name('suscripcion');
+
+    // NEGOCIOS (Solo rol negocio)
+    Route::prefix('negocios')->name('negocios.')->middleware('negocio')->group(function () {
+        Route::get('/', [NegocioController::class, 'index'])->name('index');
+        Route::post('/', [NegocioController::class, 'store'])->name('store');
+        Route::put('/{anuncio}', [NegocioController::class, 'update'])->name('update');
+        Route::delete('/{anuncio}', [NegocioController::class, 'destroy'])->name('destroy');
+        Route::get('/geocodificar', [NegocioController::class, 'buscarDireccion'])->name('geocodificar');
+        Route::get('/geocodificar-inverso', [NegocioController::class, 'direccionPorCoordenadas'])->name('geocodificar.inverso');
+    });
+
+    // ADMINISTRACIÓN (Solo rol administrador)
+    Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('index');
+
+        Route::patch('usuarios/{usuario}/rol', [AdminController::class, 'actualizarRolUsuario'])->name('usuarios.rol');
+        Route::delete('usuarios/{usuario}', [AdminController::class, 'eliminarUsuario'])->name('usuarios.destroy');
+
+        Route::patch('anuncios/{anuncio}/estado', [AdminController::class, 'actualizarEstadoAnuncio'])->name('anuncios.estado');
+        Route::delete('anuncios/{anuncio}', [AdminController::class, 'eliminarAnuncio'])->name('anuncios.destroy');
+
+        Route::patch('suscripciones/{suscripcion}', [AdminController::class, 'actualizarSuscripcion'])->name('suscripciones.update');
+
+        Route::patch('zonas/{zona}', [AdminController::class, 'actualizarZona'])->name('zonas.update');
+        Route::post('zonas/recalcular', [AdminController::class, 'recalcularZonas'])->name('zonas.recalcular');
+    });
 });
 
 // Rutas públicas

@@ -12,6 +12,7 @@ import PanelListaPuntos from '@/components/mapa/PanelListaPuntos';
 export default function MapaPuntos({
     puntos = [],
     zonas = [],
+    anuncios = [],
     puntoInicial = null,
     modoEdicion = false,
 }) {
@@ -182,6 +183,7 @@ export default function MapaPuntos({
     // Puntos reales del usuario mapeados desde la base de datos
     const puntosUsuario = puntos.map((punto) => ({
         id: punto.id,
+        marcadorKey: `punto-${punto.id}`,
         tipo: 'punto',
         nombre: punto.nombre,
         zona: punto.zona?.nombre || 'Sin zona',
@@ -198,6 +200,35 @@ export default function MapaPuntos({
         viento: 'NO 12',
         olas: 0.8,
     }));
+
+    // Anuncios activos de negocios visibles para todos los usuarios
+    const negociosActivos = anuncios
+        .filter((anuncio) => {
+            const lat = anuncio.coordenadas?.lat ?? anuncio.coordenadas?.[0];
+            const lng = anuncio.coordenadas?.lng ?? anuncio.coordenadas?.[1];
+            return lat != null && lng != null;
+        })
+        .map((anuncio) => ({
+            id: anuncio.id,
+            marcadorKey: `negocio-${anuncio.id}`,
+            tipo: 'negocio',
+            nombre: anuncio.nombre,
+            tipo_paquete: anuncio.tipo_paquete,
+            etiquetas: anuncio.categorias ?? [],
+            descripcion: anuncio.descripcion,
+            direccion: anuncio.direccion,
+            telefono: anuncio.telefono,
+            horario: anuncio.horario,
+            web: anuncio.web,
+            oferta: anuncio.oferta,
+            imagen: anuncio.imagen,
+            coords: [
+                Number(anuncio.coordenadas?.lat ?? anuncio.coordenadas?.[0]),
+                Number(anuncio.coordenadas?.lng ?? anuncio.coordenadas?.[1]),
+            ],
+        }));
+
+    const marcadoresMapa = [...puntosUsuario, ...negociosActivos];
 
     // Cargar punto seleccionado o modo edición según props limpias de Laravel o URL
     useEffect(() => {
@@ -277,11 +308,11 @@ export default function MapaPuntos({
         return (
             <PanelListaPuntos
                 puntos={puntosUsuario}
-                onSeleccionarNegocio={() =>
-                    setPuntoSeleccionado(
-                        puntosUsuario.find((m) => m.tipo === 'negocio'),
-                    )
-                }
+                anuncios={negociosActivos}
+                onSeleccionarNegocio={(negocio) => {
+                    setPuntoSeleccionado(negocio);
+                    centrarMapa(negocio.coords);
+                }}
                 onSeleccionarPunto={(punto) => {
                     setPuntoSeleccionado(punto);
                     centrarMapa(punto.coords);
@@ -296,7 +327,7 @@ export default function MapaPuntos({
 
             <VistaMapa
                 mapRef={handleMapRef}
-                puntos={puntosUsuario}
+                puntos={marcadoresMapa}
                 puntoSeleccionado={puntoSeleccionado}
                 editandoPunto={editandoPunto}
                 creandoPunto={creandoPunto}
