@@ -3,13 +3,21 @@ import { usePage, Link, router } from '@inertiajs/react';
 import { User, Settings, CreditCard, LogOut, ChevronDown } from 'lucide-react';
 
 export default function Header() {
-    const { auth } = usePage().props;
-    const { url } = usePage();
-    const nombreUsuario = auth.user ? auth.user.name : 'Invitado';
 
+    //Obtener usuario
+    const { auth } = usePage().props;
+    const nombreUsuario = auth.user ? auth.user.name : 'Invitado';
+    
+    //Obtener URL
+    const { url } = usePage();
+    //Para añadir estilo al enlace (Comprueba la url)
+    const isActive = (path) => url.startsWith(path);
+
+    //Estado y referencia del menu de usuario.
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
-
+    
+    //Salir del menu al pulsar fuera
     useEffect(() => {
         function clickFuera(event) {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -20,13 +28,16 @@ export default function Header() {
         return () => document.removeEventListener("mousedown", clickFuera);
     }, []);
 
+    //Logout en el menu.
     const handleLogout = (e) => {
         e.preventDefault();
         router.post('/logout');
     };
 
-    const isActive = (path) => url.startsWith(path);
+    //Comprobar si es admin
     const esAdmin = auth.user && ['administrador', 'admin'].includes(auth.user.rol);
+    //Comprobar si es negocio
+    const esNegocio = auth.user?.rol === 'negocio';
 
     return (
         <header className="w-full flex flex-col items-center justify-between bg-cabecera text-blanco px-4 sm:px-8 sm:flex-row py-3 shadow-md gap-4">
@@ -50,30 +61,34 @@ export default function Header() {
                                 Mapa
                             </Link>
                         </li>
-                        <li>
-                            <Link
-                                href="/puntos"
-                                className={`px-4 py-2  rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/puntos')
-                                        ? 'bg-blanco text-cabecera shadow-sm'
-                                        : 'text-blanco hover:bg-blanco/10'
-                                    }`}
-                            >
-                                Puntos
-                            </Link>
-                        </li>
-                        <li>
-                            <Link
-                                href="/capturas"
-                                className={`px-4 py-2 rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/capturas')
-                                        ? 'bg-blanco text-cabecera shadow-sm'
-                                        : 'text-blanco hover:bg-blanco/10'
-                                    }`}
-                            >
-                                Capturas
-                            </Link>
-                        </li>
+                        {!esNegocio && (
+                            <>
+                                <li>
+                                    <Link
+                                        href="/puntos"
+                                        className={`px-4 py-2  rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/puntos')
+                                                ? 'bg-blanco text-cabecera shadow-sm'
+                                                : 'text-blanco hover:bg-blanco/10'
+                                            }`}
+                                    >
+                                        Puntos
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/capturas"
+                                        className={`px-4 py-2 rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/capturas')
+                                                ? 'bg-blanco text-cabecera shadow-sm'
+                                                : 'text-blanco hover:bg-blanco/10'
+                                            }`}
+                                    >
+                                        Capturas
+                                    </Link>
+                                </li>
+                            </>
+                        )}
 
-                        {auth.user.rol === 'negocio' && (
+                        {esNegocio && (
                             <li>
                                 <Link
                                     href="/negocios"

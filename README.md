@@ -1,135 +1,194 @@
 # Fisherman
 
-- [Fisherman](#proxecto-fin-de-ciclo)
-  - [Taboleiro do proyecto](#taboleiro-do-proyecto)
+- [Fisherman](#fisherman)
+  - [Taboleiro do proxecto](#taboleiro-do-proxecto)
   - [Descrición](#descrición)
-  - [Instalación / Posta en marcha](#instalación--posta-en-marcha)
+  - [Instalación e posta en marcha](#instalación-e-posta-en-marcha)
+    - [1. Entorno de desenvolvemento (código fonte en `fisherman/`)](#1-entorno-de-desenvolvemento-código-fonte-en-fisherman)
+    - [2. Preparación e compilación para produción](#2-preparación-e-compilación-para-produción)
+    - [3. Despregue en produción co proxecto xa compilado (`fisherman-produccion.zip`)](#3-despregue-en-produción-co-proxecto-xa-compilado-fisherman-produccionzip)
   - [Uso](#uso)
   - [Sobre o autor](#sobre-o-autor)
   - [Licenza](#licenza)
   - [Índice](#índice)
   - [Guía de contribución](#guía-de-contribución)
-  - [Links](#links)
+  - [Ligazóns](#ligazóns)
 
-## Taboleiro do proyecto
+## Taboleiro do proxecto
 
-> *EN DESARROLLO*
+> *EN DESENVOLVEMENTO*
 
 ## Descrición
 
-Fisherman es una aplicación web diseñada para la comunidad de pescadores aficionados de Galicia. Permite a los usuarios registrar y gestionar sus propios puntos de pesca en un mapa personal, consultar información en tiempo real sobre mareas, condiciones meteorológicas y vedas vigentes en cada zona, y registrar las capturas obtenidas en cada salida.
+Fisherman é unha aplicación web deseñada para a comunidade de pescadores afeccionados de Galicia. Permite aos usuarios rexistrar e xestionar os seus propios puntos de pesca nun mapa persoal, consultar información en tempo real sobre mareas, condicións meteorolóxicas e oleaxe en cada zona, e rexistrar as capturas obtidas en cada saída.
 
-El proyecto está desarrollado con backend en Laravel (PHP) con PostgreSQL y PostGIS para la gestión geográfica, pasarelas de pago con Stripe para cuentas Premium e integraciones con las APIs de AEMET OpenData y Puertos del Estado, todo ello complementado en el frontend con React conectado mediante Inertia.js, estilos en Tailwind CSS y mapas interactivos con Leaflet.
+O proxecto está desenvolvido cun backend en Laravel (PHP) con PostgreSQL e PostGIS para a xestión xeográfica, pasarela de pagamento con Stripe para contas Premium e integracións con AEMET OpenData, o Instituto Hidrográfico da Marina (IHM) e Open-Meteo Marine, complementado no frontend con React conectado mediante Inertia.js, estilos en Tailwind CSS e mapas interactivos con Leaflet.
 
-## Instalación / Posta en marcha
+## Instalación e posta en marcha
 
-### 0. Requisitos Previos
+O repositorio inclúe o **código fonte** no cartafol [`fisherman/`](fisherman/) para traballar en desenvolvemento, e o **paquete xa compilado** (`fisherman-produccion.zip`) na sección de *Releases* de GitHub, listo para despregar en produción sen necesidade de instalar Node.js nin npm no servidor.
 
-Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en tu sistema:
+### 1. Entorno de desenvolvemento (código fonte en `fisherman/`)
 
-* **Git** (para el control de versiones).
-*   **Laravel Herd** (entorno recomendado que ya incluye PHP, Nginx y Composer).
-*   **Node.js y npm** (para compilar los assets de React y Tailwind).
-*   **PostgreSQL con la extensión PostGIS** (necesaria para el manejo de los datos geográficos de los puntos de pesca).
+#### Requisitos previos
+
+- **Git** (control de versións).
+- **PHP 8.3 ou superior** coas extensións `pdo_pgsql`, `mbstring`, `xml`, `curl`, `zip`, `intl` e `bcmath`, e **Composer**.
+- **Laravel Herd** (opcional, recomendado en Windows ao incluír PHP, Nginx e Composer).
+- **Node.js e npm** (para instalar e compilar en quente React, Inertia e Tailwind CSS con Vite).
+- **PostgreSQL coa extensión PostGIS** (por exemplo mediante Docker Desktop).
+
+#### Pasos en desenvolvemento
+
+1. **Clonar o repositorio e acceder ao proxecto:**
+
+   ```bash
+   git clone https://github.com/matipebu/2026-2027_Proxecto_Perez-Bustelo-Matias.git
+   cd 2026-2027_Proxecto_Perez-Bustelo-Matias/fisherman
+   ```
+
+2. **Instalar dependencias de backend e frontend:**
+
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Levantar PostgreSQL con PostGIS** (por exemplo con Docker):
+
+   ```bash
+   docker run -d --name fisherman-db -p 5432:5432 -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=fisherman -v fisherman-data:/var/lib/postgresql/data postgis/postgis:16-3.4
+   ```
+
+4. **Configurar as variables de contorno:**
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Edita o ficheiro `.env` cos datos da túa base de datos, correo (por exemplo Mailtrap) e a clave gratuíta de AEMET OpenData (`AEMET_API_KEY`):
+
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=fisherman
+   DB_USERNAME=postgres
+   DB_PASSWORD=secret
+   ```
+
+5. **Executar migracións, datos de proba e ligazón de almacenamento:**
+
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
+
+6. **Compilar assets en quente e arrancar o servidor local:**
+
+   ```bash
+   npm run dev
+   ```
+
+   Se non empregas Laravel Herd, abre outra terminal e arranca o servidor de PHP:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Accede dende o navegador a `http://localhost:8000` (ou `http://fisherman.test` con Laravel Herd).
 
 ---
 
-### 1. Instalar dependencias del Backend
+### 2. Preparación e compilación para produción
 
-Antes de nada descarga el proyecto y accede a la carpeta de fisherman con `cd fisherman`.
+Antes de subir a aplicación a un servidor de produción, compílase o frontend nunha máquina de desenvolvemento ou CI para non ter que instalar Node.js nin npm no servidor destino:
 
-Utiliza Composer (incluido en Laravel Herd) para instalar todas las dependencias de Laravel:
+1. **Instalar dependencias PHP de produción (sen paquetes de desenvolvemento):**
 
-```bash
-composer install
-```
+   ```bash
+   cd fisherman
+   composer install --no-dev --optimize-autoloader
+   ```
 
-### 2. Instalar dependencias del Frontend
+2. **Compilar React, Inertia e Tailwind CSS nun bundle estático:**
 
-Instala los paquetes de JavaScript, incluyendo React, Inertia, Tailwind CSS, Leaflet y Lucide-React:
+   ```bash
+   npm ci
+   npm run build
+   ```
 
-```bash
-npm install
-```
+   Este comando xera os ficheiros finais minificados dentro de `fisherman/public/build/` (incluído `manifest.json`).
 
-### 3. Configurar las Variables de Entorno
+3. **Empaquetar para produción:**
+   - Elimina ficheiros exclusivos de desenvolvemento (`public/hot`, `node_modules/`, `.env` local e `tests/`).
+   - Comprime o proxecto resultante (incluíndo `public/build/` e `vendor/`) en `fisherman-produccion.zip` e súbeo como *Release* en GitHub.
+   - *(Tamén podes xerar o paquete automaticamente dende a raíz do repositorio executando `./preparar-produccion.ps1` en Windows).*
 
-Duplica el archivo de ejemplo para crear tu configuración local:
+---
 
-```bash
-cp .env.example .env
-```
+### 3. Despregue en produción co proxecto xa compilado (`fisherman-produccion.zip`)
 
-Genera la clave de seguridad de la aplicación Laravel:
+Co paquete `fisherman-produccion.zip` dispoñible na sección *Releases* de GitHub, **non é necesario instalar Node.js, nin npm, nin compilar React ou Tailwind CSS no servidor**.
 
-```bash
-php artisan key:generate
-```
+#### Requisitos no servidor de produción
 
-### 4. Configurar la Base de Datos y Correo
+- **Servidor web** (Nginx ou Apache).
+- **PHP 8.3 ou superior** (PHP-FPM) coas extensións `pdo_pgsql`, `mbstring`, `xml`, `curl`, `zip`, `intl` e `bcmath`.
+- **PostgreSQL 16 coa extensión PostGIS** activada.
 
-Abre el archivo `.env` recién creado en tu editor de código y configura la conexión a tu base de datos PostgreSQL con soporte PostGIS:
+#### Pasos de despregue co proxecto compilado
 
-```env
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=nombre_de_tu_bd_fisherman
-DB_USERNAME=tu_usuario_postgres
-DB_PASSWORD=tu_contraseña_postgres
-```
+1. **Descargar e descomprimir `fisherman-produccion.zip`** no directorio do servidor (por exemplo `/var/www/fisherman`). Este paquete xa inclúe `public/build/` e `vendor/`.
+2. **Crear a base de datos PostgreSQL coa extensión PostGIS:**
 
-*Nota: Asegúrate de habilitar la extensión PostGIS en tu base de datos PostgreSQL antes de ejecutar las migraciones.*
+   ```sql
+   CREATE USER fisherman WITH PASSWORD 'CONTRASINAL_FORTE';
+   CREATE DATABASE fisherman OWNER fisherman;
+   \c fisherman
+   CREATE EXTENSION postgis;
+   ```
 
-Configura también [Mailtrap](https://mailtrap.io/):
+3. **Configurar o ficheiro `.env` de produción:**
 
-```env
-MAIL_MAILER=smtp
-MAIL_HOST=sandbox.smtp.mailtrap.io
-MAIL_PORT=2525
-MAIL_USERNAME=tu_usuario_mailtrap
-MAIL_PASSWORD=tu_contraseña_mailtrap
-```
+   ```bash
+   cp .env.example .env
+   ```
 
-### 5. Ejecutar las Migraciones
+   Axusta `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://teudominio.com`, a conexión a PostgreSQL, correo e as claves externas (`AEMET_API_KEY`, Stripe).
 
-Una vez conectada la base de datos, crea las tablas necesarias (usuarios, puntos, capturas, negocios, etc.):
+4. **Inicializar a clave, as táboas e os permisos:**
 
-```bash
-php artisan migrate
-```
+   ```bash
+   php artisan key:generate --force
+   php artisan migrate --force
+   php artisan storage:link
+   ```
 
-### 6. Compilar y Levantar
+5. **Cachear configuración, rutas e vistas para mellorar o rendemento:**
 
-Para compilar Tailwind CSS, React y habilitar el Hot-Module Replacement, inicia Vite:
+   ```bash
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
 
-```bash
-npm run dev
-```
-
-### 7. Acceder a la Aplicación
-
-Si estás utilizando **Laravel Herd**, tu proyecto ya estará siendo servido automáticamente con un dominio local seguro. Abre tu navegador y visita:
-
-```text
-http://fisherman.test
-```
-
-*(Si no usas Herd, puedes levantar el servidor de PHP de Laravel en otra pestaña de la terminal con el comando `php artisan serve` y acceder a `http://localhost:8000`).*
+6. **Configurar o servidor web** (Nginx/Apache) apuntando o *DocumentRoot* ao cartafol `public/` e activar HTTPS mediante Certbot.
 
 ## Uso
 
-Como usar a app:
+Como usar a aplicación:
 
-* Crea a túa conta como pescador ou como negocio.
-* Marca os teus puntos tocando o mapa: gárdaos co seu nome, tipo, zona, notas e fotografías.
-* Consulta as mareas e o tempo do punto que elixas antes de saír.
-* Rexistra cada captura: especie, peso, tamaño, data e foto, e revisa o teu histórico.
-* Atopa tendas de pesca e negocios náuticos directamente no mapa, con horario, teléfono e ruta para chegar.
+- Crea a túa conta como pescador ou como negocio.
+- Marca os teus puntos tocando o mapa: gárdaos co seu nome, tipo, zona e notas.
+- Consulta as mareas, a gráfica de alturas, o tempo e o oleaxe do punto que elixas antes de saír.
+- Rexistra cada captura (especie, peso, tamaño, data e fotografía) e revisa o teu historial.
+- Atopa tendas de pesca e negocios náuticos directamente no mapa, con horario, teléfono e ruta para chegar.
 
 ## Sobre o autor
 
-Desarrollado por Matías Pérez-Bustelo, el desarrollo del proyecto es full-stack con PHP/Laravel y tecnologías de frontend como React y Tailwind CSS. Este proyecto tiene la finalidad de crear una única aplicación donde se pueda consultar todo antes de pescar y guardar información para los usuarios de pesca. También una plataforma para que las tiendas relacionadas se promocionen.
+Desenvolvido por Matías Pérez-Bustelo, é un proxecto *full-stack* con PHP/Laravel no backend e React, Inertia.js e Tailwind CSS no frontend. A finalidade deste traballo é ofrecer nunha única aplicación toda a información útil antes de saír a pescar (puntos propios, mareas, tempo e oleaxe), xunto cun espazo para que os negocios locais do sector poidan promocionarse.
 
 ## Licenza
 
@@ -137,33 +196,30 @@ Este proxecto distribúese baixo a GNU Free Documentation License, versión 1.3 
 
 Permítese copiar, distribuír e modificar este traballo segundo os termos da GNU Free Documentation License, versión 1.3.
 
-O texto completo da licenza está no ficheiro [LICENSE](/LICENSE.md) da raíz do repositorio.
+O texto completo da licenza está no ficheiro [LICENSE](LICENSE.md) da raíz do repositorio.
 
 As librarías e ferramentas de terceiros (Laravel, React, Inertia.js, Tailwind CSS, Leaflet) manteñen as súas propias licenzas.
 
 ## Índice
 
-1. [Anteproyecto](doc/1_Anteproxecto.md)
+1. [Anteproxecto](doc/1_Anteproxecto.md)
 2. [Análise](doc/2_Analise.md)
 3. [Deseño](doc/3_Deseño.md)
 4. [Codificación e probas](doc/4_Codificacion_e_probas.md)
 5. [Implantación](doc/5_Implantación.md)
 6. [Referencias](doc/6_Referencias.md)
 7. [Incidencias](doc/7_Incidencias.md)
-8. [Proyecto](fisherman/)
+8. [Proxecto (código fonte)](fisherman/)
 
 ## Guía de contribución
 
-* Novas funcionalidades:
-   * Avisos de veda por zona, notificacións.
-   * Estatísticas de capturas.
-   * Integración app móbil.
+- Novas funcionalidades:
+  - Avisos de veda por zona e notificacións.
+  - Estatísticas avanzadas de capturas.
+  - Integración con aplicación móbil.
+- Corrección e optimización do código.
+- Novos idiomas na interface.
 
-* Corrección e optimización do código.
-* Novos idiomas na interface.
+## Ligazóns
 
-## Links
-
- [Referencias](doc/6_Referencias.md)
-
->
+- [Referencias](doc/6_Referencias.md)

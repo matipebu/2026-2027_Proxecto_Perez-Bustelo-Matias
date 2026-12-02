@@ -6,7 +6,6 @@
   - [3- Sitios oficiais do software utilizado](#3--sitios-oficiais-do-software-utilizado)
   - [4- Normas ou documentos legais](#4--normas-ou-documentos-legais)
 
-
 ## 1- Sitios web de documentación técnica
 
 - [EloquentORM](https://laravel.com/framework/docs/5.0/eloquent)
@@ -14,6 +13,7 @@
 - [React](https://es.react.dev/reference/react)
 - [PostGIS](https://postgis.net/documentation/)
 - [Laravel](https://api.laravel.com/docs/12.x/index.html)
+- [AEMET](https://opendata.aemet.es/dist/index.html?)
 
 ## 2- Fontes de interes
 
@@ -28,9 +28,11 @@
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Docker](https://www.docker.com/)
 - [Figma](https://www.figma.com/)
+- [AEMET](https://opendata.aemet.es/centrodedescargas/ejemProgramas?)
 
 ## 4- Normas ou documentos legais
-#### Protección de datos e servizos dixitais
+
+### Protección de datos e servizos dixitais
 
 - **Lei Orgánica 3/2018, de 5 de decembro, de Protección de Datos Persoais e garantía dos dereitos dixitais (LOPDGDD):** regula o tratamento dos datos persoais dos usuarios. [BOE-A-2018-16673](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
 
@@ -40,11 +42,11 @@
 
 - **Estándar PCI DSS:** seguridade dos datos das tarxetas de pagamento. Cúmprese delegando os pagamentos en Stripe, polo que Fisherman non almacena datos de tarxeta.
 
-#### Documentos legais da propia web
+### Documentos legais da propia web
 
 Aviso legal, Política de privacidade e Política de cookies, accesibles desde o pé de páxina de todas as vistas.
 
-#### Licenzas de software, datos e fontes
+### Licenzas de software, datos e fontes
 
 - **MIT:** Laravel, React, Inertia.js e Tailwind CSS.
 BSD de 2 cláusulas: Leaflet.
@@ -54,7 +56,7 @@ BSD de 2 cláusulas: Leaflet.
 - **SIL Open Font License 1.1:** tipografías Figtree e Bricolage Grotesque.
 Condicións de uso dos datos abertos de AEMET OpenData e de Puertos del Estado, empregados para o tempo e as mareas.
 
-#### Normativa laboral e fiscal citada no estudo económico
+### Normativa laboral e fiscal citada no estudo económico
 
 - Real Decreto 126/2026, polo que se fixa o salario mínimo interprofesional para 2026.
 

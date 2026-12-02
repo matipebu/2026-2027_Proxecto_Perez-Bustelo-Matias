@@ -5,6 +5,7 @@ use App\Http\Controllers\CapturaController;
 use App\Http\Controllers\MapaController;
 use App\Http\Controllers\NegocioController;
 use App\Http\Controllers\PuntoDePescaController;
+use App\Http\Controllers\SuscripcionController;
 use Illuminate\Support\Facades\Route;
 
 // Por defecto
@@ -25,6 +26,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // PUNTOS 
     Route::get('puntos', [PuntoDePescaController::class, 'index'])->name('puntos');
+    Route::get('puntos/{punto}/condiciones', [PuntoDePescaController::class, 'condiciones'])->name('puntos.condiciones');
     Route::post('puntos', [PuntoDePescaController::class, 'store'])->name('puntos.store');
     Route::put('puntos/{punto}', [PuntoDePescaController::class, 'update'])->name('puntos.update');
     Route::delete('puntos/{punto}', [PuntoDePescaController::class, 'destroy'])->name('puntos.destroy');
@@ -45,7 +47,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('capturas/{captura}', [CapturaController::class, 'destroy'])->name('capturas.destroy');
 
     // PAGOS Y SUSCRIPCIONES
-    Route::inertia('suscripcion', 'pagos/suscripcion')->name('suscripcion');
+    Route::get('suscripcion', [SuscripcionController::class, 'index'])->name('suscripcion');
 
     // NEGOCIOS (Solo rol negocio)
     Route::prefix('negocios')->name('negocios.')->middleware('negocio')->group(function () {

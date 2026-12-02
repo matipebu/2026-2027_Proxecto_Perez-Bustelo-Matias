@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
+import { toast } from 'sonner';
 import MapaLayout from '@/layouts/mapaLayout';
 import { ajax } from '@/lib/ajax';
 import { ModalEliminarPunto } from '@/components/comunes/Modales';
@@ -13,9 +14,18 @@ export default function MapaPuntos({
     puntos = [],
     zonas = [],
     anuncios = [],
+    misNegocios = [],
     puntoInicial = null,
     modoEdicion = false,
+    esPremium = false,
+    limitePuntosGratuito = 10,
 }) {
+    const { auth } = usePage().props;
+    const esPescador = auth?.user?.rol === 'pescador';
+    const esNegocio = auth?.user?.rol === 'negocio';
+    const limiteAlcanzado =
+        esPescador && !esPremium && puntos.length >= limitePuntosGratuito;
+
     // Estados para manejar la pantalla completa
     const [pantallaCompleta, setPantallaCompleta] = useState(false);
 
@@ -75,6 +85,13 @@ export default function MapaPuntos({
 
     // Flujo de creación
     const iniciarCreacion = () => {
+        if (!esPescador) return;
+        if (limiteAlcanzado) {
+            toast.error(
+                `Has alcanzado el límite de ${limitePuntosGratuito} puntos del plan gratuito. Hazte Premium para añadir más.`,
+            );
+            return;
+        }
         setCreandoPunto(true);
         setEditandoPunto(null);
         setPuntoSeleccionado(null);
@@ -196,24 +213,19 @@ export default function MapaPuntos({
         notas: punto.notas,
         subtipo: punto.tipo,
         capturas_count: punto.capturas_count ?? 0,
-        temp: 17,
-        viento: 'NO 12',
-        olas: 0.8,
     }));
 
-    // Anuncios activos de negocios visibles para todos los usuarios
-    const negociosActivos = anuncios
-        .filter((anuncio) => {
-            const lat = anuncio.coordenadas?.lat ?? anuncio.coordenadas?.[0];
-            const lng = anuncio.coordenadas?.lng ?? anuncio.coordenadas?.[1];
-            return lat != null && lng != null;
-        })
-        .map((anuncio) => ({
+    const mapearNegocio = (anuncio) => {
+        const lat = anuncio.coordenadas?.lat ?? anuncio.coordenadas?.[0];
+        const lng = anuncio.coordenadas?.lng ?? anuncio.coordenadas?.[1];
+
+        return {
             id: anuncio.id,
             marcadorKey: `negocio-${anuncio.id}`,
             tipo: 'negocio',
             nombre: anuncio.nombre,
             tipo_paquete: anuncio.tipo_paquete,
+            estado: anuncio.estado,
             etiquetas: anuncio.categorias ?? [],
             descripcion: anuncio.descripcion,
             direccion: anuncio.direccion,
@@ -222,11 +234,18 @@ export default function MapaPuntos({
             web: anuncio.web,
             oferta: anuncio.oferta,
             imagen: anuncio.imagen,
-            coords: [
-                Number(anuncio.coordenadas?.lat ?? anuncio.coordenadas?.[0]),
-                Number(anuncio.coordenadas?.lng ?? anuncio.coordenadas?.[1]),
-            ],
-        }));
+            coords:
+                lat != null && lng != null ? [Number(lat), Number(lng)] : null,
+        };
+    };
+
+    // Anuncios activos de negocios visibles para todos los usuarios
+    const negociosActivos = anuncios
+        .map(mapearNegocio)
+        .filter((negocio) => negocio.coords !== null);
+
+    // Negocios propios del usuario con rol negocio
+    const negociosPropios = misNegocios.map(mapearNegocio);
 
     const marcadoresMapa = [...puntosUsuario, ...negociosActivos];
 
@@ -297,6 +316,7 @@ export default function MapaPuntos({
         if (puntoSeleccionado?.tipo === 'punto') {
             return (
                 <PanelDetallePunto
+                    key={`${puntoSeleccionado.id}-${puntoSeleccionado.coords?.[0]}-${puntoSeleccionado.coords?.[1]}`}
                     punto={puntoSeleccionado}
                     onCerrar={() => setPuntoSeleccionado(null)}
                     onEditar={iniciarEdicion}
@@ -309,6 +329,11 @@ export default function MapaPuntos({
             <PanelListaPuntos
                 puntos={puntosUsuario}
                 anuncios={negociosActivos}
+                misNegocios={negociosPropios}
+                esPescador={esPescador}
+                esNegocio={esNegocio}
+                esPremium={esPremium}
+                limitePuntosGratuito={limitePuntosGratuito}
                 onSeleccionarNegocio={(negocio) => {
                     setPuntoSeleccionado(negocio);
                     centrarMapa(negocio.coords);
@@ -333,6 +358,8 @@ export default function MapaPuntos({
                 creandoPunto={creandoPunto}
                 coordenadasNuevoPunto={coordenadasNuevoPunto}
                 pantallaCompleta={pantallaCompleta}
+                puedeCrearPunto={esPescador}
+                limiteAlcanzado={limiteAlcanzado}
                 onAlternarPantallaCompleta={alternarPantallaCompleta}
                 onAcercarZoom={acercarZoom}
                 onAlejarZoom={alejarZoom}
@@ -342,7 +369,7 @@ export default function MapaPuntos({
             />
 
             {!pantallaCompleta && (
-                <section className="w-full md:w-100 h-full bg-fondo p-3 flex flex-col gap-3 border-t md:border-t-0 md:border-l border-borde-oscuro/20 shadow-inner overflow-hidden shrink-0 relative z-20">
+                <section className="relative z-20 flex h-full w-full shrink-0 flex-col gap-3 overflow-hidden border-t border-borde-oscuro/20 bg-fondo p-3 shadow-inner md:w-100 md:border-t-0 md:border-l">
                     {renderPanelLateral()}
                 </section>
             )}

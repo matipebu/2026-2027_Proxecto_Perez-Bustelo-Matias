@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { Search, MapPin } from 'lucide-react';
 import { CardPunto } from '@/components/comunes/Cards';
 import { ModalEliminarPunto } from '@/components/comunes/Modales';
 import MainLayout from '@/layouts/mainLayout';
 
-export default function PuntosIndex({ puntos = [], zonas = [] }) {
+export default function PuntosIndex({
+    puntos = [],
+    zonas = [],
+    esPremium = false,
+    limitePuntosGratuito = 10,
+}) {
+    const { auth } = usePage().props;
+    const esPescador = auth?.user?.rol === 'pescador';
+    const limiteAlcanzado =
+        esPescador && !esPremium && puntos.length >= limitePuntosGratuito;
     const [busqueda, setBusqueda] = useState('');
     const [zonaFiltro, setZonaFiltro] = useState('');
     const [puntoAEliminar, setPuntoAEliminar] = useState(null);
@@ -21,16 +30,34 @@ export default function PuntosIndex({ puntos = [], zonas = [] }) {
             <Head title="Puntos de pesca" />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
-                    Mis puntos
-                </h2>
-                <Link
-                    href="/mapa"
-                    className="self-start sm:self-auto bg-principal hover:bg-cabecera text-blanco px-4 py-2 rounded text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
-                >
-                    <MapPin className="w-4 h-4" />
-                    Nuevo punto en el mapa
-                </Link>
+                <div className="flex items-baseline gap-3">
+                    <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0">
+                        Mis puntos
+                    </h2>
+                    {esPescador && !esPremium && (
+                        <span className="text-xs font-bold text-borde-oscuro/70">
+                            {puntos.length}/{limitePuntosGratuito}
+                        </span>
+                    )}
+                </div>
+                {esPescador &&
+                    (limiteAlcanzado ? (
+                        <Link
+                            href="/suscripcion"
+                            className="self-start sm:self-auto bg-amber-600 hover:bg-amber-700 text-blanco px-4 py-2 rounded text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
+                        >
+                            Límite {limitePuntosGratuito}/
+                            {limitePuntosGratuito} · Hazte Premium
+                        </Link>
+                    ) : (
+                        <Link
+                            href="/mapa"
+                            className="self-start sm:self-auto bg-principal hover:bg-cabecera text-blanco px-4 py-2 rounded text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
+                        >
+                            <MapPin className="w-4 h-4" />
+                            Nuevo punto en el mapa
+                        </Link>
+                    ))}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full m-0 p-0">

@@ -34,6 +34,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
+    public const LIMITE_PUNTOS_GRATUITO = 10;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
@@ -75,7 +77,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->suscripciones()
             ->where('estado_pago', 'activa')
-            ->whereDate('fecha_fin', '>=', now())
+            ->where(function ($query) {
+                $query->whereNull('fecha_fin')
+                    ->orWhereDate('fecha_fin', '>=', now());
+            })
             ->exists();
     }
 

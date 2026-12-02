@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\PuntoDePesca;
+use App\Models\User;
 use App\Models\Zona;
+use App\Services\CondicionesMarinasService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -34,8 +36,10 @@ class PuntoDePescaController extends Controller
             ->values();
 
         return Inertia::render('puntos', [
-            'puntos' => $puntos,
-            'zonas'  => $zonas,
+            'puntos'               => $puntos,
+            'zonas'                => $zonas,
+            'esPremium'            => $request->user()->esPremium(),
+            'limitePuntosGratuito' => User::LIMITE_PUNTOS_GRATUITO,
         ]);
     }
 
@@ -60,10 +64,62 @@ class PuntoDePescaController extends Controller
     }
 
     /**
+     * Devuelve el tiempo, oleaje y mareas en tiempo real para un punto de pesca del usuario.
+     */
+    public function condiciones(
+        Request $request,
+        PuntoDePesca $punto,
+        CondicionesMarinasService $servicio
+    ): JsonResponse {
+        if ($punto->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $lat = $punto->coordenadas['lat'] ?? $punto->coordenadas[0] ?? null;
+        $lng = $punto->coordenadas['lng'] ?? $punto->coordenadas[1] ?? null;
+
+        if ($lat === null || $lng === null) {
+            return response()->json(['message' => 'El punto no tiene coordenadas válidas.'], 422);
+        }
+
+        $fecha = $request->query('fecha');
+        if ($fecha !== null && ! preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $fecha)) {
+            $fecha = null;
+        }
+
+        $datos = $servicio->obtenerCondiciones(
+            (float) $lat,
+            (float) $lng,
+            $request->user()->esPremium(),
+            $fecha ? (string) $fecha : null
+        );
+
+        return response()->json($datos);
+    }
+
+    /**
      * Almacena un nuevo punto de pesca en la base de datos.
      */
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
+        if ($user->rol !== 'pescador') {
+            abort(403, 'Solo los usuarios pescadores pueden crear puntos de pesca.');
+        }
+
+        if (! $user->esPremium() && $user->puntos()->count() >= User::LIMITE_PUNTOS_GRATUITO) {
+            Inertia::flash('toast', [
+                'type'    => 'error',
+                'message' => sprintf(
+                    'Has alcanzado el límite de %d puntos del plan gratuito. Hazte Premium para añadir puntos ilimitados.',
+                    User::LIMITE_PUNTOS_GRATUITO
+                ),
+            ]);
+
+            return back();
+        }
+
         $validated = $request->validate([
             'nombre'  => ['required', 'string', 'max:255'],
             'lat'     => ['required', 'numeric'],

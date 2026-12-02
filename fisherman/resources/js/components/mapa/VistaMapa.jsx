@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from '@inertiajs/react';
 import { Plus, Minus, Maximize, Minimize } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
@@ -49,6 +50,8 @@ export default function VistaMapa({
     creandoPunto,
     coordenadasNuevoPunto,
     pantallaCompleta,
+    puedeCrearPunto = false,
+    limiteAlcanzado = false,
     onAlternarPantallaCompleta,
     onAcercarZoom,
     onAlejarZoom,
@@ -119,15 +122,25 @@ export default function VistaMapa({
                     ))}
             </MapContainer>
 
-            {/* Se muestra botón solo si no se está creando ni editando */}
-            {!enModoEdicion && (
-                <button
-                    onClick={onIniciarCreacion}
-                    className="absolute top-4 left-4 z-10 flex cursor-pointer items-center gap-1.5 rounded border-none bg-principal px-3 py-1.5 text-sm font-medium text-blanco shadow-md transition-colors hover:bg-cabecera"
-                >
-                    + Nuevo punto
-                </button>
-            )}
+            {/* Se muestra botón solo para pescadores y si no se está creando ni editando */}
+            {puedeCrearPunto &&
+                !enModoEdicion &&
+                (limiteAlcanzado ? (
+                    <Link
+                        href="/suscripcion"
+                        className="absolute top-4 left-4 z-10 flex items-center gap-1.5 rounded bg-amber-600 px-3 py-1.5 text-sm font-medium text-blanco shadow-md transition-colors hover:bg-amber-700"
+                        title="Has alcanzado el límite de 10 puntos del plan gratuito"
+                    >
+                        Límite 10/10 · Hazte Premium
+                    </Link>
+                ) : (
+                    <button
+                        onClick={onIniciarCreacion}
+                        className="absolute top-4 left-4 z-10 flex cursor-pointer items-center gap-1.5 rounded border-none bg-principal px-3 py-1.5 text-sm font-medium text-blanco shadow-md transition-colors hover:bg-cabecera"
+                    >
+                        + Nuevo punto
+                    </button>
+                ))}
 
             {/* Controles para manejar mapa */}
             <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Anuncio;
 use App\Models\PuntoDePesca;
+use App\Models\User;
 use App\Models\Zona;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -41,29 +42,25 @@ class MapaController extends Controller
             ->orderByRaw("CASE WHEN tipo_paquete = 'destacado' THEN 0 ELSE 1 END")
             ->latest('id')
             ->get()
-            ->map(fn (Anuncio $anuncio) => [
-                'id'           => $anuncio->id,
-                'nombre'       => $anuncio->nombre_negocio,
-                'tipo_paquete' => $anuncio->tipo_paquete,
-                'coordenadas'  => $anuncio->coordenadas,
-                'direccion'    => $anuncio->direccion,
-                'telefono'     => $anuncio->telefono,
-                'horario'      => $anuncio->horario,
-                'categorias'   => $anuncio->categorias ?? [],
-                'descripcion'  => $anuncio->descripcion,
-                'web'          => $anuncio->web,
-                'oferta'       => $anuncio->oferta,
-                'imagen'       => $anuncio->imagen_url
-                    ? (str_starts_with($anuncio->imagen_url, 'http') ? $anuncio->imagen_url : asset('storage/' . $anuncio->imagen_url))
-                    : null,
-            ]);
+            ->map(fn (Anuncio $anuncio) => $this->formatearAnuncio($anuncio));
+
+        $misNegocios = $request->user()->esNegocio()
+            ? $request->user()
+                ->anuncios()
+                ->latest('id')
+                ->get()
+                ->map(fn (Anuncio $anuncio) => $this->formatearAnuncio($anuncio))
+            : [];
 
         return Inertia::render('mapa', [
-            'puntos'       => $puntos,
-            'zonas'        => $zonas,
-            'anuncios'     => $anuncios,
-            'puntoInicial' => $punto ? $punto->load('zona')->loadCount('capturas') : null,
-            'modoEdicion'  => $editar,
+            'puntos'               => $puntos,
+            'zonas'                => $zonas,
+            'anuncios'             => $anuncios,
+            'misNegocios'          => $misNegocios,
+            'puntoInicial'         => $punto ? $punto->load('zona')->loadCount('capturas') : null,
+            'modoEdicion'          => $editar,
+            'esPremium'            => $request->user()->esPremium(),
+            'limitePuntosGratuito' => User::LIMITE_PUNTOS_GRATUITO,
         ]);
     }
 
@@ -73,5 +70,31 @@ class MapaController extends Controller
     public function editar(Request $request, PuntoDePesca $punto): Response
     {
         return $this->index($request, $punto, editar: true);
+    }
+
+    /**
+     * Normaliza un anuncio para el mapa y su panel lateral.
+     *
+     * @return array<string, mixed>
+     */
+    private function formatearAnuncio(Anuncio $anuncio): array
+    {
+        return [
+            'id'           => $anuncio->id,
+            'nombre'       => $anuncio->nombre_negocio,
+            'tipo_paquete' => $anuncio->tipo_paquete,
+            'estado'       => $anuncio->estado,
+            'coordenadas'  => $anuncio->coordenadas,
+            'direccion'    => $anuncio->direccion,
+            'telefono'     => $anuncio->telefono,
+            'horario'      => $anuncio->horario,
+            'categorias'   => $anuncio->categorias ?? [],
+            'descripcion'  => $anuncio->descripcion,
+            'web'          => $anuncio->web,
+            'oferta'       => $anuncio->oferta,
+            'imagen'       => $anuncio->imagen_url
+                ? (str_starts_with($anuncio->imagen_url, 'http') ? $anuncio->imagen_url : asset('storage/' . $anuncio->imagen_url))
+                : null,
+        ];
     }
 }
