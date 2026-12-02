@@ -39,8 +39,12 @@
 
         @fonts
 
+        @php
+            $pageExt = file_exists(resource_path("js/pages/{$page['component']}.tsx")) ? 'tsx' : 'jsx';
+        @endphp
+
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.jsx', "resources/js/pages/{$page['component']}.jsx"])
+        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.{$pageExt}"])
         <x-inertia::head>
             <title>{{ config('app.name', 'Fisherman') }}</title>
         </x-inertia::head>

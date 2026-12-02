@@ -1,5 +1,9 @@
-﻿# Script para compilar e empaquetar Fisherman listo para produción (fisherman-produccion.zip)
+# Script para compilar e empaquetar Fisherman listo para produción (fisherman-produccion.zip)
 # Execución dende a raíz do repositorio: .\preparar-produccion.ps1
+
+param(
+    [switch]$ReinstalarNpm
+)
 
 $ErrorActionPreference = 'Stop'
 
@@ -12,23 +16,28 @@ if (-not (Test-Path $orixe)) {
     Write-Error "Non se atopou o cartafol 'fisherman' en $raiz"
 }
 
-Write-Host '1. Compilando o frontend para produción (npm ci + npm run build)...' -ForegroundColor Cyan
+Write-Host '1. Compilando o frontend para produción (npm run build)...' -ForegroundColor Cyan
 Push-Location $orixe
 try {
-    npm ci
-    if ($LASTEXITCODE -ne 0) { throw 'Fallo en npm ci' }
+    if ($ReinstalarNpm -or -not (Test-Path (Join-Path $orixe 'node_modules'))) {
+        if (Test-Path (Join-Path $orixe 'public\hot')) {
+            Write-Warning 'Detectouse public\hot activo. Se tes "npm run dev" aberto, péchao antes de reinstalar node_modules.'
+        }
+        npm ci
+        if ($LASTEXITCODE -ne 0) { throw 'Fallo en npm ci' }
+    } elseif (-not (Test-Path (Join-Path $orixe 'node_modules\.bin\vp.cmd'))) {
+        Write-Host 'Reparando dependencias npm incompletas (npm install)...' -ForegroundColor Yellow
+        npm install
+        if ($LASTEXITCODE -ne 0) { throw 'Fallo en npm install' }
+    }
 
     npm run build
     if ($LASTEXITCODE -ne 0) { throw 'Fallo en npm run build' }
-
-    Write-Host '2. Instalando dependencias PHP de produción (composer install --no-dev)...' -ForegroundColor Cyan
-    composer install --no-dev --optimize-autoloader
-    if ($LASTEXITCODE -ne 0) { throw 'Fallo en composer install' }
 } finally {
     Pop-Location
 }
 
-Write-Host '3. Preparando os ficheiros compilados sen dependencias de desenvolvemento...' -ForegroundColor Cyan
+Write-Host '2. Preparando os ficheiros compilados sen dependencias de desenvolvemento...' -ForegroundColor Cyan
 if (Test-Path $temporal) {
     Remove-Item $temporal -Recurse -Force
 }
@@ -36,18 +45,19 @@ New-Item -ItemType Directory -Path $temporal | Out-Null
 
 # Copiar o proxecto excluíndo cartafoles e ficheiros de desenvolvemento
 $excluirDirs = @(
-    'node_modules',
-    'tests',
-    '.git',
-    '.phpunit.cache',
-    'public\storage',
-    'storage\logs',
-    'storage\framework\cache',
-    'storage\framework\sessions',
-    'storage\framework\views'
+    (Join-Path $orixe 'node_modules'),
+    (Join-Path $orixe 'vendor'),
+    (Join-Path $orixe 'tests'),
+    (Join-Path $orixe '.git'),
+    (Join-Path $orixe '.phpunit.cache'),
+    (Join-Path $orixe 'public\storage'),
+    (Join-Path $orixe 'storage\logs'),
+    (Join-Path $orixe 'storage\framework\cache'),
+    (Join-Path $orixe 'storage\framework\sessions'),
+    (Join-Path $orixe 'storage\framework\views')
 )
 
-robocopy $orixe $temporal /E /XD $excluirDirs /XF .env .env.backup .env.production public\hot public\fonts-manifest.dev.json *.log | Out-Null
+robocopy $orixe $temporal /E /XD $excluirDirs /XF .env .env.backup .env.production hot fonts-manifest.dev.json *.log | Out-Null
 if ($LASTEXITCODE -ge 8) {
     Write-Error "Erro copiando ficheiros (robocopy exit code $LASTEXITCODE)"
 }
@@ -67,10 +77,13 @@ foreach ($dir in $storageDirs) {
     }
 }
 
-# Eliminar public/hot se existise
-$hotFile = Join-Path $temporal 'public\hot'
-if (Test-Path $hotFile) {
-    Remove-Item $hotFile -Force
+Write-Host '3. Instalando dependencias PHP de produción na copia temporal (composer install --no-dev)...' -ForegroundColor Cyan
+Push-Location $temporal
+try {
+    composer install --no-dev --optimize-autoloader --no-interaction
+    if ($LASTEXITCODE -ne 0) { throw 'Fallo en composer install' }
+} finally {
+    Pop-Location
 }
 
 Write-Host '4. Xerando fisherman-produccion.zip...' -ForegroundColor Cyan
@@ -81,5 +94,4 @@ Compress-Archive -Path (Join-Path $temporal '*') -DestinationPath $destinoZip -C
 
 Remove-Item $temporal -Recurse -Force
 
-Write-Host "Listo: xerado $destinoZip con public\build compilado e sen node_modules." -ForegroundColor Green
-Write-Host 'Lembra restaurar as dependencias de desenvolvemento en fisherman/ con: composer install' -ForegroundColor Yellow
+Write-Host "Listo: xerado $destinoZip con public\build compilado e vendor de produción (sen node_modules)." -ForegroundColor Green

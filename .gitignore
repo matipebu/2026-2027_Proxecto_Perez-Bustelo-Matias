@@ -1,0 +1,16 @@
+# Paquetes compilados y temporales de producción (se distribuyen en GitHub Releases)
+/fisherman-produccion.zip
+/fisherman-produccion/
+/.tmp-produccion/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
