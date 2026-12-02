@@ -1,13 +1,13 @@
-# FASE DE DESEÑO
+# FASE DE DISEÑO
 
-- [FASE DE DESEÑO](#fase-de-deseño)
-  - [1- Diagrama da arquitectura](#1--diagrama-da-arquitectura)
+- [FASE DE DISEÑO](#fase-de-diseño)
+  - [1- Diagrama de la arquitectura](#1--diagrama-de-la-arquitectura)
   - [2- Casos de uso](#2--casos-de-uso)
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
-- [4. Deseño de interface de usuarios](#4-deseño-de-interface-de-usuarios)
+- [4. Diseño de interfaz de usuario](#4-diseño-de-interfaz-de-usuario)
   - [Figma](#figma)
 
-## 1- Diagrama da arquitectura
+## 1- Diagrama de la arquitectura
 
 <p align="center">
 
@@ -25,24 +25,24 @@
 
 ## 3- Diagrama de Base de Datos
 
-- **Modelo Entidade/Relación**:
+- **Modelo Entidad/Relación**:
   <p align="center">
 
-    <img src="./imagenes/Diagrama Entidad Relacion.png" alt="Modelo Entidad/Relacion">
+    <img src="./imagenes/Diagrama Entidad Relacion.png" alt="Modelo Entidad/Relación">
 
   </p>
 
-- **Modelo Relacional**
+- **Modelo Relacional**:
   <p align="center">
 
     <img src="./imagenes/FishermanER.png" alt="Modelo Relacional">
 
   </p>
 
-# 4. Deseño de interface de usuarios
+# 4. Diseño de interfaz de usuario
 
 ---
 
 ## Figma
 
-[Enlace a diseño de Fisherman](https://www.figma.com/design/yYbL7SPcIb3BtITRhXBbfS/FishermanWEB?m=auto&t=ueUbcOwy2WCxJYGf-6)
+[Enlace al diseño de Fisherman](https://www.figma.com/design/yYbL7SPcIb3BtITRhXBbfS/FishermanWEB?m=auto&t=ueUbcOwy2WCxJYGf-6)

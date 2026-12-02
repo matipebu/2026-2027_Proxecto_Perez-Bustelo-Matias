@@ -1,11 +1,11 @@
-# INCIDENCIAS E TAREFAS
+# INCIDENCIAS Y TAREAS
 
-- [INCIDENCIAS E TAREFAS](#incidencias-e-tarefas)
+- [INCIDENCIAS Y TAREAS](#incidencias-y-tareas)
   - [1- Incidencias](#1--incidencias)
-  - [2- Tarefas](#2--tarefas)
+  - [2- Tareas](#2--tareas)
 
 ## 1- Incidencias
 
-## 2- Tarefas
+## 2- Tareas
 
 [**<-Anterior**](../README.md)

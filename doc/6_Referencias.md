@@ -2,27 +2,27 @@
 
 - [REFERENCIAS](#referencias)
   - [1- Sitios web de documentación técnica](#1--sitios-web-de-documentación-técnica)
-  - [2- Fontes de interes](#2--fontes-de-interes)
-  - [3- Sitios oficiais do software utilizado](#3--sitios-oficiais-do-software-utilizado)
-  - [4- Normas ou documentos legais](#4--normas-ou-documentos-legais)
+  - [2- Fuentes de interés](#2--fuentes-de-interés)
+  - [3- Sitios oficiales del software utilizado](#3--sitios-oficiales-del-software-utilizado)
+  - [4- Normas o documentos legales](#4--normas-o-documentos-legales)
 
 ## 1- Sitios web de documentación técnica
 
 - [EloquentORM](https://laravel.com/framework/docs/5.0/eloquent)
-- [TalwindCSS](https://tailwindcss.com/docs)
+- [TailwindCSS](https://tailwindcss.com/docs)
 - [React](https://es.react.dev/reference/react)
 - [PostGIS](https://postgis.net/documentation/)
 - [Laravel](https://api.laravel.com/docs/12.x/index.html)
 - [AEMET](https://opendata.aemet.es/dist/index.html?)
 
-## 2- Fontes de interes
+## 2- Fuentes de interés
 
 - [¿Qué es Inertia.js? - Código Facilito](https://codigofacilito.com/articulos/que-es-inertiajs)
 - [Laravel Eloquent ORM en Laravel - Luis Llamas](https://www.luisllamas.es/laravel-eloquent-orm-en-laravel/)
 - [Laravel Herd Pro: entorno de desarrollo local sin configuración - Cursos Desarrollo Web](https://www.cursosdesarrolloweb.es/blog/laravel-herd-pro-entorno-de-desarrollo-local-sin-configuracion-merece-la-pena)
 - [PostgreSQL y PostGIS: qué son y cómo se relacionan - Geoinnova](https://geoinnova.org/blog-territorio/postgresql-ypostgis-que-son-y-como-se-relacionan/)
 
-## 3- Sitios oficiais do software utilizado
+## 3- Sitios oficiales del software utilizado
 
 - [Laravel Herd para Windows](https://herd.laravel.com/windows)
 - [Visual Studio Code](https://code.visualstudio.com/)
@@ -30,36 +30,34 @@
 - [Figma](https://www.figma.com/)
 - [AEMET](https://opendata.aemet.es/centrodedescargas/ejemProgramas?)
 
-## 4- Normas ou documentos legais
+## 4- Normas o documentos legales
 
-### Protección de datos e servizos dixitais
+### Protección de datos y servicios digitales
 
-- **Lei Orgánica 3/2018, de 5 de decembro, de Protección de Datos Persoais e garantía dos dereitos dixitais (LOPDGDD):** regula o tratamento dos datos persoais dos usuarios. [BOE-A-2018-16673](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
+- **Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD):** regula el tratamiento de los datos personales de los usuarios. [BOE-A-2018-16673](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
 
-- **Regulamento (UE) 2016/679 (RGPD):** protección das persoas físicas no tratamento de datos persoais, aplicable a calquera usuario da Unión Europea. [EUR-Lex](https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679)
+- **Reglamento (UE) 2016/679 (RGPD):** protección de las personas físicas en el tratamiento de datos personales, aplicable a cualquier usuario de la Unión Europea. [EUR-Lex](https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679).
 
-- **Lei 34/2002, de 11 de xullo, de servizos da sociedade da información e de comercio electrónico (LSSI-CE):** obriga a identificar o titular da web, a informar sobre as cookies e a sinalar a publicidade como tal.
+- **Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE):** obliga a identificar al titular de la web, informar sobre las cookies y señalar la publicidad como tal.
 
-- **Estándar PCI DSS:** seguridade dos datos das tarxetas de pagamento. Cúmprese delegando os pagamentos en Stripe, polo que Fisherman non almacena datos de tarxeta.
+- **Estándar PCI DSS:** seguridad de los datos de las tarjetas de pago. Se cumple delegando los pagos en Stripe, por lo que Fisherman no almacena datos de tarjeta.
 
-### Documentos legais da propia web
+### Documentos legales de la propia web
 
-Aviso legal, Política de privacidade e Política de cookies, accesibles desde o pé de páxina de todas as vistas.
+Aviso legal, Política de privacidad y Política de cookies, accesibles desde el pie de página de todas las vistas.
 
-### Licenzas de software, datos e fontes
+### Licencias de software, datos y fuentes
 
-- **MIT:** Laravel, React, Inertia.js e Tailwind CSS.
-BSD de 2 cláusulas: Leaflet.
+- **MIT:** Laravel, React, Inertia.js y Tailwind CSS.
+- **BSD de 2 cláusulas:** Leaflet.
+- **ODbL:** datos de OpenStreetMap, que exigen mostrar la atribución «© OpenStreetMap contributors» en el mapa.
+- **SIL Open Font License 1.1:** tipografías Figtree y Bricolage Grotesque.
+- Condiciones de uso de los datos abiertos de AEMET OpenData, del Instituto Hidrográfico de la Marina (IHM) y de Open-Meteo, empleados para el tiempo, el oleaje y las mareas.
 
-- **ODbL:** datos de OpenStreetMap, que esixen mostrar a atribución «© OpenStreetMap contributors» no mapa.
+### Normativa laboral y fiscal citada en el estudio económico
 
-- **SIL Open Font License 1.1:** tipografías Figtree e Bricolage Grotesque.
-Condicións de uso dos datos abertos de AEMET OpenData e de Puertos del Estado, empregados para o tempo e as mareas.
+- Real Decreto 126/2026, por el que se fija el salario mínimo interprofesional para 2026.
 
-### Normativa laboral e fiscal citada no estudo económico
-
-- Real Decreto 126/2026, polo que se fixa o salario mínimo interprofesional para 2026.
-
-- Normativa de cotización ao Réxime Especial de Traballadores Autónomos (RETA) para 2026, empregada para calcular a cota de autónomo.
+- Normativa de cotización al Régimen Especial de Trabajadores Autónomos (RETA) para 2026, empleada para calcular la cuota de autónomo.
 
 [**<-Anterior**](../README.md)

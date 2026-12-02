@@ -1,18 +1,18 @@
-# FASE DE CODIFICACIÓN E PROBAS
+# FASE DE CODIFICACIÓN Y PRUEBAS
 
-- [FASE DE CODIFICACIÓN E PROBAS](#fase-de-codificación-e-probas)
+- [FASE DE CODIFICACIÓN Y PRUEBAS](#fase-de-codificación-y-pruebas)
   - [1- Codificación](#1--codificación)
   - [2- Prototipos](#2--prototipos)
   - [3- Innovación](#3--innovación)
-  - [4- Probas](#4--probas)
-    - [4.1 Probas Realizadas](#41-probas-realizadas)
-    - [4.2 Problemas Atopados e Solucións](#42-problemas-atopados-e-solucións)
+  - [4- Pruebas](#4--pruebas)
+    - [4.1 Pruebas Realizadas](#41-pruebas-realizadas)
+    - [4.2 Problemas Encontrados y Soluciones](#42-problemas-encontrados-y-soluciones)
 
-> Este documento explica como se debe realizar a fase de codificación e probas.
+> Este documento explica cómo se debe realizar la fase de codificación y pruebas.
 
 ## 1- Codificación
 
-- [**Ir ao proxecto**](../fisherman/)
+- [**Ir al proyecto**](../fisherman/)
 
 ## 2- Prototipos
 
@@ -20,39 +20,39 @@
 
 ## 3- Innovación
 
-- **Inertia.js:** permite crear unha aplicación web con React usando as rutas e controladores de Laravel, sen necesidade dunha API REST independente.
+- **Inertia.js:** permite crear una aplicación web con React usando las rutas y controladores de Laravel, sin necesidad de una API REST independiente.
 
-- **Eloquent ORM:** representa cada táboa como unha clase PHP e as relacións como métodos, evitando escribir SQL a man.
+- **Eloquent ORM:** representa cada tabla como una clase PHP y las relaciones como métodos, evitando escribir SQL a mano.
 
-- **Laravel Herd:** contorno de desenvolvemento local que instala PHP, Nginx e Composer sen configuración manual.
+- **Laravel Herd:** entorno de desarrollo local que instala PHP, Nginx y Composer sin configuración manual.
 
-- **PostGIS:** extensión de PostgreSQL para datos xeográficos, que prepara a detección automática da zona de cada punto de pesca.
+- **PostGIS:** extensión de PostgreSQL para datos geográficos, que permite la detección automática de la zona de cada punto de pesca.
 
-- **Vite:** compila React e Tailwind e recarga o navegador ao gardar cada cambio.
+- **Vite:** compila React y Tailwind y recarga el navegador al guardar cada cambio.
 
-- **Tailwind CSS:** framework de CSS de utilidades que permite dar estilo directamente desde as clases de cada elemento.
+- **Tailwind CSS:** framework de CSS de utilidades que permite dar estilo directamente desde las clases de cada elemento.
 
-- **Leaflet:** biblioteca de código aberto para mostrar os puntos, as zonas e os anuncios nun mapa interactivo.
+- **Leaflet:** biblioteca de código abierto para mostrar los puntos, las zonas y los anuncios en un mapa interactivo.
 
-## 4- Probas
+## 4- Pruebas
 
-### 4.1 Probas Realizadas
+### 4.1 Pruebas Realizadas
 
-**Probas de Interface (UI/UX):** Verificación da adaptabilidade en móbiles, tablets e escritorio, prestando especial atención á convivencia do mapa interactivo coa barra lateral e os menús.
+**Pruebas de Interfaz (UI/UX):** Verificación de la adaptabilidad en móviles, tablets y escritorio, prestando especial atención a la convivencia del mapa interactivo con la barra lateral y los menús.
 
-**Probas de Enrutamento:** Comprobación da navegación usando React e Inertia, validando as redireccións tras o inicio de sesión e a protección de rutas.
+**Pruebas de Enrutamiento:** Comprobación de la navegación usando React e Inertia, validando las redirecciones tras el inicio de sesión y la protección de rutas.
 
-**Probas de Compoñentes:** Testeo da libraría Leaflet/OpenStreetMap para asegurar a correcta carga do mapa, renderizado de pines e funcionamento dos controis de zoom personalizados.
+**Pruebas de Componentes:** Testeo de la librería Leaflet/OpenStreetMap para asegurar la correcta carga del mapa, renderizado de pines y funcionamiento de los controles de zoom personalizados.
 
-### 4.2 Problemas Atopados e Solucións
+### 4.2 Problemas Encontrados y Soluciones
 
--   **Problema:** Desbordamento do mapa e aparición dun scroll global non desexado.
-    *   **Solución:** Implementouse un layout estrito con CSS Flexbox para conter a altura.
--   **Problema:** O mapa non ocupaba todo o ancho da pantalla en ordenadores.
-    *   **Solución:** Separouse a vista do mapa do layout xenérico por defecto. Creouse un `MapaLayout` específico e liberado de marxes.
--   **Problema:** Erros de redirección no backend ao iniciar sesión.
-    *   **Solución:** Axustáronse os nomes das rutas en `web.php` para asegurar que o método `redirect()->route()` apuntase ao alias correcto de Inertia (`mapa`) e non ao antigo (`dashboard`).
--   **Problema:** Os marcadores por defecto de Leaflet rompían a estética da aplicación.
-    *   **Solución:** Substituíronse por marcadores dinámicos usando `L.DivIcon`, o que permitiu inxectar SVGs personalizados e estilizalos directamente con clases de Tailwind CSS.
+- **Problema:** Desbordamiento del mapa y aparición de un scroll global no deseado.
+  - **Solución:** Se implementó un layout estricto con CSS Flexbox para contener la altura.
+- **Problema:** El mapa no ocupaba todo el ancho de la pantalla en ordenadores.
+  - **Solución:** Se separó la vista del mapa del layout genérico por defecto. Se creó un `MapaLayout` específico libre de márgenes.
+- **Problema:** Errores de redirección en el backend al iniciar sesión.
+  - **Solución:** Se ajustaron los nombres de las rutas en `web.php` para asegurar que el método `redirect()->route()` apuntase al alias correcto de Inertia (`mapa`) y no al antiguo (`dashboard`).
+- **Problema:** Los marcadores por defecto de Leaflet rompían la estética de la aplicación.
+  - **Solución:** Se sustituyeron por marcadores SVG personalizados creados para cada tipo de punto (pesca, negocio y selección activa).
 
 [**<-Anterior**](../README.md)

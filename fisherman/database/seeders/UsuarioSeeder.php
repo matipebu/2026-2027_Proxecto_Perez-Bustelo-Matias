@@ -21,7 +21,7 @@ class UsuarioSeeder extends Seeder
             ['name' => 'Administrador',     'email' => 'admin@fisherman.test',    'rol' => 'administrador'],
             ['name' => 'Pescador gratuito', 'email' => 'pescador@fisherman.test', 'rol' => 'pescador'],
             ['name' => 'Pescador Premium',  'email' => 'premium@fisherman.test',  'rol' => 'pescador'],
-            ['name' => 'Tenda O Anzol',     'email' => 'anzol@fisherman.test',    'rol' => 'negocio'],
+            ['name' => 'Tienda O Anzol',    'email' => 'anzol@fisherman.test',    'rol' => 'negocio'],
             ['name' => 'Náutica Ría Azul',  'email' => 'nautica@fisherman.test',  'rol' => 'negocio'],
         ];
 
