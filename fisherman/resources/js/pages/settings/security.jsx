@@ -6,8 +6,6 @@ import PasswordInput from '@/components/password-input';
 import Button from '@/components/comunes/Button';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/security';
-import ManagePasskeys from '@/components/manage-passkeys';
-import ManageTwoFactor from '@/components/manage-two-factor';
 import { KeyRound, LoaderCircle } from 'lucide-react';
 
 export default function Security(props) {

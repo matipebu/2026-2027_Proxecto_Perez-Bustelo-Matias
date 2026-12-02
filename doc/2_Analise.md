@@ -63,7 +63,7 @@ El responsable del tratamiento es Matías Pérez Bustelo, con domicilio en Galic
 >
 >**Domicilio:** Galicia, España
 >
->**Correo electrónico de contacto:** contacto@fishermanapp.gal
+>**Correo electrónico de contacto:** contacto@fishermanapp.com
 >
 >---
 >
@@ -100,7 +100,7 @@ El responsable del tratamiento es Matías Pérez Bustelo, con domicilio en Galic
 >**Política de Privacidad:**
 >
 >**1. Responsable del Tratamiento**
->El responsable del tratamiento de sus datos es Matías Pérez Bustelo (NIF: 111111111M), con domicilio en Galicia, España, y correo electrónico de contacto: contacto@fishermanapp.gal.
+>El responsable del tratamiento de sus datos es Matías Pérez Bustelo (NIF: 111111111M), con domicilio en Galicia, España, y correo electrónico de contacto: contacto@fishermanapp.com.
 >
 >**2. Datos que recogemos y Finalidad del tratamiento**
 >En Fisherman recogemos los datos estrictamente necesarios para ofrecer nuestro servicio:
@@ -122,7 +122,7 @@ El responsable del tratamiento es Matías Pérez Bustelo, con domicilio en Galic
 >
 >**6. Derechos del Usuario**
 >Como usuario, tiene derecho a acceder a sus datos, rectificarlos, solicitar su supresión (derecho al olvido), limitar su tratamiento, oponerse al mismo y solicitar la portabilidad de los datos.
->Puede ejercer estos derechos enviando un correo electrónico a contacto@fishermanapp.gal, adjuntando una copia de su DNI o documento equivalente. Asimismo, le informamos de que tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si considera que sus derechos han sido vulnerados.
+>Puede ejercer estos derechos enviando un correo electrónico a contacto@fishermanapp.com, adjuntando una copia de su DNI o documento equivalente. Asimismo, le informamos de que tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si considera que sus derechos han sido vulnerados.
 
 >**Política de Cookies:**
 >**1. ¿Qué son las cookies?**

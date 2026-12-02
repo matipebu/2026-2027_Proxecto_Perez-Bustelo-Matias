@@ -1,5 +1,5 @@
 import React from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 
 export default function AvisoLegal() {
     return (
@@ -33,7 +33,7 @@ export default function AvisoLegal() {
                                 <li>Normativa PCI DSS: aunque Fisherman no gestiona directamente los datos de las tarjetas de pago (delegados en la pasarela Stripe).</li>
                             </ul>
                             <p className="mt-2 text-xs text-borde-oscuro/80">
-                                <strong>Responsable del tratamiento:</strong> Matías Pérez Bustelo, con domicilio en Galicia/España y correo: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera font-bold underline">contacto@fishermanapp.com</a> / <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera font-bold underline">contacto@fishermanapp.gal</a>.
+                                <strong>Responsable del tratamiento:</strong> Matías Pérez Bustelo, con domicilio en Galicia/España y correo: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera font-bold underline">contacto@fishermanapp.com</a>.
                             </p>
                         </div>
 
@@ -46,7 +46,7 @@ export default function AvisoLegal() {
                                 <li>Titular: Matías Pérez Bustelo</li>
                                 <li>NIF/DNI: 111111111M</li>
                                 <li>Domicilio: Galicia, España</li>
-                                <li>Correo electrónico de contacto: <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera underline">contacto@fishermanapp.gal</a></li>
+                                <li>Correo electrónico de contacto: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera underline">contacto@fishermanapp.com</a></li>
                             </ul>
                         </article>
 

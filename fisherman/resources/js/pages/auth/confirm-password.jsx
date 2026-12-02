@@ -5,11 +5,6 @@ import PasswordInput from '@/components/password-input';
 import Button from '@/components/comunes/Button'; 
 import { Label } from '@/components/ui/label';
 import { store } from '@/routes/password/confirm';
-import {
-    index as confirmOptions,
-    store as confirmStore,
-} from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController';
-import PasskeyVerify from '@/components/passkey-verify';
 import { Lock, LoaderCircle } from 'lucide-react';
 
 export default function ConfirmPassword() {

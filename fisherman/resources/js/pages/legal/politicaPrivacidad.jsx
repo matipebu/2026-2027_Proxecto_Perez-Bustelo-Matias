@@ -1,5 +1,5 @@
 import React from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 
 export default function PoliticaPrivacidad() {
     return (
@@ -23,7 +23,7 @@ export default function PoliticaPrivacidad() {
                         <article className="flex flex-col gap-2">
                             <h2 className="text-xl font-bold text-cabecera">1. Responsable del Tratamiento</h2>
                             <p>
-                                El responsable del tratamiento de sus datos es <strong>Matías Pérez Bustelo</strong> (NIF: 111111111M), con domicilio en Galicia, España, y correo electrónico de contacto: <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera underline">contacto@fishermanapp.gal</a>.
+                                El responsable del tratamiento de sus datos es <strong>Matías Pérez Bustelo</strong> (NIF: 111111111M), con domicilio en Galicia, España, y correo electrónico de contacto: <a href="mailto:contacto@fishermanapp.com" className="text-cabecera underline">contacto@fishermanapp.com</a>.
                             </p>
                         </article>
 
@@ -61,7 +61,7 @@ export default function PoliticaPrivacidad() {
                         <article className="flex flex-col gap-2">
                             <h2 className="text-xl font-bold text-cabecera">6. Derechos del Usuario</h2>
                             <p>
-                                Como usuario, tiene derecho a acceder a sus datos, rectificarlos, solicitar su supresión (derecho al olvido), limitar su tratamiento, oponerse al mismo y solicitar la portabilidad de los datos. Puede ejercer estos derechos enviando un correo electrónico a <a href="mailto:contacto@fishermanapp.gal" className="text-cabecera underline">contacto@fishermanapp.gal</a>, adjuntando una copia de su DNI o documento equivalente. Asimismo, le informamos de que tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si considera que sus derechos han sido vulnerados.
+                                Como usuario, tiene derecho a acceder a sus datos, rectificarlos, solicitar su supresión (derecho al olvido), limitar su tratamiento, oponerse al mismo y solicitar la portabilidad de los datos. Puede ejercer estos derechos enviando un correo electrónico a <a href="mailto:contacto@fishermanapp.com" className="text-cabecera underline">contacto@fishermanapp.com</a>, adjuntando una copia de su DNI o documento equivalente. Asimismo, le informamos de que tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si considera que sus derechos han sido vulnerados.
                             </p>
                         </article>
 
