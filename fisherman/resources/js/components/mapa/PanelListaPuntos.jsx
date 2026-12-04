@@ -55,7 +55,7 @@ export default function PanelListaPuntos({
                             <h2 className="m-0 text-base leading-tight font-bold text-cabecera">
                                 {negocioActual.nombre}
                             </h2>
-                            <span className="shrink-0 rounded bg-punto-seleccionado/10 px-1.5 py-0.5 text-[10px] font-bold text-punto-seleccionado uppercase">
+                            <span className="shrink-0 rounded bg-punto-seleccionado/10 px-1.5 py-0.5 text-xs font-bold text-punto-seleccionado uppercase">
                                 {negocioActual.tipo_paquete === 'destacado'
                                     ? 'Destacado'
                                     : 'Tienda'}
@@ -63,15 +63,21 @@ export default function PanelListaPuntos({
                         </div>
 
                         <div className="hidden items-start gap-2.5 md:flex">
-                            <figure className="m-0 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded border border-borde-oscuro/20 bg-fondo">
+                            <figure
+                                aria-hidden={!negocioActual.imagen || undefined}
+                                className="m-0 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded border border-borde-oscuro/20 bg-fondo"
+                            >
                                 {negocioActual.imagen ? (
                                     <img
                                         src={negocioActual.imagen}
-                                        alt={negocioActual.nombre}
+                                        alt={`Imagen de ${negocioActual.nombre}`}
                                         className="h-full w-full object-cover"
                                     />
                                 ) : (
-                                    <Store className="h-5 w-5 text-borde-oscuro/50" />
+                                    <Store
+                                        className="h-5 w-5 text-borde-oscuro/50"
+                                        aria-hidden="true"
+                                    />
                                 )}
                             </figure>
                             <span className="flex w-full flex-col gap-1">
@@ -120,14 +126,14 @@ export default function PanelListaPuntos({
                                             <span className="truncate text-[13px] leading-tight font-bold text-cabecera">
                                                 {negocio.nombre}
                                             </span>
-                                            <span className="truncate text-[10px] text-borde-oscuro/75">
+                                            <span className="truncate text-xs text-borde-oscuro/75">
                                                 {negocio.direccion}
                                             </span>
                                         </p>
                                     </div>
                                     {negocio.estado && (
                                         <span
-                                            className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                                            className={`shrink-0 rounded px-1.5 py-0.5 text-xs font-bold uppercase ${
                                                 ETIQUETAS_ESTADO[
                                                     negocio.estado
                                                 ] ||
@@ -206,7 +212,7 @@ export default function PanelListaPuntos({
                                         <span className="mt-0.5 text-[13px] leading-none font-bold text-cabecera">
                                             {punto.nombre}
                                         </span>
-                                        <span className="text-[9px] text-borde-oscuro/80">
+                                        <span className="text-xs text-borde-oscuro/80">
                                             {punto.zona}
                                         </span>
                                     </p>

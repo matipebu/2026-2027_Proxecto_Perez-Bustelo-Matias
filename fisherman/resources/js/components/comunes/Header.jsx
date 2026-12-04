@@ -109,28 +109,29 @@ export default function Header() {
             <div className="relative shrink-0" ref={dropdownRef}>
                     <>
                         <button
+                            type="button"
                             onClick={() => setIsOpen(!isOpen)}
                             className="flex items-center border border-blanco/40 rounded-md px-3 py-1.5 gap-2 text-normal md:text-lg bg-blanco/5 hover:bg-principal/20 transition-colors cursor-pointer"
                         >
-                            <User className="w-5 h-5" />
+                            <User className="w-5 h-5" aria-hidden="true" />
                             <span className="text-sm sm:inline-block">{nombreUsuario}</span>
-                            <ChevronDown className={`w-5 h-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-5 h-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                         </button>
 
                         {isOpen && (
                             <div className="absolute right-0 mt-2 w-64 bg-white border border-cabecera/20 rounded-xl shadow-xl py-2 flex flex-col z-50 animate-in fade-in zoom-in-95 duration-150 m-0 p-0">
                                 <Link href="/settings" onClick={() => setIsOpen(false)} className="flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-cabecera hover:bg-cabecera/5 transition-colors">
-                                    <Settings className="w-5 h-5 text-cabecera/70" />
+                                    <Settings className="w-5 h-5 text-cabecera/70" aria-hidden="true" />
                                     Ajustes
                                 </Link>
                                 {!esAdmin && (
                                     <Link href="/suscripcion" onClick={() => setIsOpen(false)} className="flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-cabecera hover:bg-cabecera/5 transition-colors border-t border-cabecera/10">
-                                        <CreditCard className="w-5 h-5 text-cabecera/70" />
+                                        <CreditCard className="w-5 h-5 text-cabecera/70" aria-hidden="true" />
                                         Gestionar Suscripción
                                     </Link>
                                 )}
-                                <button onClick={handleLogout} className="w-full flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-amber-800 hover:bg-red-50 transition-colors border-t border-cabecera/10 cursor-pointer">
-                                    <LogOut className="w-5 h-5 text-amber-800" />
+                                <button type="button" onClick={handleLogout} className="w-full flex items-center justify-center gap-3 px-4 py-3 text-footer font-bold text-amber-800 hover:bg-red-50 transition-colors border-t border-cabecera/10 cursor-pointer">
+                                    <LogOut className="w-5 h-5 text-amber-800" aria-hidden="true" />
                                     Cerrar Sesión
                                 </button>
                             </div>

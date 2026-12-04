@@ -145,8 +145,14 @@ export default function VistaMapa({
             {/* Controles para manejar mapa */}
             <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                 <button
+                    type="button"
                     onClick={onAlternarPantallaCompleta}
                     className="cursor-pointer rounded border border-borde-oscuro/10 bg-blanco p-1.5 text-cabecera shadow-md transition-colors hover:bg-fondo"
+                    aria-label={
+                        pantallaCompleta
+                            ? 'Salir de pantalla completa'
+                            : 'Ver en pantalla completa'
+                    }
                     title={
                         pantallaCompleta
                             ? 'Salir de pantalla completa'
@@ -154,24 +160,30 @@ export default function VistaMapa({
                     }
                 >
                     {pantallaCompleta ? (
-                        <Minimize className="h-4 w-4" />
+                        <Minimize className="h-4 w-4" aria-hidden="true" />
                     ) : (
-                        <Maximize className="h-4 w-4" />
+                        <Maximize className="h-4 w-4" aria-hidden="true" />
                     )}
                 </button>
 
                 <div className="m-0 flex flex-col overflow-hidden rounded border border-borde-oscuro/10 bg-blanco p-0 shadow-md">
                     <button
+                        type="button"
                         onClick={onAcercarZoom}
                         className="cursor-pointer border-b border-borde-oscuro/10 bg-transparent p-1.5 text-cabecera transition-colors hover:bg-fondo"
+                        aria-label="Acercar zoom"
+                        title="Acercar zoom"
                     >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <button
+                        type="button"
                         onClick={onAlejarZoom}
                         className="cursor-pointer border-none bg-transparent p-1.5 text-cabecera transition-colors hover:bg-fondo"
+                        aria-label="Alejar zoom"
+                        title="Alejar zoom"
                     >
-                        <Minus className="h-4 w-4" />
+                        <Minus className="h-4 w-4" aria-hidden="true" />
                     </button>
                 </div>
             </div>
