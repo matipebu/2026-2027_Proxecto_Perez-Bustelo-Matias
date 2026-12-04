@@ -7,18 +7,9 @@ import {
     Droplets,
     Gauge,
     Loader2,
-    TrendingUp,
     Waves,
 } from 'lucide-react';
 import { ajax } from '@/lib/ajax';
-import GraficaMareas from '@/components/mapa/GraficaMareas';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
 
 const cacheCondiciones = new Map();
 
@@ -31,7 +22,6 @@ export default function PanelDetallePunto({
     const lat = punto.coords?.[0];
     const lng = punto.coords?.[1];
     const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
-    const [graficaAbierta, setGraficaAbierta] = useState(false);
     const claveCache = `${punto.id}:${lat ?? ''}:${lng ?? ''}:${fechaSeleccionada ?? 'hoy'}`;
 
     const [condiciones, setCondiciones] = useState(
@@ -186,31 +176,12 @@ export default function PanelDetallePunto({
                 <>
                     {/* Mareas */}
                     <div className="m-0 flex flex-col gap-2.5 p-0">
-                        <div className="flex items-center justify-between gap-2">
-                            <h3 className="m-0 flex items-center gap-1.5 text-base font-bold text-cabecera">
-                                Mareas
-                                {cargando && (
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-principal" />
-                                )}
-                            </h3>
-                            <div className="flex items-center gap-2">
-                                {mareas?.puerto && (
-                                    <span className="text-[11px] font-medium text-borde-oscuro/70">
-                                        Ref. {mareas.puerto}
-                                    </span>
-                                )}
-                                {mareas?.eventos?.length > 1 && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setGraficaAbierta(true)}
-                                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-principal/30 bg-principal/10 px-2 py-0.5 text-[11px] font-semibold text-principal transition-colors hover:bg-principal hover:text-blanco"
-                                    >
-                                        <TrendingUp className="h-3 w-3" />
-                                        Ver gráfica
-                                    </button>
-                                )}
-                            </div>
-                        </div>
+                        <h3 className="m-0 flex items-center gap-1.5 text-base font-bold text-cabecera">
+                            Mareas
+                            {cargando && (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin text-principal" />
+                            )}
+                        </h3>
 
                         {mareas?.eventos?.length > 0 ? (
                             <>
@@ -218,11 +189,7 @@ export default function PanelDetallePunto({
                                     {mareas.eventos.map((evento, idx) => (
                                         <li
                                             key={`${evento.hora}-${idx}`}
-                                            className={`flex items-center justify-between rounded px-2 py-1 text-[13px] ${
-                                                evento.es_proxima
-                                                    ? 'border border-principal/30 bg-principal/10 font-semibold text-cabecera'
-                                                    : 'border-b border-borde-oscuro/10 text-borde-oscuro'
-                                            }`}
+                                            className="flex items-center justify-between border-b border-borde-oscuro/10 px-2 py-1 text-[13px] text-borde-oscuro"
                                         >
                                             <span className="flex items-center gap-1.5">
                                                 {evento.tipo === 'Pleamar' ? (
@@ -231,11 +198,6 @@ export default function PanelDetallePunto({
                                                     <ArrowDown className="h-3.5 w-3.5 text-punto-seleccionado" />
                                                 )}
                                                 <span>{evento.tipo}</span>
-                                                {evento.es_proxima && (
-                                                    <span className="rounded bg-principal px-1.5 py-0.5 text-[9px] font-bold text-blanco uppercase">
-                                                        Próxima
-                                                    </span>
-                                                )}
                                             </span>
                                             <span className="font-medium">
                                                 {evento.hora} - {evento.altura}
@@ -461,39 +423,6 @@ export default function PanelDetallePunto({
                     Eliminar punto
                 </button>
             </div>
-
-            <Dialog
-                open={graficaAbierta}
-                onOpenChange={(open) => !open && setGraficaAbierta(false)}
-            >
-                <DialogContent className="w-[94vw] max-w-xl border border-borde-oscuro/20 bg-fondo p-4 sm:max-w-xl sm:p-6">
-                    <DialogHeader className="gap-1 pr-8">
-                        <DialogTitle className="text-lg font-bold text-cabecera">
-                            Mareas — {punto.nombre}
-                        </DialogTitle>
-                        <DialogDescription className="text-xs text-borde-oscuro/70">
-                            {mareas?.puerto
-                                ? `Puerto de referencia: ${mareas.puerto}`
-                                : 'Predicción de mareas'}
-                            {diaActivo?.etiqueta
-                                ? ` · ${diaActivo.etiqueta}`
-                                : ''}
-                        </DialogDescription>
-                    </DialogHeader>
-
-                    {mareas?.eventos?.length > 1 && (
-                        <GraficaMareas
-                            eventos={mareas.eventos}
-                            esHoy={esHoy}
-                            claseAltura="h-56"
-                        />
-                    )}
-
-                    <p className="m-0 text-right text-[10px] text-borde-oscuro/60">
-                        © Instituto Hidrográfico de la Marina
-                    </p>
-                </DialogContent>
-            </Dialog>
         </article>
     );
 }

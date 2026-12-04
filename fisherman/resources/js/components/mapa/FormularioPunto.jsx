@@ -41,7 +41,7 @@ export default function FormularioPunto({
                 {textoCoordenadas}
             </p>
             {esEdicion && (
-                <p className="m-0 mt-0.5 text-[11px] text-borde-oscuro/60">
+                <p className="m-0 mt-0.5 text-[11px] text-amber-400/60">
                     Puedes hacer clic en el mapa para reubicar este punto.
                 </p>
             )}

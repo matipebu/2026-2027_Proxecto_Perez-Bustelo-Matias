@@ -486,14 +486,12 @@ export default function NegociosIndex({ anuncios = [] }) {
                             </div>
                         </fieldset>
 
-                        {/* Columna derecha: Selector de ubicación y dirección */}
+                        {/* Columna derecha: Selector de ubicación */}
                         <div className="flex flex-col gap-4">
                             <SelectorUbicacionNegocio
-                                direccion={data.direccion}
                                 lat={data.lat}
                                 lng={data.lng}
                                 errores={errors}
-                                onChangeDireccion={(val) => setData('direccion', val)}
                                 onChangeCoordenadas={(nuevaLat, nuevaLng) =>
                                     setData((prev) => ({
                                         ...prev,

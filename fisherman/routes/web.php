@@ -55,8 +55,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/', [NegocioController::class, 'store'])->name('store');
         Route::put('/{anuncio}', [NegocioController::class, 'update'])->name('update');
         Route::delete('/{anuncio}', [NegocioController::class, 'destroy'])->name('destroy');
-        Route::get('/geocodificar', [NegocioController::class, 'buscarDireccion'])->name('geocodificar');
-        Route::get('/geocodificar-inverso', [NegocioController::class, 'direccionPorCoordenadas'])->name('geocodificar.inverso');
     });
 
     // ADMINISTRACIÓN (Solo rol administrador)

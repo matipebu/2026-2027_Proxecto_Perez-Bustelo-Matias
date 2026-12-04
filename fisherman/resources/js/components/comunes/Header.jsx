@@ -31,6 +31,8 @@ export default function Header() {
     //Logout en el menu.
     const handleLogout = (e) => {
         e.preventDefault();
+        setIsOpen(false);
+        router.flushAll();
         router.post('/logout');
     };
 
