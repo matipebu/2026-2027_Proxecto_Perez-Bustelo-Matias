@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from '@inertiajs/react';
-import {
-    ArrowDown,
-    ArrowUp,
-    CloudRain,
-    Droplets,
-    Gauge,
-    Loader2,
-    Waves,
-} from 'lucide-react';
+import { ArrowDown, ArrowUp, CloudRain, Droplets, Gauge, Loader2, Waves, } from 'lucide-react';
 import { ajax } from '@/lib/ajax';
 
 const cacheCondiciones = new Map();
@@ -82,38 +74,7 @@ export default function PanelDetallePunto({
         null;
     const esHoy =
         !fechaSeleccionada || fechaSeleccionada === previsionDias[0]?.fecha;
-
-    const textoTemperatura = esHoy
-        ? actual?.temperatura != null
-            ? `${actual.temperatura} ºC`
-            : '—'
-        : diaActivo?.temp_max != null
-          ? `${diaActivo.temp_min ?? '—'} / ${diaActivo.temp_max} ºC`
-          : '—';
-
-    const textoViento = esHoy
-        ? actual?.viento_velocidad != null
-            ? `${actual.viento_direccion ? `${actual.viento_direccion} ` : ''}${actual.viento_velocidad}`
-            : '—'
-        : diaActivo?.viento_velocidad != null
-          ? `${diaActivo.viento_direccion ? `${diaActivo.viento_direccion} ` : ''}${diaActivo.viento_velocidad}`
-          : '—';
-
-    const textoOlas = esHoy
-        ? actual?.olas_altura != null
-            ? `${actual.olas_altura} m`
-            : '—'
-        : diaActivo?.olas_max != null
-          ? `${diaActivo.olas_max} m`
-          : '—';
-
-    const subtextoOlas = esHoy
-        ? actual?.olas_periodo != null
-            ? `Olas · ${actual.olas_periodo}s${actual.olas_direccion ? ` ${actual.olas_direccion}` : ''}`
-            : 'Olas'
-        : diaActivo?.olas_periodo != null
-          ? `Olas máx · ${diaActivo.olas_periodo}s`
-          : 'Olas máx';
+    const datos = esHoy ? actual : diaActivo;
 
     const fuentes = [
         condiciones?.fuentes?.tiempo,
@@ -174,6 +135,78 @@ export default function PanelDetallePunto({
                 </p>
             ) : (
                 <>
+                    {/* Selector de previsión (48 h gratis / 7 días Premium) */}
+                    {previsionDias.length > 0 && (
+                        <div className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between gap-2">
+                                <h3 className="m-0 text-sm font-bold text-cabecera">
+                                    Previsión (
+                                    {condiciones?.es_premium
+                                        ? '7 días'
+                                        : '48 h'}
+                                    )
+                                </h3>
+                                {!condiciones?.es_premium && (
+                                    <Link
+                                        href="/suscripcion"
+                                        className="text-[11px] font-medium text-principal hover:underline"
+                                    >
+                                        7 días en Premium
+                                    </Link>
+                                )}
+                            </div>
+
+                            <div className="flex scrollbar-thin gap-1.5 overflow-x-auto pb-1">
+                                {previsionDias.map((dia) => {
+                                    const activo = dia.fecha === fechaActiva;
+                                    return (
+                                        <button
+                                            key={dia.fecha}
+                                            type="button"
+                                            onClick={() =>
+                                                setFechaSeleccionada(dia.fecha)
+                                            }
+                                            className={`flex min-w-17 shrink-0 cursor-pointer flex-col items-center gap-0.5 rounded border px-2 py-1.5 text-center transition-colors ${activo
+                                                    ? 'border-principal bg-principal text-blanco shadow-sm'
+                                                    : 'border-borde-oscuro/15 bg-blanco text-cabecera hover:bg-principal/10'
+                                                }`}
+                                        >
+                                            <span className="text-[11px] font-bold">
+                                                {dia.etiqueta}
+                                            </span>
+                                            <span className="text-[11px]">
+                                                {dia.temp_max != null
+                                                    ? `${dia.temp_max}º`
+                                                    : '—'}
+                                                <span
+                                                    className={
+                                                        activo
+                                                            ? 'text-blanco/80'
+                                                            : 'text-borde-oscuro/60'
+                                                    }
+                                                >
+                                                    {dia.temp_min != null
+                                                        ? `/${dia.temp_min}º`
+                                                        : ''}
+                                                </span>
+                                            </span>
+                                            {dia.olas_max != null && (
+                                                <span
+                                                    className={`text-[10px] ${activo
+                                                            ? 'text-blanco/90'
+                                                            : 'text-principal'
+                                                        }`}
+                                                >
+                                                    {dia.olas_max}m
+                                                </span>
+                                            )}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+
                     {/* Mareas */}
                     <div className="m-0 flex flex-col gap-2.5 p-0">
                         <h3 className="m-0 flex items-center gap-1.5 text-base font-bold text-cabecera">
@@ -205,9 +238,6 @@ export default function PanelDetallePunto({
                                         </li>
                                     ))}
                                 </ul>
-                                <p className="m-0 text-right text-[10px] text-borde-oscuro/55">
-                                    © Instituto Hidrográfico de la Marina
-                                </p>
                             </>
                         ) : (
                             <p className="m-0 text-xs text-borde-oscuro/70">
@@ -229,7 +259,13 @@ export default function PanelDetallePunto({
                         <div className="flex w-full gap-2">
                             <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
-                                    {textoTemperatura}
+                                    {esHoy
+                                        ? actual?.temperatura != null
+                                            ? `${actual.temperatura} ºC`
+                                            : '—'
+                                        : diaActivo?.temp_max != null
+                                          ? `${diaActivo.temp_min ?? '—'} / ${diaActivo.temp_max} ºC`
+                                          : '—'}
                                 </span>
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
                                     {esHoy ? 'Temperatura' : 'Mín / Máx'}
@@ -237,7 +273,9 @@ export default function PanelDetallePunto({
                             </p>
                             <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
-                                    {textoViento}
+                                    {datos?.viento_velocidad != null
+                                        ? `${datos.viento_direccion ?? ''} ${datos.viento_velocidad}`.trim()
+                                        : '—'}
                                 </span>
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
                                     Viento km/h
@@ -245,10 +283,13 @@ export default function PanelDetallePunto({
                             </p>
                             <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
-                                    {textoOlas}
+                                    {(datos?.olas_altura ?? datos?.olas_max) !=
+                                    null
+                                        ? `${datos.olas_altura ?? datos.olas_max} m`
+                                        : '—'}
                                 </span>
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
-                                    {subtextoOlas}
+                                    {`Olas${esHoy ? '' : ' máx'}${datos?.olas_periodo != null ? ` · ${datos.olas_periodo}s` : ''}${esHoy && actual?.olas_direccion ? ` ${actual.olas_direccion}` : ''}`}
                                 </span>
                             </p>
                         </div>
@@ -294,10 +335,8 @@ export default function PanelDetallePunto({
                                     Lluvia
                                 </span>
                                 <span className="font-bold text-cabecera">
-                                    {(esHoy
-                                        ? actual?.lluvia_prob
-                                        : diaActivo?.lluvia_prob) != null
-                                        ? `${esHoy ? actual.lluvia_prob : diaActivo.lluvia_prob} %`
+                                    {datos?.lluvia_prob != null
+                                        ? `${datos.lluvia_prob} %`
                                         : '—'}
                                 </span>
                             </div>
@@ -313,83 +352,10 @@ export default function PanelDetallePunto({
                         )}
                     </div>
 
-                    {/* Selector de previsión (48 h gratis / 7 días Premium) */}
-                    {previsionDias.length > 0 && (
-                        <div className="flex flex-col gap-2">
-                            <div className="flex items-center justify-between gap-2">
-                                <h3 className="m-0 text-sm font-bold text-cabecera">
-                                    Previsión (
-                                    {condiciones?.es_premium
-                                        ? '7 días'
-                                        : '48 h'}
-                                    )
-                                </h3>
-                                {!condiciones?.es_premium && (
-                                    <Link
-                                        href="/suscripcion"
-                                        className="text-[11px] font-medium text-principal hover:underline"
-                                    >
-                                        7 días en Premium
-                                    </Link>
-                                )}
-                            </div>
-
-                            <div className="flex scrollbar-thin gap-1.5 overflow-x-auto pb-1">
-                                {previsionDias.map((dia) => {
-                                    const activo = dia.fecha === fechaActiva;
-                                    return (
-                                        <button
-                                            key={dia.fecha}
-                                            type="button"
-                                            onClick={() =>
-                                                setFechaSeleccionada(dia.fecha)
-                                            }
-                                            className={`flex min-w-17 shrink-0 cursor-pointer flex-col items-center gap-0.5 rounded border px-2 py-1.5 text-center transition-colors ${
-                                                activo
-                                                    ? 'border-principal bg-principal text-blanco shadow-sm'
-                                                    : 'border-borde-oscuro/15 bg-blanco text-cabecera hover:bg-principal/10'
-                                            }`}
-                                        >
-                                            <span className="text-[11px] font-bold">
-                                                {dia.etiqueta}
-                                            </span>
-                                            <span className="text-[11px]">
-                                                {dia.temp_max != null
-                                                    ? `${dia.temp_max}º`
-                                                    : '—'}
-                                                <span
-                                                    className={
-                                                        activo
-                                                            ? 'text-blanco/80'
-                                                            : 'text-borde-oscuro/60'
-                                                    }
-                                                >
-                                                    {dia.temp_min != null
-                                                        ? `/${dia.temp_min}º`
-                                                        : ''}
-                                                </span>
-                                            </span>
-                                            {dia.olas_max != null && (
-                                                <span
-                                                    className={`text-[10px] ${
-                                                        activo
-                                                            ? 'text-blanco/90'
-                                                            : 'text-principal'
-                                                    }`}
-                                                >
-                                                    {dia.olas_max}m
-                                                </span>
-                                            )}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    )}
 
                     {fuentes && (
-                        <p className="m-0 text-[10px] text-borde-oscuro/60">
-                            Datos: {fuentes}
+                        <p className="m-0 text-[10px] text-borde-oscuro/60 self-end">
+                            Fuentes: {fuentes}
                         </p>
                     )}
                 </>

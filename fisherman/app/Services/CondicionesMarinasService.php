@@ -44,8 +44,7 @@ class CondicionesMarinasService
             ),
             'fuentes'        => [
                 'tiempo' => $tiempo !== null ? 'Open-Meteo' : null,
-                'mareas' => $mareas !== null ? 'IHM (Anuario de Mareas)' : null,
-                'oleaje' => $oleaje !== null ? 'Open-Meteo Marine' : null,
+                'mareas' => $mareas !== null ? 'IHM (Anuario de Mareas)' : null
             ],
         ];
     }
