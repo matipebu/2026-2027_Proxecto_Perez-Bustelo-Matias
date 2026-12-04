@@ -7,7 +7,7 @@ export default function Header() {
     //Obtener usuario
     const { auth } = usePage().props;
     const nombreUsuario = auth.user ? auth.user.name : 'Invitado';
-    
+
     //Obtener URL
     const { url } = usePage();
     //Para añadir estilo al enlace (Comprueba la url)
@@ -16,7 +16,7 @@ export default function Header() {
     //Estado y referencia del menu de usuario.
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
-    
+
     //Salir del menu al pulsar fuera
     useEffect(() => {
         function clickFuera(event) {
@@ -54,8 +54,8 @@ export default function Header() {
                             <Link
                                 href="/mapa"
                                 className={`px-4 py-2 rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/mapa')
-                                        ? 'bg-blanco text-cabecera shadow-sm'
-                                        : 'text-blanco hover:bg-blanco/10'
+                                    ? 'bg-blanco text-cabecera shadow-sm'
+                                    : 'text-blanco hover:bg-blanco/10'
                                     }`}
                             >
                                 Mapa
@@ -67,8 +67,8 @@ export default function Header() {
                                     <Link
                                         href="/puntos"
                                         className={`px-4 py-2  rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/puntos')
-                                                ? 'bg-blanco text-cabecera shadow-sm'
-                                                : 'text-blanco hover:bg-blanco/10'
+                                            ? 'bg-blanco text-cabecera shadow-sm'
+                                            : 'text-blanco hover:bg-blanco/10'
                                             }`}
                                     >
                                         Puntos
@@ -78,8 +78,8 @@ export default function Header() {
                                     <Link
                                         href="/capturas"
                                         className={`px-4 py-2 rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/capturas')
-                                                ? 'bg-blanco text-cabecera shadow-sm'
-                                                : 'text-blanco hover:bg-blanco/10'
+                                            ? 'bg-blanco text-cabecera shadow-sm'
+                                            : 'text-blanco hover:bg-blanco/10'
                                             }`}
                                     >
                                         Capturas
@@ -93,8 +93,8 @@ export default function Header() {
                                 <Link
                                     href="/negocios"
                                     className={`px-4 py-2 rounded-md transition-colors whitespace-nowrap font-bold ${isActive('/negocios')
-                                            ? 'bg-blanco text-cabecera shadow-sm'
-                                            : 'text-blanco hover:bg-blanco/10'
+                                        ? 'bg-blanco text-cabecera shadow-sm'
+                                        : 'text-blanco hover:bg-blanco/10'
                                         }`}
                                 >
                                     Negocios
@@ -106,7 +106,8 @@ export default function Header() {
             )}
 
             {/* 3. MENÚ DE USUARIO*/}
-            <div className="relative shrink-0" ref={dropdownRef}>
+            {auth.user && (
+                <div className="relative shrink-0" ref={dropdownRef}>
                     <>
                         <button
                             type="button"
@@ -137,8 +138,10 @@ export default function Header() {
                             </div>
                         )}
                     </>
+                </div>
 
-            </div>
+            )}
+
         </header>
     );
 }

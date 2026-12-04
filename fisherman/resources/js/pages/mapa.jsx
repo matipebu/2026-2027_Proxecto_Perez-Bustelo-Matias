@@ -65,6 +65,7 @@ export default function MapaPuntos({
         }
     };
 
+    //Centrar el mapa.
     const centrarMapa = (coords) => {
         if (coords?.[0] == null || coords?.[1] == null) return;
         if (mapRef.current) {
@@ -99,6 +100,7 @@ export default function MapaPuntos({
         reset();
     };
 
+    //Cancelar Creacion
     const cancelarCreacion = () => {
         setCreandoPunto(false);
         setCoordenadasNuevoPunto(null);
@@ -130,7 +132,7 @@ export default function MapaPuntos({
             centrarMapa([latNum, lngNum]);
         }
     };
-
+    
     const cancelarEdicion = () => {
         setEditandoPunto(null);
         setCoordenadasNuevoPunto(null);

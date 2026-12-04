@@ -166,7 +166,7 @@ export default function Welcome(props) {
                         </p>
                     </div>
                 <Button
-                    href="/negocios/registro"
+                    href="/register"
                     variante="secondary"
                     texto="Registrar mi negocio"
                 />

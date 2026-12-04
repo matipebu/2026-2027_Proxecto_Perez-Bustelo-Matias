@@ -26,11 +26,8 @@ function FilaZona({ zona }) {
     };
 
     return (
-        <tr className="hover:bg-fondo/30 transition-colors">
-            <td className="py-2.5 px-4 text-xs text-borde-oscuro/60 font-mono">
-                #{zona.id}
-            </td>
-            <td className="py-2.5 px-4">
+        <tr className="table w-full table-fixed hover:bg-fondo/30 transition-colors">
+            <td className="w-1/2 py-2.5 px-4">
                 <input
                     type="text"
                     value={nombre}
@@ -38,10 +35,10 @@ function FilaZona({ zona }) {
                     className="w-full max-w-md bg-fondo border border-borde-oscuro/20 rounded py-1.5 px-2.5 text-sm text-cabecera font-medium focus:outline-none focus:border-principal"
                 />
             </td>
-            <td className="py-2.5 px-4 text-xs font-bold text-cabecera">
+            <td className="w-1/4 py-2.5 px-4 text-xs font-bold text-cabecera">
                 {zona.puntos_count} puntos
             </td>
-            <td className="py-2.5 px-4 text-right">
+            <td className="w-1/4 py-2.5 px-4 text-right">
                 <button
                     type="button"
                     disabled={!modificado || guardando}
@@ -81,9 +78,8 @@ export default function AdminZonas({ zonas = [], puntosSinZona = 0 }) {
     };
 
     return (
-        <div className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-borde-oscuro/50" />
                     <input
                         type="text"
@@ -92,46 +88,31 @@ export default function AdminZonas({ zonas = [], puntosSinZona = 0 }) {
                         placeholder="Buscar zona..."
                         className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
                     />
-                </div>
 
-                <button
-                    type="button"
-                    disabled={recalculando || puntosSinZona === 0}
-                    onClick={recalcular}
-                    className="bg-cabecera hover:bg-principal text-blanco px-4 py-2 rounded-md text-xs font-bold transition-colors shadow-sm inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
-                >
-                    <RefreshCw className={`w-4 h-4 ${recalculando ? 'animate-spin' : ''}`} />
-                    {puntosSinZona > 0
-                        ? `Detectar zonas pendientes (${puntosSinZona})`
-                        : 'Todos los puntos tienen zona'}
-                </button>
             </div>
 
-            <div className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr className="border-b border-borde-oscuro/10 bg-fondo/60 text-xs uppercase tracking-wider text-cabecera">
-                            <th className="py-3 px-4 font-bold w-20">ID</th>
-                            <th className="py-3 px-4 font-bold">Nombre de la zona</th>
-                            <th className="py-3 px-4 font-bold">Puntos asignados</th>
-                            <th className="py-3 px-4 font-bold text-right">Acciones</th>
+            <table className="w-full text-left border-collapse text-sm bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm overflow-hidden block">
+                <thead className="table w-full table-fixed bg-fondo/60">
+                    <tr className="border-b border-borde-oscuro/10 text-xs uppercase tracking-wider text-cabecera">
+                        <th className="w-1/2 py-3 px-4 font-bold">Nombre de la zona</th>
+                        <th className="w-1/4 py-3 px-4 font-bold">Puntos asignados</th>
+                        <th className="w-1/4 py-3 px-4 font-bold text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody className="block max-h-[47vh] overflow-y-auto scrollbar-thin divide-y divide-borde-oscuro/10">
+                    {zonasFiltradas.length > 0 ? (
+                        zonasFiltradas.map((zona) => (
+                            <FilaZona key={zona.id} zona={zona} />
+                        ))
+                    ) : (
+                        <tr className="table w-full table-fixed">
+                            <td colSpan="3" className="py-8 text-center text-borde-oscuro/60">
+                                No se encontraron zonas con ese nombre.
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody className="divide-y divide-borde-oscuro/10">
-                        {zonasFiltradas.length > 0 ? (
-                            zonasFiltradas.map((zona) => (
-                                <FilaZona key={zona.id} zona={zona} />
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="4" className="py-8 text-center text-borde-oscuro/60">
-                                    No se encontraron zonas con ese nombre.
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                    )}
+                </tbody>
+            </table>
+        </section>
     );
 }

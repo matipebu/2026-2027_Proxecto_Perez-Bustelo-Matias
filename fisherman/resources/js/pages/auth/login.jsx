@@ -22,13 +22,9 @@ export default function Login({ status }) {
                         <h1 className="text-3xl font-bold text-cabecera">
                             Inicia Sesión
                         </h1>
-                        {status ? (
-                            <p className="text-green-600 font-bold text-sm">{status}</p>
-                        ) : (
-                            <p className="text-sm text-borde-oscuro/80 leading-relaxed">
-                                Para guardar un punto, capturas y consultar predicciones, inicia sesión.
-                            </p>
-                        )}
+                        
+                        <p className="text-green-600 font-bold text-sm">{status}</p>
+                         
                     </div>
 
                     <form onSubmit={submit} className="flex flex-col gap-5 w-full">

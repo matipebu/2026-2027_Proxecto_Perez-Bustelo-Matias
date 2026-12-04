@@ -40,7 +40,7 @@ export default function CapturasIndex({ capturas = [], puntos = [], puntoSelecci
 
             {/* Barra de filtros: Búsqueda por nombre y selector por punto de pesca */}
             <div className="flex flex-col sm:flex-row gap-4 w-full m-0 p-0">
-                <span className="flex flex-col gap-1.5 flex-1">
+                <div className="flex flex-col gap-1.5 flex-1">
                     <label htmlFor="buscar" className="text-xs font-bold text-cabecera uppercase tracking-wider">
                         Buscar captura
                     </label>
@@ -55,9 +55,9 @@ export default function CapturasIndex({ capturas = [], puntos = [], puntoSelecci
                             className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
                         />
                     </span>
-                </span>
+                </div>
 
-                <span className="flex flex-col gap-1.5 sm:w-72">
+                <div className="flex flex-col gap-1.5 sm:w-72">
                     <label htmlFor="punto" className="text-xs font-bold text-cabecera uppercase tracking-wider">
                         Punto de pesca
                     </label>
@@ -74,7 +74,7 @@ export default function CapturasIndex({ capturas = [], puntos = [], puntoSelecci
                             </option>
                         ))}
                     </select>
-                </span>
+                </div>
             </div>
 
             {/* Listado dinámico de capturas */}

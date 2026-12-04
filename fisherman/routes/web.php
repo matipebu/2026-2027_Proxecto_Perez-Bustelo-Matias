@@ -80,6 +80,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::inertia('aviso-legal', 'legal/avisoLegal')->name('legal.aviso');
 Route::inertia('privacidad', 'legal/politicaPrivacidad')->name('legal.privacidad');
 Route::inertia('cookies', 'legal/politicaCookies')->name('legal.cookies');
-Route::inertia('negocios/registro', 'pagos/registro-negocio')->name('negocios.registro');
 
 require __DIR__.'/settings.php';

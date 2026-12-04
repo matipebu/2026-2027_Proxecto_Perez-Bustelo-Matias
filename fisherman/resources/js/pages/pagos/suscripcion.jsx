@@ -67,7 +67,7 @@ const PLANES_NEGOCIO = [
  */
 function PlanesUsuario({ planActual = 'gratuito', suscripcionActual = null }) {
     return (
-        <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 overflow-auto bg-fondo p-4 md:p-8">
+        <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 overflow-auto bg-fondo p-2">
             <Head title="Hazte Premium" />
 
             <h1 className="m-0 pt-5 text-3xl font-bold text-cabecera md:text-4xl">
@@ -186,14 +186,14 @@ function PlanesNegocio({ planActual = null, anuncioActual = null }) {
         <section className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 bg-fondo p-4 md:p-8">
             <Head title="Contratar anuncio" />
 
-            <header className="m-0 flex flex-col gap-2 p-0">
+            <div className="m-0 flex flex-col gap-2 p-0">
                 <h1 className="m-0 text-3xl font-bold text-cabecera md:text-4xl">
                     Contratar anuncio
                 </h1>
                 <p className="m-0 text-base text-borde-oscuro">
                     Elige cómo quieres aparecer en el mapa de los pescadores.
                 </p>
-            </header>
+            </div>
 
             <ul className="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
                 {PLANES_NEGOCIO.map((plan) => {
@@ -210,7 +210,7 @@ function PlanesNegocio({ planActual = null, anuncioActual = null }) {
                                         : 'border border-borde-oscuro/40 hover:border-cabecera/60'
                                 }`}
                             >
-                                <header className="m-0 flex h-18 flex-col justify-end gap-1 p-0">
+                                <div className="m-0 flex h-18 flex-col justify-end gap-1 p-0">
                                     {(esActual || estaSeleccionado) && (
                                         <span className="text-[11px] font-bold tracking-wider text-principal uppercase">
                                             {esActual
@@ -224,7 +224,7 @@ function PlanesNegocio({ planActual = null, anuncioActual = null }) {
                                     <p className="m-0 text-xl leading-tight font-bold text-principal">
                                         {plan.precioTexto}
                                     </p>
-                                </header>
+                                </div>
 
                                 <ul className="m-0 mt-4 flex flex-1 list-none flex-col gap-3 p-0">
                                     {plan.ventajas.map((ventaja) => (

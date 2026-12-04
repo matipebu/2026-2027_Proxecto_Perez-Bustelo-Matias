@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Store, CreditCard, MapPin, Fish, Compass, CheckCircle2, Clock } from 'lucide-react';
+import { Users, Store, CreditCard, MapPin, Fish, Compass, CheckCircle2, Clock, Dice1 } from 'lucide-react';
 
 /**
  * Tarjeta KPI individual del resumen de administración.
@@ -25,7 +25,7 @@ function TarjetaMetrica({ icono: Icono, titulo, valor, detalle, destacado = fals
                 <Icono className="w-5 h-5" />
             </span>
 
-            <span className="flex flex-col min-w-0">
+            <p className="flex flex-col min-w-0">
                 <span className="text-xs font-bold uppercase tracking-wider text-borde-oscuro/60">
                     {titulo}
                 </span>
@@ -37,7 +37,7 @@ function TarjetaMetrica({ icono: Icono, titulo, valor, detalle, destacado = fals
                         {detalle}
                     </span>
                 )}
-            </span>
+            </p>
         </button>
     );
 }
@@ -49,8 +49,8 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
     const pendientes = anuncios.filter((a) => a.estado === 'pendiente');
 
     return (
-        <div className="flex flex-col gap-6">
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <TarjetaMetrica
                     icono={Users}
                     titulo="Usuarios registrados"
@@ -76,7 +76,6 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                     icono={CreditCard}
                     titulo="Suscripciones"
                     valor={estadisticas.suscripcionesActivas}
-                    detalle={`Activas de ${estadisticas.totalSuscripciones} registradas`}
                     onClick={() => onCambiarTab('suscripciones')}
                 />
 
@@ -84,11 +83,6 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                     icono={MapPin}
                     titulo="Puntos de pesca"
                     valor={estadisticas.totalPuntos}
-                    detalle={
-                        estadisticas.puntosSinZona > 0
-                            ? `${estadisticas.puntosSinZona} sin zona asignada`
-                            : 'Todos asignados a una zona'
-                    }
                     onClick={() => onCambiarTab('zonas')}
                 />
 
@@ -96,27 +90,25 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                     icono={Fish}
                     titulo="Capturas registradas"
                     valor={estadisticas.totalCapturas}
-                    detalle="Total histórico en la plataforma"
                 />
 
                 <TarjetaMetrica
                     icono={Compass}
                     titulo="Zonas PostGIS"
                     valor={estadisticas.totalZonas}
-                    detalle="Áreas geográficas disponibles"
+                    detalle="Zonas disponibles"
                     onClick={() => onCambiarTab('zonas')}
                 />
-            </section>
+            </div>
 
             {/* Cola rápida de anuncios pendientes */}
-            <section className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm p-5 flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+            <div className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm p-5 flex flex-col gap-4">
+                    <span className="flex items-center gap-2.5">
                         <Clock className="w-5 h-5 text-amber-600" />
                         <h3 className="text-lg font-bold text-cabecera m-0">
                             Anuncios pendientes de aprobación
                         </h3>
-                    </div>
+                    </span>
 
                     {anuncios.length > 0 && (
                         <button
@@ -127,7 +119,6 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                             Ver todos ({anuncios.length})
                         </button>
                     )}
-                </div>
 
                 {pendientes.length > 0 ? (
                     <ul className="flex flex-col gap-3 m-0 p-0 list-none">
@@ -136,30 +127,26 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                                 key={anuncio.id}
                                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg bg-fondo/50 border border-borde-oscuro/10"
                             >
-                                <div className="flex flex-col gap-0.5">
-                                    <div className="flex items-center gap-2 flex-wrap">
+                                    <p className="flex items-center gap-2 flex-wrap">
                                         <span className="font-bold text-cabecera text-sm">
                                             {anuncio.nombre_negocio}
                                         </span>
                                         <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-principal/10 text-principal">
                                             {anuncio.tipo_paquete}
                                         </span>
-                                    </div>
+                                    </p>
                                     <span className="text-xs text-borde-oscuro/75">
                                         {anuncio.direccion} · Propietario: {anuncio.user?.name ?? '—'} ({anuncio.user?.email ?? '—'})
                                     </span>
-                                </div>
 
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <button
-                                        type="button"
-                                        onClick={() => onAprobarAnuncio(anuncio)}
-                                        className="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-blanco text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                                    >
-                                        <CheckCircle2 className="w-3.5 h-3.5" />
-                                        Aprobar y activar
-                                    </button>
-                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => onAprobarAnuncio(anuncio)}
+                                    className="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-blanco text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                                >
+                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                    Aprobar y activar
+                                </button>
                             </li>
                         ))}
                     </ul>
@@ -168,7 +155,7 @@ export default function AdminResumen({ estadisticas, anuncios = [], onCambiarTab
                         No hay ningún anuncio pendiente de revisión en este momento.
                     </p>
                 )}
-            </section>
-        </div>
+            </div>
+        </section>
     );
 }

@@ -100,9 +100,9 @@ export default function Profile({ mustVerifyEmail, status }) {
                         )}
                     </Form>
 
-                <section className="w-full mt-8 border border-red-200 rounded-xl p-6 sm:p-10 bg-white/60 shadow-sm">
+                <div className="w-full mt-8 border border-red-200 rounded-xl p-6 sm:p-10 bg-white/60 shadow-sm">
                     <DeleteUser />
-                </section>
+                </div>
 
             </section>
         </>

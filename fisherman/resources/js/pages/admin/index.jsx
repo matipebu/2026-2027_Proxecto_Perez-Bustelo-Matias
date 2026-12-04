@@ -42,20 +42,13 @@ export default function AdminIndex({
         <section className="flex flex-col w-full flex-1 p-4 md:p-8 max-w-7xl mx-auto gap-6 bg-fondo">
             <Head title="Panel de Administración" />
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 items-center">
                     <span className="w-10 h-10 rounded-xl bg-cabecera text-blanco flex items-center justify-center shadow-sm">
                         <Shield className="w-5 h-5" />
                     </span>
-                    <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0 leading-tight">
-                            Panel de Administración
-                        </h2>
-                        <p className="text-xs text-borde-oscuro/70 m-0">
-                            Gestión global de usuarios, anuncios de negocios, suscripciones y zonas
-                        </p>
-                    </div>
-                </div>
+                    <h2 className="text-2xl md:text-3xl font-bold text-cabecera m-0 leading-tight">
+                        Panel de Administración
+                    </h2>
             </div>
 
             {/* Navegación por pestañas */}

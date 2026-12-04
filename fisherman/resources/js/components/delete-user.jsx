@@ -22,24 +22,24 @@ export default function DeleteUser() {
     return (
         <section className="flex flex-col w-full gap-6">
             
-            <header className="flex flex-col gap-2 border-b border-red-200/50 pb-4">
+            <p className="flex flex-col gap-2 border-b border-red-200/50 pb-4">
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-red-600 flex items-center gap-3">
                     <Trash2 className="w-6 h-6" />
                     Eliminar cuenta
                 </h2>
-                <p className="text-sm text-borde-oscuro/80">
+                <span className="text-sm text-borde-oscuro/80">
                     Elimina tu cuenta y todos sus recursos de forma permanente.
-                </p>
-            </header>
+                </span>
+            </p>
 
-            <article className="flex flex-col gap-1 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 shadow-sm">
+            <p className="flex flex-col gap-1 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 shadow-sm">
                 <span className="font-bold flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" /> Advertencia
                 </span>
-                <p className="text-sm">
+                <span className="text-sm">
                     Por favor, procede con precaución. Esta acción no se puede deshacer.
-                </p>
-            </article>
+                </span>
+            </p>
 
             <Dialog>
                 <DialogTrigger asChild>

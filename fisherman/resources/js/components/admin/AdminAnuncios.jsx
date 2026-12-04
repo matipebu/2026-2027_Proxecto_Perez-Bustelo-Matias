@@ -53,19 +53,16 @@ export default function AdminAnuncios({ anuncios = [] }) {
     };
 
     return (
-        <div className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-borde-oscuro/50" />
-                    <input
-                        type="text"
-                        value={busqueda}
-                        onChange={(e) => setBusqueda(e.target.value)}
-                        placeholder="Buscar negocio, dirección o propietario..."
-                        className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
-                    />
-                </div>
-
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-borde-oscuro/50" />
+                <input
+                    type="text"
+                    value={busqueda}
+                    onChange={(e) => setBusqueda(e.target.value)}
+                    placeholder="Buscar negocio, dirección o propietario..."
+                    className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
+                />
                 <select
                     value={estadoFiltro}
                     onChange={(e) => setEstadoFiltro(e.target.value)}
@@ -86,40 +83,35 @@ export default function AdminAnuncios({ anuncios = [] }) {
                             className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm p-4 flex flex-col gap-3 justify-between"
                         >
                             <div className="flex flex-col gap-2">
-                                <div className="flex items-start justify-between gap-3">
-                                    <div>
-                                        <h3 className="text-base font-bold text-cabecera m-0">
-                                            {anuncio.nombre_negocio}
-                                        </h3>
-                                        <p className="text-xs text-borde-oscuro/70 m-0 mt-0.5">
-                                            Titular: {anuncio.user?.name ?? '—'} ({anuncio.user?.email ?? '—'})
-                                        </p>
-                                    </div>
-
-                                    <div className="flex items-center gap-1.5 shrink-0">
-                                        <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-principal/10 text-principal">
-                                            {anuncio.tipo_paquete}
-                                        </span>
-                                        <span
-                                            className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${
-                                                ESTILOS_ESTADO[anuncio.estado] || 'bg-fondo text-borde-oscuro'
-                                            }`}
-                                        >
-                                            {anuncio.estado}
-                                        </span>
-                                    </div>
+                                <h3 className="text-base font-bold text-cabecera m-0">
+                                    {anuncio.nombre_negocio}
+                                </h3>
+                                <p className="text-xs text-borde-oscuro/70 m-0 mt-0.5">
+                                    Titular: {anuncio.user?.name ?? '—'} ({anuncio.user?.email ?? '—'})
+                                </p>
+                                <div className="flex gap-2">
+                                    <p className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full self-start bg-principal/10 text-principal">
+                                        {anuncio.tipo_paquete}
+                                    </p>
+                                    <p
+                                        className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${
+                                            ESTILOS_ESTADO[anuncio.estado] || 'bg-fondo text-borde-oscuro'
+                                        }`}
+                                    >
+                                        {anuncio.estado}
+                                    </p>
                                 </div>
 
                                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-borde-oscuro/80">
-                                    <span className="flex items-center gap-1">
+                                    <p className="flex items-center gap-1">
                                         <MapPin className="w-3.5 h-3.5 text-principal" />
                                         {anuncio.direccion}
-                                    </span>
+                                    </p>
                                     {anuncio.telefono && (
-                                        <span className="flex items-center gap-1">
+                                        <p className="flex items-center gap-1">
                                             <Phone className="w-3.5 h-3.5 text-principal" />
                                             {anuncio.telefono}
-                                        </span>
+                                        </p>
                                     )}
                                     {anuncio.web && (
                                         <a
@@ -129,7 +121,7 @@ export default function AdminAnuncios({ anuncios = [] }) {
                                             className="flex items-center gap-1 text-principal hover:underline"
                                         >
                                             <Globe className="w-3.5 h-3.5" />
-                                            Web
+                                            {anuncio.web}
                                         </a>
                                     )}
                                 </div>
@@ -208,6 +200,6 @@ export default function AdminAnuncios({ anuncios = [] }) {
                 onConfirmar={confirmarEliminacion}
                 onCancelar={() => setAnuncioAEliminar(null)}
             />
-        </div>
+        </section>
     );
 }

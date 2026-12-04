@@ -46,18 +46,16 @@ export default function AdminUsuarios({ usuarios = [], usuarioActualId }) {
     };
 
     return (
-        <div className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-borde-oscuro/50" />
-                    <input
-                        type="text"
-                        value={busqueda}
-                        onChange={(e) => setBusqueda(e.target.value)}
-                        placeholder="Buscar por nombre o correo electrónico..."
-                        className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
-                    />
-                </div>
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-borde-oscuro/50" />
+                <input
+                    type="text"
+                    value={busqueda}
+                    onChange={(e) => setBusqueda(e.target.value)}
+                    placeholder="Buscar por nombre o correo electrónico..."
+                    className="w-full bg-blanco border border-borde-oscuro/20 rounded-md py-2 pl-9 pr-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal shadow-sm"
+                />
 
                 <select
                     value={rolFiltro}
@@ -71,108 +69,106 @@ export default function AdminUsuarios({ usuarios = [], usuarioActualId }) {
                 </select>
             </div>
 
-            <div className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr className="border-b border-borde-oscuro/10 bg-fondo/60 text-xs uppercase tracking-wider text-cabecera">
-                            <th className="py-3 px-4 font-bold">Usuario</th>
-                            <th className="py-3 px-4 font-bold">Rol</th>
-                            <th className="py-3 px-4 font-bold">Actividad</th>
-                            <th className="py-3 px-4 font-bold">Registro</th>
-                            <th className="py-3 px-4 font-bold text-right">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-borde-oscuro/10">
-                        {usuariosFiltrados.length > 0 ? (
-                            usuariosFiltrados.map((usuario) => {
-                                const esYo = usuario.id === usuarioActualId;
+            <table className="w-full text-left border-collapse text-sm bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm overflow-hidden block">
+                <thead className="table w-full table-fixed bg-fondo/60">
+                    <tr className="border-b border-borde-oscuro/10 text-xs uppercase tracking-wider text-cabecera">
+                        <th className="w-[28%] py-3 px-4 font-bold">Usuario</th>
+                        <th className="w-[17%] py-3 px-4 font-bold">Rol</th>
+                        <th className="w-[25%] py-3 px-4 font-bold">Actividad</th>
+                        <th className="w-[14%] py-3 px-4 font-bold">Registro</th>
+                        <th className="w-[16%] py-3 px-4 font-bold text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody className="block max-h-[47vh] overflow-y-auto scrollbar-thin divide-y divide-borde-oscuro/10">
+                    {usuariosFiltrados.length > 0 ? (
+                        usuariosFiltrados.map((usuario) => {
+                            const esYo = usuario.id === usuarioActualId;
 
-                                return (
-                                    <tr key={usuario.id} className="hover:bg-fondo/30 transition-colors">
-                                        <td className="py-3 px-4">
-                                            <div className="flex flex-col">
-                                                <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <span className="font-bold text-cabecera">
-                                                        {usuario.name}
-                                                    </span>
-                                                    {esYo && (
-                                                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-cabecera text-blanco">
-                                                            Tú
-                                                        </span>
-                                                    )}
-                                                    {usuario.es_premium && (
-                                                        <span
-                                                            title="Suscripción activa"
-                                                            className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 inline-flex items-center gap-1"
-                                                        >
-                                                            <Crown className="w-3 h-3" />
-                                                            Premium
-                                                        </span>
-                                                    )}
-                                                    {usuario.verificado && (
-                                                        <ShieldCheck
-                                                            className="w-3.5 h-3.5 text-emerald-600"
-                                                            title="Correo verificado"
-                                                        />
-                                                    )}
-                                                </div>
-                                                <span className="text-xs text-borde-oscuro/70">
-                                                    {usuario.email}
+                            return (
+                                <tr key={usuario.id} className="table w-full table-fixed hover:bg-fondo/30 transition-colors">
+                                    <td className="w-[28%] py-3 px-4">
+                                        <div className="flex flex-col">
+                                            <div className="flex items-center gap-1.5 flex-wrap">
+                                                <span className="font-bold text-cabecera">
+                                                    {usuario.name}
                                                 </span>
+                                                {esYo && (
+                                                    <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-cabecera text-blanco">
+                                                        Tú
+                                                    </span>
+                                                )}
+                                                {usuario.es_premium && (
+                                                    <span
+                                                        title="Suscripción activa"
+                                                        className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 inline-flex items-center gap-1"
+                                                    >
+                                                        <Crown className="w-3 h-3" />
+                                                        Premium
+                                                    </span>
+                                                )}
+                                                {usuario.verificado && (
+                                                    <ShieldCheck
+                                                        className="w-3.5 h-3.5 text-emerald-600"
+                                                        title="Correo verificado"
+                                                    />
+                                                )}
                                             </div>
-                                        </td>
+                                            <span className="text-xs text-borde-oscuro/70">
+                                                {usuario.email}
+                                            </span>
+                                        </div>
+                                    </td>
 
-                                        <td className="py-3 px-4">
-                                            <select
-                                                value={usuario.rol === 'admin' ? 'administrador' : usuario.rol}
-                                                disabled={esYo}
-                                                onChange={(e) => cambiarRol(usuario, e.target.value)}
-                                                className="bg-fondo border border-borde-oscuro/20 rounded py-1 px-2 text-xs font-medium text-cabecera focus:outline-none focus:border-principal disabled:opacity-60 cursor-pointer"
-                                            >
-                                                <option value="pescador">Pescador</option>
-                                                <option value="negocio">Negocio</option>
-                                                <option value="administrador">Administrador</option>
-                                            </select>
-                                        </td>
+                                    <td className="w-[17%] py-3 px-4">
+                                        <select
+                                            value={usuario.rol === 'admin' ? 'administrador' : usuario.rol}
+                                            disabled={esYo}
+                                            onChange={(e) => cambiarRol(usuario, e.target.value)}
+                                            className="bg-fondo border border-borde-oscuro/20 rounded py-1 px-2 text-xs font-medium text-cabecera focus:outline-none focus:border-principal disabled:opacity-60 cursor-pointer"
+                                        >
+                                            <option value="pescador">Pescador</option>
+                                            <option value="negocio">Negocio</option>
+                                            <option value="administrador">Administrador</option>
+                                        </select>
+                                    </td>
 
-                                        <td className="py-3 px-4 text-xs text-borde-oscuro/80">
-                                            <span>{usuario.puntos_count} puntos</span>
-                                            {' · '}
-                                            <span>{usuario.capturas_count} capturas</span>
-                                            {usuario.anuncios_count > 0 && (
-                                                <span>{` · ${usuario.anuncios_count} anuncios`}</span>
-                                            )}
-                                        </td>
+                                    <td className="w-[25%] py-3 px-4 text-xs text-borde-oscuro/80">
+                                        <span>{usuario.puntos_count} puntos</span>
+                                        {' · '}
+                                        <span>{usuario.capturas_count} capturas</span>
+                                        {usuario.anuncios_count > 0 && (
+                                            <span>{` · ${usuario.anuncios_count} anuncios`}</span>
+                                        )}
+                                    </td>
 
-                                        <td className="py-3 px-4 text-xs text-borde-oscuro/70">
-                                            {usuario.fecha_registro || '—'}
-                                        </td>
+                                    <td className="w-[14%] py-3 px-4 text-xs text-borde-oscuro/70">
+                                        {usuario.fecha_registro || '—'}
+                                    </td>
 
-                                        <td className="py-3 px-4 text-right">
-                                            <button
-                                                type="button"
-                                                disabled={esYo}
-                                                onClick={() => setUsuarioAEliminar(usuario)}
-                                                title={esYo ? 'No puedes eliminar tu propia cuenta aquí' : 'Eliminar usuario'}
-                                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-alerta-borde text-alerta-borde hover:bg-alerta-fondo text-xs font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                                            >
-                                                <Trash2 className="w-3.5 h-3.5" />
-                                                Eliminar
-                                            </button>
-                                        </td>
-                                    </tr>
-                                );
-                            })
-                        ) : (
-                            <tr>
-                                <td colSpan="5" className="py-8 text-center text-borde-oscuro/60">
-                                    No se encontraron usuarios con esos criterios.
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
-            </div>
+                                    <td className="w-[16%] py-3 px-4 text-right">
+                                        <button
+                                            type="button"
+                                            disabled={esYo}
+                                            onClick={() => setUsuarioAEliminar(usuario)}
+                                            title={esYo ? 'No puedes eliminar tu propia cuenta aquí' : 'Eliminar usuario'}
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-alerta-borde text-alerta-borde hover:bg-alerta-fondo text-xs font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                                        >
+                                            <Trash2 className="w-3.5 h-3.5" />
+                                            Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            );
+                        })
+                    ) : (
+                        <tr className="table w-full table-fixed">
+                            <td colSpan="5" className="py-8 text-center text-borde-oscuro/60">
+                                No se encontraron usuarios con esos criterios.
+                            </td>
+                        </tr>
+                    )}
+                </tbody>
+            </table>
 
             <ModalConfirmacion
                 abierto={Boolean(usuarioAEliminar)}
@@ -180,9 +176,9 @@ export default function AdminUsuarios({ usuarios = [], usuarioActualId }) {
                 descripcion="Esta acción eliminará la cuenta permanentemente."
                 advertencia={
                     usuarioAEliminar &&
-                    (usuarioAEliminar.puntos_count > 0 ||
-                        usuarioAEliminar.capturas_count > 0 ||
-                        usuarioAEliminar.anuncios_count > 0)
+                        (usuarioAEliminar.puntos_count > 0 ||
+                            usuarioAEliminar.capturas_count > 0 ||
+                            usuarioAEliminar.anuncios_count > 0)
                         ? `También se eliminarán ${usuarioAEliminar.puntos_count} punto(s), ${usuarioAEliminar.capturas_count} captura(s) y ${usuarioAEliminar.anuncios_count} anuncio(s) junto con sus fotografías.`
                         : null
                 }
@@ -191,6 +187,6 @@ export default function AdminUsuarios({ usuarios = [], usuarioActualId }) {
                 onConfirmar={confirmarEliminacion}
                 onCancelar={() => setUsuarioAEliminar(null)}
             />
-        </div>
+        </section>
     );
 }

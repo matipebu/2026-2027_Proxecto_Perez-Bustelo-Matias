@@ -28,11 +28,14 @@ class CreateNewUser implements CreatesNewUsers
             'terms' => ['accepted'],
         ])->validate();
 
-        return User::create([
+        $user = new User([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],
-            'rol' => $input['tipo_cuenta'],
         ]);
+        $user->rol = $input['tipo_cuenta'];
+        $user->save();
+
+        return $user;
     }
 }
