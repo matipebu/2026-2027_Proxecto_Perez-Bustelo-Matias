@@ -157,9 +157,9 @@ Para poder desplegar la aplicación en un servidor sin instalar Node.js ni npm, 
 Cuando ya se dispone del archivo **`fisherman-produccion.zip`** compilado, **no es necesario instalar Node.js, ni npm, ni ejecutar `npm run build` en el servidor**. Los pasos para ponerlo en marcha en producción son:
 
 1. **Preparar el servidor:**
-   - Instalar **Nginx** (o Apache), **PHP-FPM** con las extensiones indicadas y **PostgreSQL + PostGIS** (`postgresql-16-postgis-3`).
+  - Instalar **Nginx** (o Apache), **PHP-FPM** (PHP `>= 8.4.1`) con las extensiones indicadas y **PostgreSQL + PostGIS** (`postgresql-16-postgis-3`).
 2. **Subir y descomprimir el paquete compilado:**
-   - Copiar `fisherman-produccion.zip` al servidor y descomprimirlo en la ruta de destino (por ejemplo `/var/www/fisherman`), comprobando que ya contiene `public/build/` y `vendor/` y asignando permisos de escritura en `storage/` y `bootstrap/cache/` al usuario del servidor web (`www-data`).
+  - Copiar `fisherman-produccion.zip` al servidor y descomprimirlo en la ruta de destino (por ejemplo `/var/www/fisherman`), comprobando que ya contiene `public/build/` y `vendor/` y asignando permisos de escritura en `storage/` y `bootstrap/cache/` al usuario del servidor web (`www-data`).
 3. **Crear la base de datos, el usuario y activar PostGIS:**
 
    ```bash
@@ -181,6 +181,7 @@ Cuando ya se dispone del archivo **`fisherman-produccion.zip`** compilado, **no 
    ```bash
    php artisan key:generate --force
    php artisan migrate --force
+   php artisan db:seed --force
    php artisan storage:link
    php artisan config:cache
    php artisan route:cache
@@ -189,6 +190,64 @@ Cuando ya se dispone del archivo **`fisherman-produccion.zip`** compilado, **no 
 
 6. **Configurar Nginx y HTTPS:**
    - Configurar el bloque del servidor apuntando la raíz (`root`) a la carpeta `/var/www/fisherman/public` y activar HTTPS con **Certbot**.
+
+#### 1.1.4- Despliegue en entorno local con Docker Compose 
+
+Si no se dispone de un servidor Linux, se puede levantar el proyecto compilado en local mediante **Docker Compose** usando este archivo `docker-compose.yml` de ejemplo:
+
+1. **Crear el archivo `docker-compose.yml` en la carpeta del proyecto descomprimido:**
+
+   ```yaml
+   services:
+     db:
+       image: postgis/postgis:16-3.4
+       environment:
+         POSTGRES_DB: fisherman
+         POSTGRES_USER: fisherman
+         POSTGRES_PASSWORD: CONTRASENA_SEGURA
+       ports:
+         - "5432:5432"
+       volumes:
+         - pgdata:/var/lib/postgresql/data
+
+     app:
+       image: serversideup/php:8.4-fpm-nginx
+       ports:
+         - "8080:8080"
+       volumes:
+         - ./:/var/www/html
+       environment:
+         NGINX_WEBROOT: /var/www/html/public
+       depends_on:
+         - db
+
+   volumes:
+     pgdata:
+   ```
+
+2. **Configurar el `.env` local:**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Definir `APP_URL=http://localhost:8080`, `DB_CONNECTION=pgsql`, `DB_HOST=db`, `DB_PORT=5432`, `DB_DATABASE=fisherman`, `DB_USERNAME=fisherman`, `DB_PASSWORD=CONTRASENA_SEGURA` y el resto de claves (`MAIL_*`, Stripe y `AEMET_API_KEY`).
+
+3. **Levantar los contenedores, inicializar la aplicación y optimizar las cachés:**
+
+   ```bash
+   docker compose up -d --pull always
+   docker compose exec app php artisan key:generate --force
+   docker compose exec app php artisan migrate --force
+   docker compose exec app php artisan db:seed --force
+   docker compose exec app php artisan storage:link
+   docker compose exec app php artisan config:cache
+   docker compose exec app php artisan route:cache
+   docker compose exec app php artisan view:cache
+   ```
+
+4. **Acceder a la aplicación:**
+   - Abrir `http://localhost:8080` en el navegador.
 
 ### 1.2- Administración del sistema
 

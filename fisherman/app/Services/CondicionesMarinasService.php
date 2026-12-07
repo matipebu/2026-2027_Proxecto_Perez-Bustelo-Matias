@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -75,20 +74,15 @@ class CondicionesMarinasService
      */
     private function obtenerTiempo(float $lat, float $lng, int $diasPermitidos): ?array
     {
-        $latKey = number_format($lat, 2, '.', '');
-        $lngKey = number_format($lng, 2, '.', '');
-
-        $json = Cache::remember("meteo:forecast:v2:{$latKey}:{$lngKey}:{$diasPermitidos}", now()->addMinutes(30), function () use ($lat, $lng, $diasPermitidos) {
-            return $this->getJson(self::OPEN_METEO_FORECAST, [
-                'latitude'      => $lat,
-                'longitude'     => $lng,
-                'current'       => 'temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code',
-                'hourly'        => 'precipitation_probability',
-                'daily'         => 'weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_probability_max',
-                'timezone'      => 'Europe/Madrid',
-                'forecast_days' => $diasPermitidos,
-            ]);
-        });
+        $json = $this->getJson(self::OPEN_METEO_FORECAST, [
+            'latitude'      => $lat,
+            'longitude'     => $lng,
+            'current'       => 'temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code',
+            'hourly'        => 'precipitation_probability',
+            'daily'         => 'weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_probability_max',
+            'timezone'      => 'Europe/Madrid',
+            'forecast_days' => $diasPermitidos,
+        ]);
 
         if (! is_array($json) || ! isset($json['current'])) {
             return null;
@@ -134,19 +128,14 @@ class CondicionesMarinasService
      */
     private function obtenerOleaje(float $lat, float $lng, int $diasPermitidos): ?array
     {
-        $latKey = number_format($lat, 2, '.', '');
-        $lngKey = number_format($lng, 2, '.', '');
-
-        $json = Cache::remember("meteo:marine:{$latKey}:{$lngKey}:{$diasPermitidos}", now()->addMinutes(30), function () use ($lat, $lng, $diasPermitidos) {
-            return $this->getJson(self::OPEN_METEO_MARINE, [
-                'latitude'      => $lat,
-                'longitude'     => $lng,
-                'current'       => 'wave_height,wave_direction,wave_period,sea_surface_temperature',
-                'daily'         => 'wave_height_max,wave_period_max',
-                'timezone'      => 'Europe/Madrid',
-                'forecast_days' => $diasPermitidos,
-            ]);
-        });
+        $json = $this->getJson(self::OPEN_METEO_MARINE, [
+            'latitude'      => $lat,
+            'longitude'     => $lng,
+            'current'       => 'wave_height,wave_direction,wave_period,sea_surface_temperature',
+            'daily'         => 'wave_height_max,wave_period_max',
+            'timezone'      => 'Europe/Madrid',
+            'forecast_days' => $diasPermitidos,
+        ]);
 
         if (! is_array($json) || ! isset($json['current'])) {
             return null;
@@ -188,43 +177,15 @@ class CondicionesMarinasService
         $fechaIso = $fecha->format('Y-m-d');
         $fechaCompacta = $fecha->format('Ymd');
 
-        $cacheKey = "ideihm:marea:v2:{$idPuerto}:{$fechaCompacta}";
-        $respuesta = Cache::get($cacheKey);
-        if (! is_array($respuesta)) {
-            $respuesta = $this->getJson(self::IDEIHM_BASE, [
-                'request' => 'gettide',
-                'id'      => $idPuerto,
-                'format'  => 'json',
-                'date'    => $fechaCompacta,
-            ], 8);
-            if (is_array($respuesta)) {
-                Cache::put($cacheKey, $respuesta, now()->addHours(6));
-            }
-        }
+        $respuesta = $this->getJson(self::IDEIHM_BASE, [
+            'request' => 'gettide',
+            'id'      => $idPuerto,
+            'format'  => 'json',
+            'date'    => $fechaCompacta,
+        ], 8);
 
         $mareasNode = $respuesta['mareas'] ?? $respuesta;
         $datosDia = $this->extraerMareasDia($mareasNode, $fechaIso);
-
-        // Respaldo mensual si la consulta por día concreto no devolvió datos
-        if (! is_array($datosDia)) {
-            $mes = $fecha->format('Ym');
-            $cacheMesKey = "ideihm:marea:mes:v2:{$idPuerto}:{$mes}";
-            $respMes = Cache::get($cacheMesKey);
-            if (! is_array($respMes)) {
-                $respMes = $this->getJson(self::IDEIHM_BASE, [
-                    'request' => 'gettide',
-                    'id'      => $idPuerto,
-                    'format'  => 'json',
-                    'month'   => $mes,
-                ], 8);
-                if (is_array($respMes)) {
-                    Cache::put($cacheMesKey, $respMes, now()->addHours(12));
-                }
-            }
-
-            $mareasNode = $respMes['mareas'] ?? $respMes;
-            $datosDia = $this->extraerMareasDia($mareasNode, $fechaIso);
-        }
 
         if (! is_array($datosDia)) {
             return null;
@@ -236,9 +197,6 @@ class CondicionesMarinasService
 
         $eventos = [];
         foreach ($datosDia as $evento) {
-            if (! is_array($evento) || empty($evento['hora']) || empty($evento['tipo'])) {
-                continue;
-            }
 
             $altura = isset($evento['altura'])
                 ? number_format((float) str_replace(',', '.', (string) $evento['altura']), 2, ',', '')
@@ -263,18 +221,11 @@ class CondicionesMarinasService
      */
     private function buscarEstacionMareaCercana(float $lat, float $lng): ?array
     {
-        $cacheKey = 'ideihm:estaciones:v2';
-        $estaciones = Cache::get($cacheKey);
-        if (! is_array($estaciones) || $estaciones === []) {
-            $lista = $this->getJson(self::IDEIHM_BASE, [
-                'request' => 'getlist',
-                'format'  => 'json',
-            ], 8);
-            $estaciones = is_array($lista) ? $this->extraerEstacionesRecursivo($lista) : [];
-            if ($estaciones !== []) {
-                Cache::put($cacheKey, $estaciones, now()->addDays(7));
-            }
-        }
+        $lista = $this->getJson(self::IDEIHM_BASE, [
+            'request' => 'getlist',
+            'format'  => 'json',
+        ], 8);
+        $estaciones = is_array($lista) ? $this->extraerEstacionesRecursivo($lista) : [];
 
         $mejor = null;
         $mejorDist = PHP_FLOAT_MAX;
@@ -411,6 +362,7 @@ class CondicionesMarinasService
         return $resultado;
     }
 
+    //Formula Harvesine
     private function distanciaKm(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
         $dLat = deg2rad($lat2 - $lat1);

@@ -1,39 +1,22 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { ArrowDown, ArrowUp, CloudRain, Droplets, Gauge, Loader2, Waves, } from 'lucide-react';
 import { ajax } from '@/lib/ajax';
 
-const cacheCondiciones = new Map();
-
-export default function PanelDetallePunto({
-    punto,
-    onCerrar,
-    onEditar,
-    onEliminar,
-}) {
+export default function PanelDetallePunto({punto,onCerrar,onEditar,onEliminar,})
+{   //Obtenemos latitud y longitud del punto
     const lat = punto.coords?.[0];
     const lng = punto.coords?.[1];
-    const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
-    const claveCache = `${punto.id}:${lat ?? ''}:${lng ?? ''}:${fechaSeleccionada ?? 'hoy'}`;
 
-    const [condiciones, setCondiciones] = useState(
-        () => cacheCondiciones.get(claveCache) ?? null,
-    );
-    const [cargando, setCargando] = useState(
-        () => !cacheCondiciones.has(claveCache),
-    );
+    //Declaramos estados
+    const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
+    const [condiciones, setCondiciones] = useState(null);
+    const [cargando, setCargando] = useState(true);
     const [errorCarga, setErrorCarga] = useState(false);
 
+    //Carga mediante ajax la peticion de información de tiempo, mareas, si se cambia algun dato como el id del punto lat, lang o fecha seleccionada se vuelve a ejecutar
     useEffect(() => {
         let cancelado = false;
-
-        const enCache = cacheCondiciones.get(claveCache);
-        if (enCache) {
-            setCondiciones(enCache);
-            setCargando(false);
-            setErrorCarga(false);
-            return;
-        }
 
         async function cargarCondiciones() {
             setCargando(true);
@@ -49,7 +32,6 @@ export default function PanelDetallePunto({
             if (cancelado) return;
 
             if (res.ok && res.data) {
-                cacheCondiciones.set(claveCache, res.data);
                 setCondiciones(res.data);
             } else {
                 setErrorCarga(true);
@@ -57,35 +39,33 @@ export default function PanelDetallePunto({
             setCargando(false);
         }
 
-        void cargarCondiciones();
+        cargarCondiciones();
 
         return () => {
             cancelado = true;
         };
-    }, [punto.id, claveCache, fechaSeleccionada]);
+    }, [punto.id, lat, lng, fechaSeleccionada]);
 
+    //Condiciones del dia actual seleccionado
     const actual = condiciones?.actual;
     const mareas = condiciones?.mareas;
     const previsionDias = condiciones?.prevision_dias ?? [];
     const fechaActiva = fechaSeleccionada || condiciones?.fecha_activa;
     const diaActivo =
-        previsionDias.find((d) => d.fecha === fechaActiva) ||
-        previsionDias[0] ||
-        null;
+        previsionDias.find((d) => d.fecha === fechaActiva) || previsionDias[0] || null;
     const esHoy =
         !fechaSeleccionada || fechaSeleccionada === previsionDias[0]?.fecha;
     const datos = esHoy ? actual : diaActivo;
 
+    //Fuentes a poner obligatorias
     const fuentes = [
         condiciones?.fuentes?.tiempo,
         condiciones?.fuentes?.mareas,
         condiciones?.fuentes?.oleaje,
-    ]
-        .filter(Boolean)
-        .join(' · ');
+    ].filter(Boolean).join(' · ');
 
     return (
-        <article className="relative flex h-full scrollbar-thin flex-col gap-5 overflow-y-auto p-1">
+        <section className="relative flex h-full scrollbar-thin flex-col gap-5 overflow-y-auto p-1">
             <button
                 type="button"
                 onClick={onCerrar}
@@ -111,23 +91,16 @@ export default function PanelDetallePunto({
                                 ? actual?.estado_cielo
                                 : diaActivo?.estado_cielo,
                             actual?.municipio,
-                        ]
-                            .filter(Boolean)
-                            .join(' · ')}
+                        ].filter(Boolean).join(' · ')}
                     </p>
                 )}
             </div>
 
             {cargando && !condiciones ? (
-                <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2 rounded border border-principal/20 bg-principal/5 px-3 py-2.5 text-xs font-medium text-cabecera">
+                <span className="flex flex-col gap-3 items-center  rounded border border-principal/20 bg-principal/5 px-3 py-2.5 text-xs font-medium text-cabecera">
                         <Loader2 className="h-4 w-4 shrink-0 animate-spin text-principal" />
-                        <span>Cargando mareas y tiempo...</span>
-                    </div>
-                    <div className="h-24 animate-pulse rounded bg-borde-oscuro/10" />
-                    <div className="h-20 animate-pulse rounded bg-borde-oscuro/10" />
-                    <div className="h-16 animate-pulse rounded bg-borde-oscuro/10" />
-                </div>
+                        <p>Cargando mareas y tiempo...</p>
+                </span>
             ) : errorCarga && !condiciones ? (
                 <p className="m-0 rounded border border-alerta-borde/30 bg-alerta-fondo p-3 text-xs text-alerta-borde">
                     No se pudieron cargar los datos de mareas y tiempo en este
@@ -139,7 +112,7 @@ export default function PanelDetallePunto({
                     {previsionDias.length > 0 && (
                         <div className="flex flex-col gap-2">
                             <div className="flex items-center justify-between gap-2">
-                                <h3 className="m-0 text-sm font-bold text-cabecera">
+                               <h3 className="m-0 text-sm font-bold text-cabecera">
                                     Previsión (
                                     {condiciones?.es_premium
                                         ? '7 días'
@@ -155,55 +128,63 @@ export default function PanelDetallePunto({
                                     </Link>
                                 )}
                             </div>
-
-                            <div className="flex scrollbar-thin gap-1.5 overflow-x-auto pb-1">
+            
+                            <ul className="m-0 flex list-none scrollbar-thin gap-1.5 overflow-x-auto p-0 pb-1">
                                 {previsionDias.map((dia) => {
                                     const activo = dia.fecha === fechaActiva;
                                     return (
-                                        <button
+                                        <li
                                             key={dia.fecha}
-                                            type="button"
-                                            onClick={() =>
-                                                setFechaSeleccionada(dia.fecha)
-                                            }
-                                            className={`flex min-w-17 shrink-0 cursor-pointer flex-col items-center gap-0.5 rounded border px-2 py-1.5 text-center transition-colors ${activo
-                                                    ? 'border-principal bg-principal text-blanco shadow-sm'
-                                                    : 'border-borde-oscuro/15 bg-blanco text-cabecera hover:bg-principal/10'
-                                                }`}
+                                            className="shrink-0"
                                         >
-                                            <span className="text-[11px] font-bold">
-                                                {dia.etiqueta}
-                                            </span>
-                                            <span className="text-[11px]">
-                                                {dia.temp_max != null
-                                                    ? `${dia.temp_max}º`
-                                                    : '—'}
-                                                <span
-                                                    className={
-                                                        activo
-                                                            ? 'text-blanco/80'
-                                                            : 'text-borde-oscuro/60'
-                                                    }
-                                                >
-                                                    {dia.temp_min != null
-                                                        ? `/${dia.temp_min}º`
-                                                        : ''}
-                                                </span>
-                                            </span>
-                                            {dia.olas_max != null && (
-                                                <span
-                                                    className={`text-[10px] ${activo
-                                                            ? 'text-blanco/90'
-                                                            : 'text-principal'
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setFechaSeleccionada(
+                                                        dia.fecha,
+                                                    )
+                                                }
+                                                className={`flex min-w-17 cursor-pointer flex-col items-center gap-0.5 rounded border px-2 py-1.5 text-center transition-colors ${
+                                                    activo
+                                                        ? 'border-principal bg-principal text-blanco shadow-sm'
+                                                        : 'border-borde-oscuro/15 bg-blanco text-cabecera hover:bg-principal/10'
+                                                }`}
+                                            >
+                                                <p className="text-[11px] font-bold">
+                                                    {dia.etiqueta}
+                                                </p>
+                                                <p className="text-[11px]">
+                                                    {dia.temp_max != null
+                                                        ? `${dia.temp_max}º`
+                                                        : '—'}
+                                                    <span
+                                                        className={
+                                                            activo
+                                                                ? 'text-blanco/80'
+                                                                : 'text-borde-oscuro/60'
+                                                        }
+                                                    >
+                                                        {dia.temp_min != null
+                                                            ? `/${dia.temp_min}º`
+                                                            : ''}
+                                                    </span>
+                                                </p>
+                                                {dia.olas_max != null && (
+                                                    <p
+                                                        className={`text-[10px] ${
+                                                            activo
+                                                                ? 'text-blanco/90'
+                                                                : 'text-principal'
                                                         }`}
-                                                >
-                                                    {dia.olas_max}m
-                                                </span>
-                                            )}
-                                        </button>
+                                                    >
+                                                        {dia.olas_max}m
+                                                    </p>
+                                                )}
+                                            </button>
+                                        </li>
                                     );
                                 })}
-                            </div>
+                            </ul>
                         </div>
                     )}
 
@@ -256,8 +237,8 @@ export default function PanelDetallePunto({
                                 : `Previsión (${diaActivo?.etiqueta})`}
                         </h3>
 
-                        <div className="flex w-full gap-2">
-                            <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
+                        <ul className="m-0 flex w-full list-none gap-2 p-0">
+                            <li className="flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
                                     {esHoy
                                         ? actual?.temperatura != null
@@ -270,8 +251,8 @@ export default function PanelDetallePunto({
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
                                     {esHoy ? 'Temperatura' : 'Mín / Máx'}
                                 </span>
-                            </p>
-                            <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
+                            </li>
+                            <li className="flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
                                     {datos?.viento_velocidad != null
                                         ? `${datos.viento_direccion ?? ''} ${datos.viento_velocidad}`.trim()
@@ -280,8 +261,8 @@ export default function PanelDetallePunto({
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
                                     Viento km/h
                                 </span>
-                            </p>
-                            <p className="m-0 flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
+                            </li>
+                            <li className="flex flex-1 flex-col items-center justify-center rounded bg-[#f5e6e1] p-2">
                                 <span className="text-lg leading-none font-bold text-cabecera">
                                     {(datos?.olas_altura ?? datos?.olas_max) !=
                                     null
@@ -291,56 +272,56 @@ export default function PanelDetallePunto({
                                 <span className="mt-1 text-center text-[10px] text-borde-oscuro uppercase">
                                     {`Olas${esHoy ? '' : ' máx'}${datos?.olas_periodo != null ? ` · ${datos.olas_periodo}s` : ''}${esHoy && actual?.olas_direccion ? ` ${actual.olas_direccion}` : ''}`}
                                 </span>
-                            </p>
-                        </div>
+                            </li>
+                        </ul>
 
                         {/* Indicadores extra útiles para la pesca */}
-                        <div className="grid grid-cols-2 gap-2 text-xs">
-                            <div className="flex items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
+                        <ul className="m-0 flex list-none flex-wrap gap-2 p-0 text-xs">
+                            <li className="flex flex-1 basis-[calc(50%-0.25rem)] items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
                                 <span className="flex items-center gap-1.5 text-borde-oscuro/75">
                                     <Waves className="h-3.5 w-3.5 text-principal" />
                                     Agua
                                 </span>
-                                <span className="font-bold text-cabecera">
+                                <p className="font-bold text-cabecera">
                                     {actual?.agua_temperatura != null
                                         ? `${actual.agua_temperatura} ºC`
                                         : '—'}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
+                                </p>
+                            </li>
+                            <li className="flex flex-1 basis-[calc(50%-0.25rem)] items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
                                 <span className="flex items-center gap-1.5 text-borde-oscuro/75">
                                     <Gauge className="h-3.5 w-3.5 text-principal" />
                                     Presión
                                 </span>
-                                <span className="font-bold text-cabecera">
+                                <p className="font-bold text-cabecera">
                                     {actual?.presion != null
                                         ? `${actual.presion} hPa`
                                         : '—'}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
+                                </p>
+                            </li>
+                            <li className="flex flex-1 basis-[calc(50%-0.25rem)] items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
                                 <span className="flex items-center gap-1.5 text-borde-oscuro/75">
                                     <Droplets className="h-3.5 w-3.5 text-principal" />
                                     Humedad
                                 </span>
-                                <span className="font-bold text-cabecera">
+                                <p className="font-bold text-cabecera">
                                     {actual?.humedad != null
                                         ? `${actual.humedad} %`
                                         : '—'}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
+                                </p>
+                            </li>
+                            <li className="flex flex-1 basis-[calc(50%-0.25rem)] items-center justify-between rounded border border-borde-oscuro/10 bg-blanco px-2.5 py-1.5">
                                 <span className="flex items-center gap-1.5 text-borde-oscuro/75">
                                     <CloudRain className="h-3.5 w-3.5 text-principal" />
                                     Lluvia
                                 </span>
-                                <span className="font-bold text-cabecera">
+                                <p className="font-bold text-cabecera">
                                     {datos?.lluvia_prob != null
                                         ? `${datos.lluvia_prob} %`
                                         : '—'}
-                                </span>
-                            </div>
-                        </div>
+                                </p>
+                            </li>
+                        </ul>
 
                         {esHoy && actual?.racha_max != null && (
                             <p className="m-0 text-[11px] text-borde-oscuro/80">
@@ -361,34 +342,51 @@ export default function PanelDetallePunto({
                 </>
             )}
 
-            <div className="m-0 mt-auto flex flex-col gap-2.5 p-0 pt-2">
-                <button
-                    type="button"
-                    onClick={() => onEditar(punto)}
-                    className="w-full cursor-pointer rounded border-none bg-principal py-2.5 text-center text-sm font-medium text-blanco shadow-sm transition-colors hover:bg-cabecera"
-                >
-                    Editar punto
-                </button>
-                <Link
-                    href={`/capturas/crear?punto=${punto.id}`}
-                    className="w-full rounded bg-cabecera py-2.5 text-center text-sm font-medium text-blanco shadow-sm transition-colors hover:bg-principal"
-                >
-                    Añadir Captura
-                </Link>
-                <Link
-                    href={`/capturas?punto=${punto.id}`}
-                    className="w-full rounded border-2 border-cabecera bg-transparent py-2 text-center text-sm font-medium text-cabecera transition-colors hover:bg-cabecera/5"
-                >
-                    Ver capturas
-                </Link>
-                <button
-                    type="button"
-                    onClick={() => onEliminar(punto)}
-                    className="w-full cursor-pointer rounded border-2 border-alerta-borde bg-transparent py-2 text-center text-sm font-bold text-alerta-borde transition-colors hover:bg-alerta-fondo"
-                >
-                    Eliminar punto
-                </button>
-            </div>
-        </article>
+            <ul className="m-0 mt-auto flex list-none flex-col gap-2.5 p-0 pt-2">
+                <li className="w-full">
+                    <button
+                        type="button"
+                        onClick={() => onEditar(punto)}
+                        className="w-full cursor-pointer rounded border-none bg-principal py-2.5 text-center text-sm font-medium text-blanco shadow-sm transition-colors hover:bg-cabecera"
+                    >
+                        Editar punto
+                    </button>
+                </li>
+                <li className="w-full">
+                    <Link
+                        href={`/capturas/crear?punto=${punto.id}`}
+                        className="block w-full rounded bg-cabecera py-2.5 text-center text-sm font-medium text-blanco shadow-sm transition-colors hover:bg-principal"
+                    >
+                        Añadir Captura
+                    </Link>
+                </li>
+                <li className="w-full">
+                    <Link
+                        href={`/capturas?punto=${punto.id}`}
+                        className="block w-full rounded border-2 border-cabecera bg-transparent py-2 text-center text-sm font-medium text-cabecera transition-colors hover:bg-cabecera/5"
+                    >
+                        Ver capturas
+                    </Link>
+                </li>
+                <li className="w-full">
+                    <button
+                        type="button"
+                        onClick={() => onEliminar(punto)}
+                        className="w-full cursor-pointer rounded border-2 border-alerta-borde bg-transparent py-2 text-center text-sm font-bold text-alerta-borde transition-colors hover:bg-alerta-fondo"
+                    >
+                        Eliminar punto
+                    </button>
+                </li>
+            </ul>
+<span>
+    <p></p>
+    <p></p>
+</span>
+
+<p>
+    <span></span>
+    <span></span>
+</p>
+        </section>
     );
 }
