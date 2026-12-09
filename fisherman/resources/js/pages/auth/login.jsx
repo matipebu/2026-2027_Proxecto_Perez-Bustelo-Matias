@@ -1,16 +1,28 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import Button from '@/components/comunes/Button';
+import {comprobarEmail,comprobarRequerido,mostrarErroresServidor,validarFormulario} from '@/lib/validacion';
+
+const loginFields = [
+    { name: 'email', fn: comprobarEmail },
+    {
+        name: 'password',
+        fn: comprobarRequerido('Introduce tu contraseña.'),
+    },
+];
 
 export default function Login({ status }) {
-    const { data, setData, post, processing, errors } = useForm({
-        email: '',
-        password: '',
-        remember: false,
-    });
+    const { data, setData, post, processing, clearErrors } = useForm({
+            email: '',
+            password: '',
+            remember: false,
+        });
 
     const submit = (e) => {
         e.preventDefault();
-        post('/login');
+        if (!validarFormulario(loginFields, data, clearErrors)) return;
+        post('/login', {
+            onError: (errs) => mostrarErroresServidor(errs),
+        });
     };
 
     return (
@@ -27,7 +39,7 @@ export default function Login({ status }) {
                          
                     </div>
 
-                    <form onSubmit={submit} className="flex flex-col gap-5 w-full">
+                    <form onSubmit={submit} noValidate className="flex flex-col gap-5 w-full">
                         <fieldset className="flex flex-col gap-4 border-none p-0 m-0">
                             <legend className="sr-only">Credenciales de acceso</legend>
 
@@ -42,7 +54,6 @@ export default function Login({ status }) {
                                     className="border border-cabecera/20 rounded-lg p-3 text-sm bg-white/90 focus:outline-none focus:border-cabecera focus:ring-1 focus:ring-cabecera font-normal text-borde-oscuro"
                                     required
                                 />
-                                {errors.email && <span className="text-alerta-borde text-xs font-normal">{errors.email}</span>}
                             </label>
 
                             <label className="flex flex-col gap-1.5 text-cabecera font-bold text-sm">
@@ -56,7 +67,6 @@ export default function Login({ status }) {
                                     className="border border-cabecera/20 rounded-lg p-3 text-sm bg-white/90 focus:outline-none focus:border-cabecera focus:ring-1 focus:ring-cabecera font-normal text-borde-oscuro"
                                     required
                                 />
-                                {errors.password && <span className="text-alerta-borde text-xs font-normal">{errors.password}</span>}
                             </label>
                         </fieldset>
 

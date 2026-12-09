@@ -2,11 +2,41 @@ import React, { useEffect, useState } from 'react';
 import { Head, useForm, Link } from '@inertiajs/react';
 import MainLayout from '@/layouts/mainLayout';
 import Button from '@/components/comunes/Button';
+import {comprobarRequerido,crearValidador,mostrarErroresServidor,validarFormulario} from '@/lib/validacion';
+
+const capturaFields = [
+    {
+        name: 'punto_id',
+        fn: comprobarRequerido('Selecciona un punto de pesca.'),
+    },
+    {
+        name: 'especie',
+        fn: comprobarRequerido('Introduce la especie capturada.'),
+    },
+    {
+        name: 'peso',
+        fn: crearValidador(
+            (v) => v === '' || v === null || Number(v) >= 0,
+            'El peso no puede ser negativo.',
+        ),
+    },
+    {
+        name: 'tamano',
+        fn: crearValidador(
+            (v) => v === '' || v === null || Number(v) >= 0,
+            'El tamaño no puede ser negativo.',
+        ),
+    },
+    {
+        name: 'fecha',
+        fn: comprobarRequerido('Selecciona la fecha de captura.'),
+    },
+];
 
 export default function FormularioCaptura({ puntos = [], puntoId = null, captura = null }) {
     const isEditing = Boolean(captura);
 
-    const { data, setData, post, processing, errors } = useForm({
+    const { data, setData, post, processing, clearErrors } = useForm({
         _method: isEditing ? 'put' : 'post',
         punto_id: captura?.punto_id || puntoId || (puntos[0]?.id ?? ''),
         especie: captura?.especie || '',
@@ -16,6 +46,7 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
         imagen: null,
     });
 
+    //Preview a la hora de subir una imagen
     const [previewUrl, setPreviewUrl] = useState(null);
 
     useEffect(() => {
@@ -34,10 +65,17 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
 
     const submit = (e) => {
         e.preventDefault();
+        if (!validarFormulario(capturaFields, data, clearErrors)) return;
         if (isEditing) {
-            post(`/capturas/${captura.id}`, { forceFormData: true });
+            post(`/capturas/${captura.id}`, {
+                forceFormData: true,
+                onError: mostrarErroresServidor,
+            });
         } else {
-            post('/capturas', { forceFormData: true });
+            post('/capturas', {
+                forceFormData: true,
+                onError: mostrarErroresServidor,
+            });
         }
     };
 
@@ -80,7 +118,7 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
             </div>
 
             {/* Formulario de dos columnas */}
-            <form id="form-captura" onSubmit={submit} className="flex flex-col lg:flex-row gap-6 w-full m-0 p-0">
+            <form id="form-captura" onSubmit={submit} noValidate className="flex flex-col lg:flex-row gap-6 w-full m-0 p-0">
                 
                 {/* Columna Izquierda: Datos */}
                 <fieldset className="flex flex-col gap-4 flex-1 bg-blanco p-6 rounded-md border border-borde-oscuro/10 shadow-sm m-0 min-w-0">
@@ -103,7 +141,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                                 </option>
                             ))}
                         </select>
-                        {errors.punto_id && <span className="text-xs text-red-500">{errors.punto_id}</span>}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -132,7 +169,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                             <option value="Lenguado" />
                             <option value="Xarda / Caballa" />
                         </datalist>
-                        {errors.especie && <span className="text-xs text-red-500">{errors.especie}</span>}
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
@@ -149,7 +185,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                                 onChange={e => setData('peso', e.target.value)}
                                 className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
                             />
-                            {errors.peso && <span className="text-xs text-red-500">{errors.peso}</span>}
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <label htmlFor="tamano" className="text-xs font-bold text-cabecera">
@@ -164,7 +199,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                                 onChange={e => setData('tamano', e.target.value)}
                                 className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
                             />
-                            {errors.tamano && <span className="text-xs text-red-500">{errors.tamano}</span>}
                         </div>
                     </div>
 
@@ -180,7 +214,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                             className="bg-blanco border border-borde-oscuro/40 rounded py-2.5 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-cabecera"
                             required
                         />
-                        {errors.fecha && <span className="text-xs text-red-500">{errors.fecha}</span>}
                     </div>
 
                 </fieldset>
@@ -225,7 +258,6 @@ export default function FormularioCaptura({ puntos = [], puntoId = null, captura
                             JPG, PNG o WebP · máximo 2 MB
                         </small>
                     </label>
-                    {errors.imagen && <span className="text-xs text-red-500">{errors.imagen}</span>}
                 </fieldset>
 
             </form>

@@ -5,6 +5,26 @@ import { toast } from 'sonner';
 import MainLayout from '@/layouts/mainLayout';
 import { ModalConfirmacion } from '@/components/comunes/Modales';
 import SelectorUbicacionNegocio from '@/components/negocios/SelectorUbicacionNegocio';
+import {
+    comprobarRequerido,
+    crearValidador,
+    mostrarErroresServidor,
+    validarFormulario,
+} from '@/lib/validacion';
+
+const negocioFields = [
+    {
+        name: 'nombre_negocio',
+        fn: comprobarRequerido('Introduce el nombre del negocio.'),
+    },
+    {
+        name: 'lat',
+        fn: crearValidador(
+            (v) => v !== '' && v !== null && !Number.isNaN(Number(v)),
+            'Sitúa tu negocio en el mapa.',
+        ),
+    },
+];
 
 const CATEGORIAS_SUGERIDAS = [
     'Cebo vivo',
@@ -103,6 +123,7 @@ export default function NegociosIndex({ anuncios = [] }) {
 
     const guardarAnuncio = (e) => {
         e.preventDefault();
+        if (!validarFormulario(negocioFields, data, clearErrors)) return;
 
         const url = anuncioEditando ? `/negocios/${anuncioEditando.id}` : '/negocios';
 
@@ -112,6 +133,7 @@ export default function NegociosIndex({ anuncios = [] }) {
             onSuccess: () => {
                 setMostrandoFormulario(false);
             },
+            onError: mostrarErroresServidor,
         });
     };
 
@@ -259,6 +281,7 @@ export default function NegociosIndex({ anuncios = [] }) {
             {mostrandoFormulario && (
                 <form
                     onSubmit={guardarAnuncio}
+                    noValidate
                     className="bg-blanco rounded-xl border border-borde-oscuro/10 shadow-sm p-5 md:p-6 flex flex-col gap-6"
                 >
                     <div className="flex items-center justify-between gap-3 border-b border-borde-oscuro/10 pb-3">
@@ -301,9 +324,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                         className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
                                         required
                                     />
-                                    {errors.nombre_negocio && (
-                                        <span className="text-xs text-red-600">{errors.nombre_negocio}</span>
-                                    )}
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
@@ -319,9 +339,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                         <option value="basico">Básico (30 € / mes)</option>
                                         <option value="destacado">Destacado (100 € / mes)</option>
                                     </select>
-                                    {errors.tipo_paquete && (
-                                        <span className="text-xs text-red-600">{errors.tipo_paquete}</span>
-                                    )}
                                 </div>
                             </div>
 
@@ -338,9 +355,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                         placeholder="986 00 00 00"
                                         className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
                                     />
-                                    {errors.telefono && (
-                                        <span className="text-xs text-red-600">{errors.telefono}</span>
-                                    )}
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
@@ -355,9 +369,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                         placeholder="https://www.mitienda.es"
                                         className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
                                     />
-                                    {errors.web && (
-                                        <span className="text-xs text-red-600">{errors.web}</span>
-                                    )}
                                 </div>
                             </div>
 
@@ -373,9 +384,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                     placeholder="Lunes a sábado de 9:30 a 20:00"
                                     className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
                                 />
-                                {errors.horario && (
-                                    <span className="text-xs text-red-600">{errors.horario}</span>
-                                )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
@@ -390,9 +398,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                     placeholder="10 % de descuento en cebo vivo mostrando la app"
                                     className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal"
                                 />
-                                {errors.oferta && (
-                                    <span className="text-xs text-red-600">{errors.oferta}</span>
-                                )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
@@ -407,9 +412,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                     placeholder="Venta de material para pesca desde costa y embarcación..."
                                     className="bg-fondo border border-borde-oscuro/20 rounded py-2 px-3 text-sm text-borde-oscuro focus:outline-none focus:border-principal resize-none"
                                 />
-                                {errors.descripcion && (
-                                    <span className="text-xs text-red-600">{errors.descripcion}</span>
-                                )}
                             </div>
 
                             {/* Categorías */}
@@ -479,9 +481,6 @@ export default function NegociosIndex({ anuncios = [] }) {
                                         alt="Vista previa del negocio"
                                         className="mt-1 h-28 w-48 object-cover rounded border border-borde-oscuro/15"
                                     />
-                                )}
-                                {errors.imagen && (
-                                    <span className="text-xs text-red-600">{errors.imagen}</span>
                                 )}
                             </div>
                         </fieldset>

@@ -1,19 +1,46 @@
 import { Head, Link, useForm } from "@inertiajs/react";
 import Button from "@/components/comunes/Button";
+import {comprobarEmail,comprobarMinimo,comprobarNombre,crearValidador,mostrarErroresServidor,validarFormulario} from "@/lib/validacion";
+
+const registerFields = [
+    { name: "name", fn: comprobarNombre },
+    { name: "email", fn: comprobarEmail },
+    {name: "password",fn: comprobarMinimo(8, "La contraseña debe tener al menos 8 caracteres.")},
+
+    {name: "password_confirmation",
+    fn: crearValidador(
+            (valor, data) => valor === data.password && valor.length > 0,
+            "Las contraseñas no coinciden.",
+        ),
+    },
+    
+    {
+        name: "terms",
+        fn: crearValidador(
+            (valor) => Boolean(valor),
+            "Debes aceptar la Política de Privacidad y el Aviso Legal.",
+        ),
+    },
+];
 
 export default function Register() {
-    const { data, setData, post, processing, errors } = useForm({
-        name: "",
-        email: "",
-        password: "",
-        password_confirmation: "",
-        tipo_cuenta: "pescador",
-        terms: false,
-    });
+    const { data, setData, post, processing, clearErrors } = useForm({
+            name: "",
+            email: "",
+            password: "",
+            password_confirmation: "",
+            tipo_cuenta: "pescador",
+            terms: false,
+        });
 
     const submit = (e) => {
         e.preventDefault();
-        post("/register");
+        if (!validarFormulario(registerFields, data, clearErrors)) {
+            return;
+        }
+        post("/register", {
+            onError: (errs) => mostrarErroresServidor(errs),
+        });
     };
 
     return (
@@ -30,7 +57,7 @@ export default function Register() {
                         </p>
                     </div>
 
-                    <form onSubmit={submit} className="flex flex-col gap-3 w-full">
+                    <form onSubmit={submit} noValidate className="flex flex-col gap-3 w-full">
                         <fieldset className="flex flex-col gap-3 border-none p-0 m-0">
                             <legend className="sr-only">Datos de usuario</legend>
 
@@ -45,7 +72,6 @@ export default function Register() {
                                     className="border border-cabecera/20 rounded-lg p-2 text-sm bg-white/90 focus:outline-none focus:border-cabecera focus:ring-1 focus:ring-cabecera font-normal text-borde-oscuro"
                                     required
                                 />
-                                {errors.name && <span className="text-alerta-borde text-xs font-normal">{errors.name}</span>}
                             </label>
 
                             <label className="flex flex-col gap-1 text-cabecera font-bold text-sm">
@@ -59,7 +85,6 @@ export default function Register() {
                                     className="border border-cabecera/20 rounded-lg p-2 text-sm bg-white/90 focus:outline-none focus:border-cabecera focus:ring-1 focus:ring-cabecera font-normal text-borde-oscuro"
                                     required
                                 />
-                                {errors.email && <span className="text-alerta-borde text-xs font-normal">{errors.email}</span>}
                             </label>
 
                             <label className="flex flex-col gap-1 text-cabecera font-bold text-sm">
@@ -73,7 +98,6 @@ export default function Register() {
                                     className="border border-cabecera/20 rounded-lg p-2 text-sm bg-white/90 focus:outline-none focus:border-cabecera focus:ring-1 focus:ring-cabecera font-normal text-borde-oscuro"
                                     required
                                 />
-                                {errors.password && <span className="text-alerta-borde text-xs font-normal">{errors.password}</span>}
                             </label>
 
                             <label className="flex flex-col gap-1 text-cabecera font-bold text-sm">

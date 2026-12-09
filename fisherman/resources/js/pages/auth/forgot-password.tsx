@@ -2,19 +2,29 @@ import React from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
 import Button from "@/components/comunes/Button";
 import { LoaderCircle, KeyRound } from "lucide-react";
+import {
+    comprobarEmail,
+    mostrarErroresServidor,
+    validarFormulario,
+} from "@/lib/validacion";
 
 interface ForgotPasswordProps {
     status?: string;
 }
 
+const forgotFields = [{ name: "email", fn: comprobarEmail }];
+
 export default function ForgotPassword({ status }: ForgotPasswordProps) {
-    const { data, setData, post, processing, errors } = useForm({
+    const { data, setData, post, processing, clearErrors } = useForm({
         email: "",
     });
 
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
-        post("/forgot-password");
+        if (!validarFormulario(forgotFields, data, clearErrors)) return;
+        post("/forgot-password", {
+            onError: mostrarErroresServidor,
+        });
     };
 
     return (
@@ -38,7 +48,7 @@ export default function ForgotPassword({ status }: ForgotPasswordProps) {
                     </div>
                 )}
 
-                <form onSubmit={submit} className="flex flex-col gap-4 w-full">
+                <form onSubmit={submit} noValidate className="flex flex-col gap-4 w-full">
                     <fieldset className="flex flex-col gap-3 border-none p-0 m-0">
                         <legend className="sr-only">Formulario de recuperación de contraseña</legend>
 
@@ -55,7 +65,6 @@ export default function ForgotPassword({ status }: ForgotPasswordProps) {
                                 autoFocus
                                 required
                             />
-                            {errors.email && <span className="text-red-600 text-xs font-normal mt-1">{errors.email}</span>}
                         </label>
                     </fieldset>
 

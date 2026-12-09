@@ -3,6 +3,30 @@ import { Head, useForm, usePage } from '@inertiajs/react';
 import { toast } from 'sonner';
 import MapaLayout from '@/layouts/mapaLayout';
 import { ajax } from '@/lib/ajax';
+import {comprobarRequerido,crearValidador,mostrarErroresServidor,validarFormulario} from '@/lib/validacion';
+
+const puntoFields = [
+    {
+        name: 'nombre',
+        fn: comprobarRequerido('Introduce el nombre del punto.'),
+    },
+    {
+        name: 'zona_id',
+        fn: comprobarRequerido('Selecciona una zona para el punto.'),
+    },
+    {
+        name: 'tipo',
+        fn: comprobarRequerido('Selecciona el tipo de punto.'),
+    },
+    {
+        name: 'lat',
+        fn: crearValidador(
+            (valor) =>
+                valor !== '' && valor !== null && !Number.isNaN(Number(valor)),
+            'Haz clic en el mapa para posicionar el punto.',
+        ),
+    },
+];
 import { ModalEliminarPunto } from '@/components/comunes/Modales';
 import VistaMapa from '@/components/mapa/VistaMapa';
 import FormularioPunto from '@/components/mapa/FormularioPunto';
@@ -43,7 +67,15 @@ export default function MapaPuntos({
     const [puntoAEliminar, setPuntoAEliminar] = useState(null);
 
     // Formulario de Inertia para guardar o actualizar el punto
-    const { data, setData, post, put, processing, errors, reset } = useForm({
+    const {
+        data,
+        setData,
+        post,
+        put,
+        processing,
+        clearErrors,
+        reset,
+    } = useForm({
         nombre: '',
         zona_id: '',
         tipo: '',
@@ -165,17 +197,20 @@ export default function MapaPuntos({
     // Enviar nuevo punto al backend
     const guardarPunto = (e) => {
         e.preventDefault();
+        if (!validarFormulario(puntoFields, data, clearErrors)) return;
         post('/puntos', {
             preserveScroll: true,
             onSuccess: () => {
                 cancelarCreacion();
             },
+            onError: mostrarErroresServidor,
         });
     };
 
     // Actualizar punto existente en el backend
     const actualizarPunto = (e) => {
         e.preventDefault();
+        if (!validarFormulario(puntoFields, data, clearErrors)) return;
         put(`/puntos/${editandoPunto.id}`, {
             preserveScroll: true,
             onSuccess: () => {
@@ -196,6 +231,7 @@ export default function MapaPuntos({
                 centrarMapa(puntoActualizado.coords);
                 reset();
             },
+            onError: mostrarErroresServidor,
         });
     };
 

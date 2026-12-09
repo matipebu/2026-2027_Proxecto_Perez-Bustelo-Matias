@@ -7,17 +7,8 @@ const TIPOS_PUNTO = [
     { value: 'embarcacion', label: 'Embarcación' },
 ];
 
-export default function FormularioPunto({
-    modo,
-    coordenadas,
-    data,
-    setData,
-    errors,
-    zonas,
-    processing,
-    onSubmit,
-    onCancelar,
-}) {
+export default function FormularioPunto({modo,coordenadas,data,setData,zonas,processing,onSubmit,onCancelar,})
+{
     const esEdicion = modo === 'editar';
 
     const textoCoordenadas = coordenadas
@@ -48,6 +39,7 @@ export default function FormularioPunto({
 
             <form
                 onSubmit={onSubmit}
+                noValidate
                 className={`flex flex-col gap-4 ${esEdicion ? 'mt-3' : 'mt-4'} m-0 flex-1 pt-0`}
             >
                 <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-none p-0">
@@ -67,11 +59,6 @@ export default function FormularioPunto({
                             className="rounded border border-borde-oscuro/20 bg-fondo px-3 py-2 text-sm text-borde-oscuro focus:border-principal focus:outline-none"
                             required
                         />
-                        {errors.nombre && (
-                            <span className="text-xs text-red-500">
-                                {errors.nombre}
-                            </span>
-                        )}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -90,11 +77,6 @@ export default function FormularioPunto({
                                 </option>
                             ))}
                         </select>
-                        {errors.zona_id && (
-                            <span className="text-xs text-red-500">
-                                {errors.zona_id}
-                            </span>
-                        )}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -108,11 +90,6 @@ export default function FormularioPunto({
                             rows="3"
                             className="resize-none rounded border border-borde-oscuro/20 bg-fondo px-3 py-2 text-sm text-borde-oscuro focus:border-principal focus:outline-none"
                         />
-                        {errors.notas && (
-                            <span className="text-xs text-red-500">
-                                {errors.notas}
-                            </span>
-                        )}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -131,11 +108,6 @@ export default function FormularioPunto({
                                 </option>
                             ))}
                         </select>
-                        {errors.tipo && (
-                            <span className="text-xs text-red-500">
-                                {errors.tipo}
-                            </span>
-                        )}
                     </div>
                 </fieldset>
 
