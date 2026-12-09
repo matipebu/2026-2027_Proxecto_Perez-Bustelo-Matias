@@ -1,32 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { toast } from 'sonner';
 import MapaLayout from '@/layouts/mapaLayout';
 import { ajax } from '@/lib/ajax';
-import {comprobarRequerido,crearValidador,mostrarErroresServidor,validarFormulario} from '@/lib/validacion';
+import {comprobarRequerido, crearValidador, mostrarErroresServidor, validarFormulario} from '@/lib/validacion';
 
-const puntoFields = [
-    {
-        name: 'nombre',
-        fn: comprobarRequerido('Introduce el nombre del punto.'),
-    },
-    {
-        name: 'zona_id',
-        fn: comprobarRequerido('Selecciona una zona para el punto.'),
-    },
-    {
-        name: 'tipo',
-        fn: comprobarRequerido('Selecciona el tipo de punto.'),
-    },
-    {
-        name: 'lat',
-        fn: crearValidador(
-            (valor) =>
-                valor !== '' && valor !== null && !Number.isNaN(Number(valor)),
-            'Haz clic en el mapa para posicionar el punto.',
-        ),
-    },
-];
 import { ModalEliminarPunto } from '@/components/comunes/Modales';
 import VistaMapa from '@/components/mapa/VistaMapa';
 import FormularioPunto from '@/components/mapa/FormularioPunto';
@@ -34,21 +12,18 @@ import PanelDetalleNegocio from '@/components/mapa/PanelDetalleNegocio';
 import PanelDetallePunto from '@/components/mapa/PanelDetallePunto';
 import PanelListaPuntos from '@/components/mapa/PanelListaPuntos';
 
-export default function MapaPuntos({
-    puntos = [],
-    zonas = [],
-    anuncios = [],
-    misNegocios = [],
-    puntoInicial = null,
-    modoEdicion = false,
-    esPremium = false,
-    limitePuntosGratuito = 10,
-}) {
+const puntoFields = [
+    {name: 'nombre',fn: comprobarRequerido('Introduce el nombre del punto.')},
+    {name: 'zona_id',fn: comprobarRequerido('Selecciona una zona para el punto.')},
+    {name: 'tipo',fn: comprobarRequerido('Selecciona el tipo de punto.')},
+    {name: 'lat',fn: crearValidador((valor) =>valor !== '' && valor !== null && !Number.isNaN(Number(valor)),'Haz clic en el mapa para posicionar el punto.'),},];
+
+export default function MapaPuntos({puntos = [], zonas = [], anuncios = [], misNegocios = [], puntoInicial = null, modoEdicion = false, esPremium = false, limitePuntosGratuito = 10,})
+{
     const { auth } = usePage().props;
     const esPescador = auth?.user?.rol === 'pescador';
     const esNegocio = auth?.user?.rol === 'negocio';
-    const limiteAlcanzado =
-        esPescador && !esPremium && puntos.length >= limitePuntosGratuito;
+    const limiteAlcanzado = esPescador && !esPremium && puntos.length >= limitePuntosGratuito;
 
     // Estados para manejar la pantalla completa
     const [pantallaCompleta, setPantallaCompleta] = useState(false);
@@ -67,15 +42,7 @@ export default function MapaPuntos({
     const [puntoAEliminar, setPuntoAEliminar] = useState(null);
 
     // Formulario de Inertia para guardar o actualizar el punto
-    const {
-        data,
-        setData,
-        post,
-        put,
-        processing,
-        clearErrors,
-        reset,
-    } = useForm({
+    const {data,setData,post, put, processing, clearErrors, reset,} = useForm({
         nombre: '',
         zona_id: '',
         tipo: '',
@@ -171,7 +138,7 @@ export default function MapaPuntos({
         reset();
     };
 
-    // Capturar coordenadas al pulsar sobre el mapa y detectar la zona por defecto con PostGIS
+    // Capturar coordenadas al pulsar sobre el mapa y detectar la zona por defecto
     const getCoordenadas = async (latlng) => {
         const requestId = ++ultimaPeticionCoordRef.current;
 
@@ -287,12 +254,11 @@ export default function MapaPuntos({
 
     const marcadoresMapa = [...puntosUsuario, ...negociosActivos];
 
-    // Cargar punto seleccionado o modo edición según props limpias de Laravel o URL
+    // Cargar punto seleccionado o modo edición según props
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const puntoObjetivoId = puntoInicial?.id || params.get('punto');
-        const abrirModoEdicion =
-            modoEdicion || ['1', 'true'].includes(params.get('editar'));
+        const abrirModoEdicion = modoEdicion || ['1', 'true'].includes(params.get('editar'));
 
         if (puntoObjetivoId && puntosUsuario.length > 0) {
             const puntoEncontrado = puntosUsuario.find(
@@ -317,7 +283,6 @@ export default function MapaPuntos({
                     coordenadas={coordenadasNuevoPunto}
                     data={data}
                     setData={setData}
-                    errors={errors}
                     zonas={zonas}
                     processing={processing}
                     onSubmit={actualizarPunto}
@@ -333,7 +298,6 @@ export default function MapaPuntos({
                     coordenadas={coordenadasNuevoPunto}
                     data={data}
                     setData={setData}
-                    errors={errors}
                     zonas={zonas}
                     processing={processing}
                     onSubmit={guardarPunto}

@@ -1,16 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Store, Plus, Pencil, Trash2, MapPin, Phone, Clock, Globe, Tag } from 'lucide-react';
 import { toast } from 'sonner';
 import MainLayout from '@/layouts/mainLayout';
 import { ModalConfirmacion } from '@/components/comunes/Modales';
 import SelectorUbicacionNegocio from '@/components/negocios/SelectorUbicacionNegocio';
-import {
-    comprobarRequerido,
-    crearValidador,
-    mostrarErroresServidor,
-    validarFormulario,
-} from '@/lib/validacion';
+import {comprobarRequerido, crearValidador, mostrarErroresServidor, validarFormulario} from '@/lib/validacion';
 
 const negocioFields = [
     {

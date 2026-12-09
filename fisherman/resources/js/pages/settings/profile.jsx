@@ -1,4 +1,3 @@
-import React from 'react';
 import { Form, Head, usePage, Link } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';

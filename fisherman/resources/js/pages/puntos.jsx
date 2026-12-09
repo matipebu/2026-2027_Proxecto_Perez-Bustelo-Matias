@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Search, MapPin } from 'lucide-react';
 import { CardPunto } from '@/components/comunes/Cards';

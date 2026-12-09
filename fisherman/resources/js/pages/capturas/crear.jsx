@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Head, useForm, Link } from '@inertiajs/react';
 import MainLayout from '@/layouts/mainLayout';
 import Button from '@/components/comunes/Button';

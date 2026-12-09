@@ -1,4 +1,3 @@
-import React from "react";
 import Button from "../components/comunes/Button";
 import { Fish, Map, Waves, Camera, Check, Store } from "lucide-react";
 
